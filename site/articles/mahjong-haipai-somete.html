@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻雀の配牌で1色に偏る確率｜数牌7枚以上は7.8%、字牌込み10枚以上は6.8% | 雀トレ</title>
+<meta name="description" content="麻雀の配牌13枚で、同じ色の数牌が7枚以上になるのは7.8%、字牌込みで10枚以上は6.8%、9枚以上なら0.26%。染め手の目安に届く確率を、厳密計算と乱数4億回で数えました。親の14枚との比較表つき。">
+<link rel="canonical" href="https://mahjong.mainichi-lab.com/articles/mahjong-haipai-somete">
+<meta property="og:title" content="麻雀の配牌で1色に偏る確率">
+<meta property="og:image" content="https://mahjong.mainichi-lab.com/og_mahjong_somete.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://mahjong.mainichi-lab.com/og_mahjong_somete.jpg">
+<meta property="og:description" content="同じ色の数牌が7枚以上は7.8%、字牌込み10枚以上は6.8%。染め手の目安に届く確率を厳密計算と乱数4億回で数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahjong.mainichi-lab.com/articles/mahjong-haipai-somete">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/_legal_style.css">
+<link rel="stylesheet" href="/_article_style.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌で1色に偏る確率｜数牌7枚以上は7.8%、字牌込み10枚以上は6.8%","datePublished":"2026-11-29","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-somete","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-29"}</script>
+<script src="/oc.js" defer></script>
+<style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(52,229,255,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#141238;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="/">← 雀トレに戻る</a>
+<h1>麻雀の配牌で1色に偏る確率：数牌7枚以上は7.8%、字牌込み10枚以上は6.8%</h1>
+
+<div class="card">
+<p class="lead">先に結論です。配牌13枚で、同じ色の数牌が7枚以上入るのは7.8%（約13回に1回）、9枚以上は0.26%です。字牌を足して10枚以上になるのは6.8%（約15回に1回）です。字牌込みの目安を9枚にすると約4回に1回、8枚なら約2回に1回と、目安の取り方で確率は大きく変わります。</p>
+
+<div class="rulebox">
+<p>この記事の数字の出どころ：牌136枚（萬子・筒子・索子が各36枚、字牌28枚）から13枚または14枚を取る、全部の組み合わせを数えました（厳密計算）。同じ式を別の書き方のC言語で、乱数1億回ずつ4回数えて照らし合わせています（2026年11月29日に計算）。他家の鳴きや、手の形は入っていません。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="t">目次</p>
+<ol>
+<li><a href="#fuhu">いちばん多い色は、何枚が普通か</a></li>
+<li><a href="#suhai">数牌だけで7枚以上、9枚以上になる確率</a></li>
+<li><a href="#jihai">字牌を足した、ホンイツの目安</a></li>
+<li><a href="#kumi">「同じ色の数牌＋字牌3枚」の確率</a></li>
+<li><a href="#oya">親の14枚だと、どれだけ変わるか</a></li>
+<li><a href="#kensan">数え方と検算</a></li>
+<li><a href="#hikaku">参考にした資料</a></li>
+<li><a href="#matome">まとめ</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="fuhu">配牌で、いちばん多い色は何枚が普通か</h2>
+<p><b>結論：子の配牌13枚で、いちばん多い色の数牌は、4枚が30.3%、5枚が37.7%です。平均は4.96枚です。</b>（厳密計算、2026年11月29日時点）</p>
+<p>数牌は、萬子・筒子・索子に分かれます。3つの色のうち、いちばん多い色が何枚かを数えました。13枚が3色に散れば、多い色でも4〜5枚になります。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s1" viewBox="0 0 293 239" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s1">配牌13枚で、いちばん多い色の数牌が何枚かの確率。4枚が30.3%、5枚が37.7%、6枚が19.2%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">3枚</text><rect x="48" y="8" width="11" height="18" rx="4" fill="#7f93c9"/><text x="67" y="22">4.9%</text><text x="4" y="55">4枚</text><rect x="48" y="41" width="67" height="18" rx="4" fill="#34e5ff"/><text x="123" y="55">30.3%</text><text x="4" y="88">5枚</text><rect x="48" y="74" width="83" height="18" rx="4" fill="#34e5ff"/><text x="139" y="88">37.7%</text><text x="4" y="121">6枚</text><rect x="48" y="107" width="42" height="18" rx="4" fill="#7f93c9"/><text x="98" y="121">19.2%</text><text x="4" y="154">7枚</text><rect x="48" y="140" width="14" height="18" rx="4" fill="#7f93c9"/><text x="70" y="154">6.2%</text><text x="4" y="187">8枚</text><rect x="48" y="173" width="3" height="18" rx="4" fill="#7f93c9"/><text x="59" y="187">1.4%</text><text x="4" y="220">9枚</text><rect x="48" y="206" width="2" height="18" rx="4" fill="#7f93c9"/><text x="58" y="220">0.2%</text></g></svg></div>
+<figcaption>図1：子の配牌13枚で、萬子・筒子・索子のうち「いちばん多い色」の枚数の確率（厳密計算、2026年11月29日）。4〜5枚で68.0%を占めます。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">いちばん多い色の枚数</th><th scope="col">確率（%）</th><th scope="col">その枚数以上（%）</th><th scope="col">以上は何回に1回</th></tr></thead><tbody><tr><th scope="row">3枚</th><td class="num">4.90</td><td class="num hi">99.91</td><td class="num">—</td></tr><tr><th scope="row">4枚</th><td class="num">30.27</td><td class="num hi">95.00</td><td class="num">1</td></tr><tr><th scope="row">5枚</th><td class="num">37.73</td><td class="num hi">64.74</td><td class="num">2</td></tr><tr><th scope="row">6枚</th><td class="num">19.16</td><td class="num hi">27.00</td><td class="num">4</td></tr><tr><th scope="row">7枚</th><td class="num">6.17</td><td class="num hi">7.84</td><td class="num">13</td></tr><tr><th scope="row">8枚</th><td class="num">1.41</td><td class="num hi">1.67</td><td class="num">60</td></tr><tr><th scope="row">9枚</th><td class="num">0.23</td><td class="num hi">0.26</td><td class="num">390</td></tr><tr><th scope="row">10枚</th><td class="num">0.03</td><td class="num hi">0.03</td><td class="num">3,648</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月29日時点）。単位は%。「以上は何回に1回」は、100÷確率を四捨五入した値です。</p>
+<ul>
+<li>6枚が19.2%、7枚が6.2%です。7枚あれば、上位8%の配牌です。</li>
+<li>3枚以下になるのは5.0%です（3色が同じくらいの配牌のほか、字牌が多い配牌も含みます）。</li>
+</ul>
+
+<h2 id="suhai">数牌だけで7枚以上、9枚以上になる確率</h2>
+<p><b>結論：同じ色の数牌が7枚以上になるのは7.8%（約13回に1回）、8枚以上は1.7%、9枚以上は0.26%です。</b>（厳密計算、2026年11月29日時点）</p>
+<p>Jantenの染め手の解説は、同色が7〜8枚なら混一色を狙える、9枚以上なら清一色も視野に入る、としています。その枚数に届く確率が、これです。Jantenの表は、字牌を含めて数えるかどうかを書いていません。この記事は、数牌だけで数えた確率（この節）と、字牌を足した確率（次の節）の両方を出しました。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s2" viewBox="0 0 293 173" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s2">1色の数牌がn枚以上になる確率。6枚以上27.0%、7枚以上7.8%、8枚以上1.7%、9枚以上0.26%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">6枚以上</text><rect x="72" y="8" width="76" height="18" rx="4" fill="#34e5ff"/><text x="156" y="22">27.00%</text><text x="4" y="55">7枚以上</text><rect x="72" y="41" width="22" height="18" rx="4" fill="#34e5ff"/><text x="102" y="55">7.84%</text><text x="4" y="88">8枚以上</text><rect x="72" y="74" width="5" height="18" rx="4" fill="#ff7ad9"/><text x="85" y="88">1.67%</text><text x="4" y="121">9枚以上</text><rect x="72" y="107" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="82" y="121">0.26%</text><text x="4" y="154">10枚以上</text><rect x="72" y="140" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="82" y="154">0.03%</text></g></svg></div>
+<figcaption>図2：配牌13枚で、1色の数牌がn枚以上になる確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<ul>
+<li>7枚以上は、約13回に1回です。1日に10局打つなら、1〜2日に1回くらいの感覚です。</li>
+<li>9枚以上は、約390回に1回、10枚以上は約3,648回に1回です。</li>
+<li>6枚以上は27.0%で、約4回に1回です。「他の手と天秤にかける」とされる6枚は、4局に1局ほどあります。</li>
+</ul>
+
+<h2 id="jihai">字牌を足した、ホンイツの目安</h2>
+<p><b>結論：1色の数牌と字牌の合計が10枚以上になるのは、子の配牌で6.8%（約15回に1回）、9枚以上は23.1%、8枚以上は52.5%です。</b>（厳密計算、2026年11月29日時点）</p>
+<p>ホンイツは、1色の数牌と字牌だけで作る手です。そのため、目安は「数牌＋字牌の合計」で語られます。検索で見かける目安は、合計9〜10枚前後が多く、Jantenは「字牌も含めて10枚以上」と書いています。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s3" viewBox="0 0 293 173" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s3">1色の数牌と字牌の合計がn枚以上になる確率。8枚以上52.5%、9枚以上23.1%、10枚以上6.8%、11枚以上1.3%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">8枚以上</text><rect x="72" y="8" width="79" height="18" rx="4" fill="#34e5ff"/><text x="159" y="22">52.46%</text><text x="4" y="55">9枚以上</text><rect x="72" y="41" width="35" height="18" rx="4" fill="#34e5ff"/><text x="115" y="55">23.08%</text><text x="4" y="88">10枚以上</text><rect x="72" y="74" width="10" height="18" rx="4" fill="#34e5ff"/><text x="90" y="88">6.84%</text><text x="4" y="121">11枚以上</text><rect x="72" y="107" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="82" y="121">1.33%</text><text x="4" y="154">12枚以上</text><rect x="72" y="140" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="82" y="154">0.15%</text></g></svg></div>
+<figcaption>図3：配牌13枚で、1色の数牌と字牌を合わせた枚数がn枚以上になる確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">数牌1色＋字牌の合計</th><th scope="col">子（13枚）%</th><th scope="col">親（14枚）%</th><th scope="col">子は何回に1回</th></tr></thead><tbody><tr><th scope="row">8枚以上</th><td class="num hi">52.46</td><td class="num hi">68.84</td><td class="num">2</td></tr><tr><th scope="row">9枚以上</th><td class="num hi">23.08</td><td class="num hi">37.47</td><td class="num">4</td></tr><tr><th scope="row">10枚以上</th><td class="num hi">6.84</td><td class="num hi">14.31</td><td class="num">15</td></tr><tr><th scope="row">11枚以上</th><td class="num hi">1.33</td><td class="num hi">3.77</td><td class="num">75</td></tr><tr><th scope="row">12枚以上</th><td class="num hi">0.15</td><td class="num hi">0.66</td><td class="num">646</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月29日時点）。親の14枚は、切る前の枚数です。</p>
+<ul>
+<li>目安を10枚にすると約15回に1回、9枚にすると約4回に1回です。目安が1枚違うだけで、出会う回数は約3.4倍に変わります。</li>
+<li>11枚以上は1.33%（約75回に1回）、12枚以上は0.155%と、かなりまれです。</li>
+<li>8枚以上は52%で、半分ほどの配牌が「字牌を合わせれば8枚」には届きます。目安を8枚にすると、染め手の候補がとても多くなります。</li>
+</ul>
+
+<h2 id="kumi">「同じ色の数牌＋字牌3枚」の確率</h2>
+<p><b>結論：同じ色の数牌が7枚以上で、字牌も3枚以上ある配牌は1.52%（約66回に1回）です。数牌6枚以上なら7.4%、約14回に1回です。</b>（厳密計算、2026年11月29日時点）</p>
+<p>検索すると、「数牌6〜7枚と字牌3枚」を目安にする記事も見つかります。数牌と字牌を別々に条件にすると、確率はぐっと小さくなります。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s4" viewBox="0 0 293 74" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s4">「同じ色の数牌＋字牌3枚以上」の確率。数牌7枚以上＋字牌3枚以上は1.5%、6枚以上＋字牌3枚以上は7.4%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">7枚＋字3</text><rect x="84" y="8" width="18" height="18" rx="4" fill="#ff7ad9"/><text x="110" y="22">1.52%</text><text x="4" y="55">6枚＋字3</text><rect x="84" y="41" width="89" height="18" rx="4" fill="#34e5ff"/><text x="181" y="55">7.41%</text></g></svg></div>
+<figcaption>図4：配牌13枚で、1色の数牌が7枚（6枚）以上で、かつ字牌が3枚以上になる確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<ul>
+<li>数牌7枚以上（7.8%）のうち、字牌も3枚以上ある割合は約19%です。</li>
+<li>合計10枚以上（6.8%）の配牌のうち、数牌7枚以上かつ字牌3枚以上を満たすのは約22%です。残りは、数牌8枚＋字牌2枚など、別の内訳です。</li>
+<li>字牌の数は、平均2.68枚です。次の図のとおり、3枚以上ある配牌は52.6%です。</li>
+</ul>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s6" viewBox="0 0 293 272" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s6">配牌13枚に入る字牌の枚数の確率。2枚が27.0%、3枚が26.2%、0枚が4.3%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">0枚</text><rect x="48" y="8" width="13" height="18" rx="4" fill="#7f93c9"/><text x="69" y="22">4.3%</text><text x="4" y="55">1枚</text><rect x="48" y="41" width="48" height="18" rx="4" fill="#7f93c9"/><text x="104" y="55">16.1%</text><text x="4" y="88">2枚</text><rect x="48" y="74" width="81" height="18" rx="4" fill="#34e5ff"/><text x="137" y="88">27.0%</text><text x="4" y="121">3枚</text><rect x="48" y="107" width="79" height="18" rx="4" fill="#34e5ff"/><text x="135" y="121">26.2%</text><text x="4" y="154">4枚</text><rect x="48" y="140" width="50" height="18" rx="4" fill="#7f93c9"/><text x="106" y="154">16.6%</text><text x="4" y="187">5枚</text><rect x="48" y="173" width="21" height="18" rx="4" fill="#7f93c9"/><text x="77" y="187">7.2%</text><text x="4" y="220">6枚</text><rect x="48" y="206" width="7" height="18" rx="4" fill="#7f93c9"/><text x="63" y="220">2.2%</text><text x="4" y="253">7枚</text><rect x="48" y="239" width="2" height="18" rx="4" fill="#7f93c9"/><text x="58" y="253">0.5%</text></g></svg></div>
+<figcaption>図5：配牌13枚に入る字牌の枚数の確率（厳密計算、2026年11月29日）。字牌は28枚で、平均は2.68枚です。</figcaption></figure>
+
+<h2 id="oya">親の14枚だと、どれだけ変わるか</h2>
+<p><b>結論：親の配牌14枚（切る前）は、数牌7枚以上が12.6%、字牌込み10枚以上が14.3%で、子の13枚の約1.6倍と約2.1倍です。</b>（厳密計算、2026年11月29日時点）</p>
+<p>牌が1枚増えるだけで、目安に届く確率は大きく上がります。ただし、親は最初に1枚切るので、手に残るのは13枚です。この表は「切る前の目安」と読んでください。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s5" viewBox="0 0 293 140" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s5">子と親の差。1色の数牌7枚以上は子7.8%・親12.6%、数牌＋字牌10枚以上は子6.8%・親14.3%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">7枚 子</text><rect x="84" y="8" width="24" height="18" rx="4" fill="#34e5ff"/><text x="116" y="22">7.8%</text><text x="4" y="55">7枚 親</text><rect x="84" y="41" width="38" height="18" rx="4" fill="#ff7ad9"/><text x="130" y="55">12.6%</text><text x="4" y="88">10合計 子</text><rect x="84" y="74" width="21" height="18" rx="4" fill="#34e5ff"/><text x="113" y="88">6.8%</text><text x="4" y="121">10合計 親</text><rect x="84" y="107" width="43" height="18" rx="4" fill="#ff7ad9"/><text x="135" y="121">14.3%</text></g></svg></div>
+<figcaption>図6：子の配牌13枚と、親の配牌14枚で、「数牌7枚以上」「数牌＋字牌10枚以上」になる確率の比較（厳密計算、2026年11月29日）。</figcaption></figure>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="s7" viewBox="0 0 293 74" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="s7">1色の数牌が9枚以上になる確率。子の配牌13枚は0.26%、親の14枚は0.58%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">子 13枚</text><rect x="62" y="8" width="23" height="18" rx="4" fill="#34e5ff"/><text x="93" y="22">0.26%</text><text x="4" y="55">親 14枚</text><rect x="62" y="41" width="52" height="18" rx="4" fill="#ff7ad9"/><text x="122" y="55">0.58%</text></g></svg></div>
+<figcaption>図7：清一色が視野に入る目安（同じ色の数牌9枚以上）の確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<ul>
+<li>9枚以上は、子0.256%に対して親0.578%と、約2.3倍です。</li>
+<li>子も、最初のツモの後は14枚になります。子の最初のツモの後の確率は、この親の表に近い値です。</li>
+</ul>
+
+<h2 id="kensan">数え方と検算</h2>
+<p><b>結論：厳密計算を、別の書き方の乱数と照らし合わせ、一致しました。</b>（厳密計算、2026年11月29日時点）</p>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">検算</th><th scope="col">この記事の値</th><th scope="col">比べた値</th></tr></thead><tbody><tr><th scope="row">厳密計算 vs 乱数（13枚・4億回）</th><td class="num">23セルで最大 z=2.74</td><td class="num">1億回×4シード</td></tr><tr><th scope="row">厳密計算 vs 乱数（14枚・4億回）</th><td class="num">25セルで最大 z=2.01</td><td class="num">1億回×4シード</td></tr><tr><th scope="row">全組み合わせの合計</th><td class="num">136C13・136C14と一致</td><td class="num">計算の中で確認</td></tr><tr><th scope="row">13枚の字牌の平均</th><td class="num">2.68枚</td><td class="num">13×28÷136と一致</td></tr></tbody></table></div>
+<ol>
+<li>厳密計算：萬子a枚・筒子b枚・索子c枚・字牌d枚（合計13または14）の組み合わせを、すべて足し合わせました。各色36枚・字牌28枚から選ぶ通り数は、組み合わせの式で数えています。</li>
+<li>乱数：C言語で、牌136枚から13枚（14枚）を取る作業を1億回、乱数の種を変えて4回。最大の z は2.74（13枚）と2.01（14枚）で、セルが約50個あるので、偶然の範囲です。</li>
+<li>目安の枚数（7〜8枚・9枚・合計10枚）はJantenなどの解説から取りました。その枚数に届く確率を数えたもので、その目安が正しいかは、この記事では確かめていません。</li>
+</ol>
+<p>これは、麻雀の仕組みを数字で確かめるための記事で、賭けを勧めるものではありません。</p>
+
+<h2 id="hikaku">参考にした資料</h2>
+<p>2026年11月29日に、「麻雀 配牌 ホンイツ 狙う 目安」「麻雀 配牌 一色 偏る 確率」で検索しました。</p>
+<ul>
+<li>Janten「混一色・清一色（染め手）とは？」（https://janten.net/guide/somete ）：同色の枚数の目安の表（5枚以下は厳しい、6枚は天秤、7〜8枚は混一色、9枚以上は清一色も視野）。確率の数字はありません。</li>
+<li>検索で上位に出た解説は、目安を「9枚以上」「10枚以上」「7枚＋字牌3枚」などに分けていました。配牌でその枚数に届く確率を数字で示したページは、検索の範囲では見つかりませんでした（網羅的な調査ではありません）。</li>
+</ul>
+<p>この記事は、目安の枚数ごとの確率と、何回に1回かを数えたものです。</p>
+
+<h2 id="matome">まとめ</h2>
+<ul>
+<li>配牌13枚で、いちばん多い色の数牌は平均4.96枚。4〜5枚が68%です。</li>
+<li>同じ色の数牌が7枚以上は7.8%、9枚以上は0.26%です。</li>
+<li>数牌＋字牌が10枚以上は6.8%、9枚以上は23.1%。親の14枚だと14.3%・37.5%です。</li>
+<li>検算は、乱数4億回×2条件と、全組み合わせの合計の一致で行いました（2026年11月29日）。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<ul><li>Q. 配牌で、同じ色の数牌は何枚入るのが普通ですか？<br>A. 子の配牌13枚では、いちばん多い色が4枚か5枚になるのが68%です。平均は4.96枚です。</li><li>Q. ホンイツを狙える配牌は、どれくらいありますか？<br>A. 1色の数牌と字牌の合計が10枚以上なら、子の配牌で6.8%、約15回に1回です。9枚以上まで広げると23.1%、約4回に1回です。何枚以上を目安にするかは、記事ごとに違います。</li><li>Q. チンイツが視野に入る配牌は、どれくらいですか？<br>A. 同じ色の数牌が9枚以上になるのは、子の配牌で0.26%（約390回に1回）、親の14枚で0.58%です。</li><li>Q. 親の配牌は、子より染めやすいですか？<br>A. 枚数が1枚多いぶん、確率は上がります。数牌7枚以上は子7.8%、親12.6%です。字牌込み10枚以上は子6.8%、親14.3%です。ただし、親の14枚は切る前の枚数です。</li><li>Q. この確率が高いと、染め手であがりやすいのですか？<br>A. 確率だけでは言えません。この記事は、配牌で目安の枚数に届く確率を数えたもので、あがりやすさは確かめていません。あがりやすさは、形・待ち・他家の動きで決まります。</li></ul>
+
+<div class="cta">
+<p style="margin:0 0 6px">次の1アクション：雀トレの一人麻雀で、配牌の色の偏りを数えてみる。</p>
+<p style="margin:0">・配牌ごとにシャンテンと待ちが出る → <a href="/rules/">麻雀のいろは（れんしゅうタブ）</a><br>
+・1問ずつ答え合わせ → <a href="/drill">何切るドリル</a></p>
+</div>
+
+<h2>次に読む</h2>
+<ul style="list-style:none;padding:0;margin:0">
+<li><a class="next" href="/articles/mahjong-haipai-yaochu"><b>麻雀の配牌に么九牌は何枚？九種九牌は0.32%、国士の種類数を全部数えた</b>同じ配牌13枚・14枚で、么九牌の枚数と国士無双の向聴数を数えた表。</a></li>
+<li><a class="next" href="/articles/mahjong-haipai-shanten"><b>麻雀の配牌は平均何シャンテン？10万回の配牌を数えた結果</b>配牌の向聴数の分布と、七対子・国士無双の近さ。</a></li>
+<li><a class="next" href="/articles/mahjong-yaku-beginner"><b>麻雀の役は何から覚える？初心者が最初に覚える5役</b>ホンイツやタンヤオなど、実戦で使う役の入口。</a></li>
+</ul>
+
+</div>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-11-29">2026年11月29日</time></p>
+<footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>

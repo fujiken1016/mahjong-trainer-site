@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九種九牌の確率は0.32%｜配牌の么九牌は平均5枚【全部数えた】 | 雀トレ</title>
+<meta name="description" content="麻雀の配牌13枚に入る么九牌は平均5.0枚。0枚は0.13%、国士の向聴数が4以下は0.69%、九種九牌（9種類以上）は14枚で0.32%。厳密計算と乱数4億回で数えた表つき。">
+<link rel="canonical" href="https://mahjong.mainichi-lab.com/articles/mahjong-haipai-yaochu">
+<meta property="og:title" content="麻雀の配牌に么九牌は何枚？九種九牌は0.32%">
+<meta property="og:image" content="https://mahjong.mainichi-lab.com/og_mahjong_yaochu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://mahjong.mainichi-lab.com/og_mahjong_yaochu.jpg">
+<meta property="og:description" content="配牌の么九牌は平均5.0枚、0枚は0.13%。九種九牌は14枚で0.32%。厳密計算と乱数4億回で数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahjong.mainichi-lab.com/articles/mahjong-haipai-yaochu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/_legal_style.css">
+<link rel="stylesheet" href="/_article_style.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌の么九牌は平均5枚。九種九牌は0.32%、国士の種類数を全部数えた","datePublished":"2026-11-29","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-yaochu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-29"}</script>
+<script src="/oc.js" defer></script>
+<style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(52,229,255,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#141238;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="/">← 雀トレに戻る</a>
+<h1>九種九牌の確率は0.32%｜麻雀の配牌の么九牌は平均5枚【全部数えた】</h1>
+
+<div class="card">
+<p class="lead">先に結論です。配牌13枚の么九牌は、平均5.0枚です。4〜6枚が63%で、0枚は0.13%（約773回に1回）しかありません。九種九牌（么九牌が9種類以上）は、14枚で0.32%、約309回に1回です。</p>
+
+<div class="rulebox">
+<p>この記事の数字の出どころ：牌136枚（么九牌は13種類×4枚＝52枚）から13枚または14枚を取る、全部の組み合わせを数えました（厳密計算）。1通りも漏らさず数える方法で、乱数ではありません。同じ式を別の書き方のC言語で、乱数1億回ずつ4回数えて照らし合わせました（2026年11月29日に計算）。他家の鳴き・打牌・ルールの違いは入っていません。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="t">目次</p>
+<ol>
+<li><a href="#maisuu">么九牌は何枚が普通か</a></li>
+<li><a href="#sukunai">么九牌が少ない配牌</a></li>
+<li><a href="#shurui">国士無双：么九牌の種類数</a></li>
+<li><a href="#shanten">国士無双の向聴数</a></li>
+<li><a href="#kyushu">九種九牌になる確率</a></li>
+<li><a href="#jissen">実戦の数字との違い</a></li>
+<li><a href="#kensan">数え方と検算</a></li>
+<li><a href="#hikaku">参考にした資料</a></li>
+<li><a href="#matome">まとめ</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="maisuu">么九牌は、配牌に何枚入るのが普通か</h2>
+<p><b>結論：平均4.97枚です。4枚が20.6%、5枚が23.4%、6枚が19.1%で、この3つで63.1%を占めます（厳密計算）。</b></p>
+<p>么九牌は、数牌の1と9（老頭牌）が24枚、字牌が28枚の合計52枚です。136枚のうちの52枚なので、13枚を取れば平均で13×52÷136＝4.97枚になります。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f1" viewBox="0 0 293 338" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f1">配牌13枚に入る么九牌の枚数の確率。3枚が12.6%、4枚が20.6%、5枚が23.4%、6枚が19.1%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">0枚</text><rect x="48" y="8" width="2" height="18" rx="4" fill="#7f93c9"/><text x="58" y="22">0.1%</text><text x="4" y="55">1枚</text><rect x="48" y="41" width="4" height="18" rx="4" fill="#7f93c9"/><text x="60" y="55">1.2%</text><text x="4" y="88">2枚</text><rect x="48" y="74" width="15" height="18" rx="4" fill="#7f93c9"/><text x="71" y="88">5.1%</text><text x="4" y="121">3枚</text><rect x="48" y="107" width="38" height="18" rx="4" fill="#7f93c9"/><text x="94" y="121">12.6%</text><text x="4" y="154">4枚</text><rect x="48" y="140" width="62" height="18" rx="4" fill="#34e5ff"/><text x="118" y="154">20.6%</text><text x="4" y="187">5枚</text><rect x="48" y="173" width="70" height="18" rx="4" fill="#34e5ff"/><text x="126" y="187">23.4%</text><text x="4" y="220">6枚</text><rect x="48" y="206" width="57" height="18" rx="4" fill="#34e5ff"/><text x="113" y="220">19.1%</text><text x="4" y="253">7枚</text><rect x="48" y="239" width="34" height="18" rx="4" fill="#7f93c9"/><text x="90" y="253">11.2%</text><text x="4" y="286">8枚</text><rect x="48" y="272" width="14" height="18" rx="4" fill="#7f93c9"/><text x="70" y="286">4.8%</text><text x="4" y="319">9枚</text><rect x="48" y="305" width="4" height="18" rx="4" fill="#7f93c9"/><text x="60" y="319">1.5%</text></g></svg></div>
+<figcaption>図1：子の配牌13枚に入る么九牌の枚数の確率（厳密計算、2026年11月29日）。水色の4〜6枚で合計63.1%です。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">么九牌の枚数</th><th scope="col">確率（%）</th><th scope="col">何回に1回</th><th scope="col">累計（以下・%）</th></tr></thead><tbody><tr><th scope="row">0枚</th><td class="num hi">0.13</td><td class="num">773</td><td class="num">0.13</td></tr><tr><th scope="row">1枚</th><td class="num hi">1.21</td><td class="num">82</td><td class="num">1.34</td></tr><tr><th scope="row">2枚</th><td class="num hi">5.09</td><td class="num">20</td><td class="num">6.43</td></tr><tr><th scope="row">3枚</th><td class="num hi">12.61</td><td class="num">8</td><td class="num">19.05</td></tr><tr><th scope="row">4枚</th><td class="num hi">20.60</td><td class="num">5</td><td class="num">39.65</td></tr><tr><th scope="row">5枚</th><td class="num hi">23.42</td><td class="num">4</td><td class="num">63.07</td></tr><tr><th scope="row">6枚</th><td class="num hi">19.06</td><td class="num">5</td><td class="num">82.13</td></tr><tr><th scope="row">7枚</th><td class="num hi">11.24</td><td class="num">9</td><td class="num">93.37</td></tr><tr><th scope="row">8枚</th><td class="num hi">4.80</td><td class="num">21</td><td class="num">98.17</td></tr><tr><th scope="row">9枚</th><td class="num hi">1.47</td><td class="num">68</td><td class="num">99.64</td></tr><tr><th scope="row">10枚</th><td class="num hi">0.31</td><td class="num">321</td><td class="num">99.95</td></tr></tbody></table></div>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f7" viewBox="0 0 293 74" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f7">配牌13枚に入る么九牌の平均枚数の内訳。字牌が2.68枚、老頭牌（数牌の1と9）が2.29枚（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">字牌</text><rect x="62" y="8" width="107" height="18" rx="4" fill="#34e5ff"/><text x="177" y="22">2.68枚</text><text x="4" y="55">老頭牌</text><rect x="62" y="41" width="92" height="18" rx="4" fill="#7f93c9"/><text x="162" y="55">2.29枚</text></g></svg></div>
+<figcaption>図2：么九牌52枚の内訳（字牌28枚・老頭牌24枚）から、配牌13枚に入る平均枚数を出した値（2026年11月29日時点の計算値）。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月29日）。「何回に1回」は、100÷確率を四捨五入した値です。</p>
+<ul>
+<li>8枚以上は6.6%、約15回に1回です。</li>
+<li>9枚以上は1.83%、10枚以上は0.36%まで下がります。</li>
+<li>么九牌の枚数は、国士無双の種類数とは別の数字です。同じ牌が2枚入れば、枚数は増えても種類は増えません。次の節で数えます。</li>
+</ul>
+
+<h2 id="sukunai">么九牌が少ない配牌は、どれくらいあるか</h2>
+<p><b>結論：么九牌が1枚もない配牌は0.13%で、約773回に1回です。2枚以下で6.4%、3枚以下で19.0%になります。</b></p>
+<p>么九牌が少ない配牌は、中張牌（2〜8）が多い手です。タンヤオを考えやすい形の目安になります。ただし、枚数が少ないだけでは、あがりやすいとは限りません。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f2" viewBox="0 0 293 173" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f2">么九牌が少ない配牌の確率。0枚が0.13%、2枚以下が6.4%、3枚以下が19.0%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">0枚以下</text><rect x="70" y="8" width="2" height="18" rx="4" fill="#34e5ff"/><text x="80" y="22">0.1%</text><text x="4" y="55">1枚以下</text><rect x="70" y="41" width="3" height="18" rx="4" fill="#34e5ff"/><text x="81" y="55">1.3%</text><text x="4" y="88">2枚以下</text><rect x="70" y="74" width="13" height="18" rx="4" fill="#34e5ff"/><text x="91" y="88">6.4%</text><text x="4" y="121">3枚以下</text><rect x="70" y="107" width="38" height="18" rx="4" fill="#34e5ff"/><text x="116" y="121">19.0%</text><text x="4" y="154">4枚以下</text><rect x="70" y="140" width="79" height="18" rx="4" fill="#34e5ff"/><text x="157" y="154">39.6%</text></g></svg></div>
+<figcaption>図3：配牌13枚の么九牌が「n枚以下」になる確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<ul>
+<li>0枚は、1,000回配ってもおよそ1.3回です。出会ったら珍しい配牌です。</li>
+<li>3枚以下は約5回に1回。5局に1局ほどは、么九牌が3枚以下の配牌になります。</li>
+<li>反対側の8枚以上（6.6%）は、国士無双やチャンタ系を考える目安です。国士無双は枚数より種類数で見ます（次の節）。</li>
+</ul>
+
+<h2 id="shurui">国士無双：么九牌の「種類数」は何種類か</h2>
+<p><b>結論：13枚の配牌で、么九牌が7種類以上あるのは6.2%、8種類以上は1.23%です。9種類以上は0.15%で、約675回に1回です。</b></p>
+<p>国士無双は、么九牌13種類を1枚ずつ集める役満です。配牌にある么九牌の種類が多いほど、近づきます。種類数は、同じ牌を2枚持っていても1と数えます。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f3" viewBox="0 0 293 338" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f3">配牌13枚の么九牌の種類数の確率。4種類が27.4%、5種類が24.8%、6種類が14.0%、7種類が5.0%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">1種類</text><rect x="62" y="8" width="5" height="18" rx="4" fill="#34e5ff"/><text x="75" y="22">1.5%</text><text x="4" y="55">2種類</text><rect x="62" y="41" width="24" height="18" rx="4" fill="#34e5ff"/><text x="94" y="55">7.4%</text><text x="4" y="88">3種類</text><rect x="62" y="74" width="59" height="18" rx="4" fill="#34e5ff"/><text x="129" y="88">18.6%</text><text x="4" y="121">4種類</text><rect x="62" y="107" width="88" height="18" rx="4" fill="#34e5ff"/><text x="158" y="121">27.4%</text><text x="4" y="154">5種類</text><rect x="62" y="140" width="79" height="18" rx="4" fill="#34e5ff"/><text x="149" y="154">24.8%</text><text x="4" y="187">6種類</text><rect x="62" y="173" width="45" height="18" rx="4" fill="#34e5ff"/><text x="115" y="187">14.0%</text><text x="4" y="220">7種類</text><rect x="62" y="206" width="16" height="18" rx="4" fill="#34e5ff"/><text x="86" y="220">5.0%</text><text x="4" y="253">8種類</text><rect x="62" y="239" width="3" height="18" rx="4" fill="#ff7ad9"/><text x="73" y="253">1.1%</text><text x="4" y="286">9種類</text><rect x="62" y="272" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="72" y="286">0.1%</text><text x="4" y="319">10種類</text><rect x="62" y="305" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="72" y="319">0.0%</text></g></svg></div>
+<figcaption>図4：配牌13枚に入る么九牌の「種類数」（13種類のうち何種類あるか）の確率。ピンクは8種類以上（厳密計算、2026年11月29日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">么九牌の種類数</th><th scope="col">確率（%）</th><th scope="col">何回に1回</th></tr></thead><tbody><tr><th scope="row">0種類</th><td class="num hi">0.13</td><td class="num">773</td></tr><tr><th scope="row">1種類</th><td class="num hi">1.54</td><td class="num">65</td></tr><tr><th scope="row">2種類</th><td class="num hi">7.37</td><td class="num">14</td></tr><tr><th scope="row">3種類</th><td class="num hi">18.57</td><td class="num">5</td></tr><tr><th scope="row">4種類</th><td class="num hi">27.38</td><td class="num">4</td></tr><tr><th scope="row">5種類</th><td class="num hi">24.78</td><td class="num">4</td></tr><tr><th scope="row">6種類</th><td class="num hi">14.03</td><td class="num">7</td></tr><tr><th scope="row">7種類</th><td class="num hi">4.97</td><td class="num">20</td></tr><tr><th scope="row">8種類</th><td class="num hi">1.08</td><td class="num">93</td></tr><tr><th scope="row">9種類</th><td class="num hi">0.14</td><td class="num">724</td></tr><tr><th scope="row">10種類</th><td class="num hi">0.01</td><td class="num">10,245</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月29日）。13枚の配牌での「種類数」です。</p>
+<ul>
+<li>いちばん多いのは4種類（27.4%）です。5種類の24.8%、3種類の18.6%が続きます。</li>
+<li>13種類そろい（13枚が全部違う么九牌）は約72億回に1回で、この表の範囲外です（厳密計算、2026年11月29日時点）。</li>
+</ul>
+
+<h2 id="shanten">国士無双の向聴数は、どこまで下がるか</h2>
+<p><b>結論：国士無双だけを見た向聴数が4以下になるのは0.69%、5以下は3.8%、6以下は13.6%です。</b>0向聴（テンパイ）は約1.2億回に1回、1向聴は約94万回に1回です。</p>
+<p>国士無双の向聴数は「13−么九牌の種類数−（么九牌の対子があれば1）」で決まります。この式は雀トレのエンジンと同じで、20万配牌で、乱数で作った配牌の向聴数がこの式と全部一致することも確かめました。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f4" viewBox="0 0 293 173" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f4">国士無双の向聴数が「n以下」になる確率。4以下が0.69%、5以下が3.8%、6以下が13.6%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">4向聴以下</text><rect x="84" y="8" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="94" y="22">0.7%</text><text x="4" y="55">5向聴以下</text><rect x="84" y="41" width="6" height="18" rx="4" fill="#ff7ad9"/><text x="98" y="55">3.8%</text><text x="4" y="88">6向聴以下</text><rect x="84" y="74" width="22" height="18" rx="4" fill="#34e5ff"/><text x="114" y="88">13.6%</text><text x="4" y="121">7向聴以下</text><rect x="84" y="107" width="53" height="18" rx="4" fill="#34e5ff"/><text x="145" y="121">33.1%</text><text x="4" y="154">8向聴以下</text><rect x="84" y="140" width="94" height="18" rx="4" fill="#34e5ff"/><text x="186" y="154">58.5%</text></g></svg></div>
+<figcaption>図5：配牌13枚の「国士無双だけを見た向聴数」がn以下になる確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">国士の向聴数</th><th scope="col">確率（%）</th><th scope="col">何回に1回</th></tr></thead><tbody><tr><th scope="row">3向聴</th><td class="num hi">0.07</td><td class="num">1,444</td></tr><tr><th scope="row">4向聴</th><td class="num hi">0.61</td><td class="num">163</td></tr><tr><th scope="row">5向聴</th><td class="num hi">3.14</td><td class="num">32</td></tr><tr><th scope="row">6向聴</th><td class="num hi">9.81</td><td class="num">10</td></tr><tr><th scope="row">7向聴</th><td class="num hi">19.49</td><td class="num">5</td></tr><tr><th scope="row">8向聴</th><td class="num hi">25.32</td><td class="num">4</td></tr><tr><th scope="row">9向聴</th><td class="num hi">22.05</td><td class="num">5</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月29日）。通常手と七対子を含めた最小の向聴数は、<a href="/articles/mahjong-haipai-shanten">配牌のシャンテン分布の記事</a>にあります。</p>
+<ul>
+<li>6向聴以下の13.6%は、約7回に1回です。</li>
+<li>7向聴以下だと33.1%と、3回に1回ほどになります。国士無双に近いとは言いにくい水準です。</li>
+</ul>
+
+<h2 id="kyushu">九種九牌になる確率</h2>
+<p><b>結論：么九牌が9種類以上になるのは、14枚で0.32%、約309回に1回です。宣言できる時点は親も子も14枚で、配牌13枚だけで数えた参考値は0.15%です。</b></p>
+<p>九種九牌は、配牌と最初のツモで、么九牌が9種類以上あるときに、流局を宣言できる決まりです。親は配牌の14枚、子は最初のツモの後の14枚で数えます（卓のルールで、採用しない場合もあります）。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f5" viewBox="0 0 293 74" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f5">九種九牌（么九牌が9種類以上）になる確率。13枚で0.148%、14枚で0.323%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">13枚</text><rect x="48" y="8" width="21" height="18" rx="4" fill="#34e5ff"/><text x="77" y="22">0.148%</text><text x="4" y="55">14枚</text><rect x="48" y="41" width="45" height="18" rx="4" fill="#ff7ad9"/><text x="101" y="55">0.323%</text></g></svg></div>
+<figcaption>図6：么九牌が9種類以上になる確率。13枚は配牌だけで数えた参考値、14枚は宣言できる時点（親の配牌、子の最初のツモの後）です（厳密計算、2026年11月29日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">么九牌の種類数（14枚）</th><th scope="col">ちょうど（%）</th><th scope="col">n種類以上（%）</th><th scope="col">以上は何回に1回</th></tr></thead><tbody><tr><th scope="row">8種類</th><td class="num">1.8714</td><td class="num hi">2.1948</td><td class="num">46</td></tr><tr><th scope="row">9種類</th><td class="num">0.2954</td><td class="num hi">0.3234</td><td class="num">309</td></tr><tr><th scope="row">10種類</th><td class="num">0.0268</td><td class="num hi">0.0281</td><td class="num">3,563</td></tr><tr><th scope="row">11種類</th><td class="num">0.0013</td><td class="num hi">0.0013</td><td class="num">77,190</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月29日）。14枚は、他家の鳴きが入る前の、最初の状態です。</p>
+<ul>
+<li>14枚で10種類以上は0.028%、約3,563回に1回です。</li>
+<li>11種類以上は0.0013%、約77,190回に1回です。</li>
+<li>13枚と14枚の差は、最初のツモで1枚増えるぶんです。同じ「9種類以上」でも、確率は約2.2倍に増えます。</li>
+</ul>
+
+<h2 id="jissen">実戦の数字との違い</h2>
+<p><b>結論：1人の手の九種九牌は0.32%ですが、1局で4人の誰かに起きる確率は、概算で約1.3%です（4人を独立と見た計算）。</b>牌譜の集計では、全局の約1.04%という報告があります。</p>
+<figure class="hf"><div class="scroll-x"><svg role="img" aria-labelledby="f6" viewBox="0 0 293 140" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="f6">14枚で么九牌がn種類以上になる確率。8種類以上が2.19%、9種類以上が0.32%、10種類以上が0.028%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">7種類以上</text><rect x="80" y="8" width="84" height="18" rx="4" fill="#34e5ff"/><text x="172" y="22">9.386%</text><text x="4" y="55">8種類以上</text><rect x="80" y="41" width="20" height="18" rx="4" fill="#34e5ff"/><text x="108" y="55">2.195%</text><text x="4" y="88">9種類以上</text><rect x="80" y="74" width="3" height="18" rx="4" fill="#ff7ad9"/><text x="91" y="88">0.323%</text><text x="4" y="121">10種類以上</text><rect x="80" y="107" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="90" y="121">0.028%</text></g></svg></div>
+<figcaption>図7：14枚（親の配牌）で么九牌がn種類以上になる確率（厳密計算、2026年11月29日）。</figcaption></figure>
+<ul>
+<li>牌譜の約1.04%は、note「【統計麻雀】和了と流局の比率」の集計です。403万局のうち、九種九牌の流局が41,942回（流局646,809回の6.48%）と書かれています（2026年11月29日に確認）。</li>
+<li>この記事の概算より小さい理由は、宣言しなかった局が数に入らないこと、ルールや対象の違いなどが考えられます。ただし、元データの条件（ルール・段位）は書かれていなかったため、原因は確かめていません。</li>
+<li>国士無双に向かうかどうかは、種類数のほか、場に見える牌と点数状況で決まります。目安は、Jantenが「9種類は流す、10種類は迷う、11〜12種類は狙う」と書いています。この記事は、その種類数がどれくらい出るかを数えたものです。</li>
+</ul>
+
+<h2 id="kensan">数え方と検算</h2>
+<p><b>結論：厳密計算を、別の書き方の乱数と、すでに公開されている数字の2つで照らし合わせ、一致しました。</b>数えた条件も書いておきます。</p>
+<div class="scroll-x"><table class="cmp"><caption class="muted" style="text-align:left;caption-side:top;padding:0 0 6px">← 横にスクロールできます</caption><thead><tr><th scope="col">検算</th><th scope="col">この記事の値</th><th scope="col">比べた値</th></tr></thead><tbody><tr><th scope="row">厳密計算 vs 乱数（13枚・4億回）</th><td class="num">42セルで最大 z=2.83</td><td class="num">1億回×4シード</td></tr><tr><th scope="row">厳密計算 vs 乱数（14枚・4億回）</th><td class="num">30セルで最大 z=2.95</td><td class="num">1億回×4シード</td></tr><tr><th scope="row">エンジン（国士の向聴数）</th><td class="num">20万配牌で不一致0</td><td class="num">雀トレのエンジン</td></tr><tr><th scope="row">九種九牌（14枚）</th><td class="num">0.32%</td><td class="num">Jantenの約0.32%</td></tr><tr><th scope="row">13枚で9種類以上</th><td class="num">0.15%</td><td class="num">Jantenの約0.15%</td></tr></tbody></table></div>
+<ol>
+<li>厳密計算：么九牌13種類それぞれに入る枚数（0〜4枚）の組み合わせと、么九牌以外の84枚から取る組み合わせを、全部足し合わせました。合計は、13枚で136C13通り、14枚で136C14通りと一致しました。</li>
+<li>乱数：C言語で、牌136枚から13枚（14枚）を取る作業を1億回、乱数の種を変えて4回。種類数・枚数・向聴数の全セルで、最大の z は2.95でした（セルは約70個あるので、2〜3程度の値は偶然の範囲です）。</li>
+<li>外部の数字：Janten（九種九牌のページ）は、14枚で約0.32%、13枚で約0.15%としています。この記事の0.323%・0.148%と、小数第2位まで同じです。</li>
+</ol>
+<p>これは、麻雀の仕組みを数字で確かめるための記事で、賭けを勧めるものではありません。</p>
+
+<h2 id="hikaku">参考にした資料</h2>
+<p>2026年11月29日に、次の2ページを開いて、数字を照らし合わせました。</p>
+<ul>
+<li>Janten「九種九牌とは？」（https://janten.net/guide/kyuushu ）：14枚で約0.32%・13枚で約0.15%と、種類数ごとの推奨判断の表。種類数ごとの確率の表はありません。</li>
+<li>note「【統計麻雀】和了と流局の比率」（https://note.com/hagure_melon/n/nbc0ae46c3004 、2020年4月公開）：403万局の牌譜から九種九牌を約1.04%と集計。ルールや段位などの条件は書かれていません。</li>
+</ul>
+<p>この2ページに載っていない、種類数ごと・向聴数ごとの確率と、何回に1回かは、この記事で全部数えました。</p>
+
+<h2 id="matome">まとめ</h2>
+<ul>
+<li>配牌13枚の么九牌は、平均4.97枚。4〜6枚が63%。0枚は0.13%、約773回に1回です。</li>
+<li>国士無双の向聴数が4以下は0.69%、5以下は3.8%、6以下は13.6%です。</li>
+<li>九種九牌（9種類以上）は、14枚で0.32%（約309回に1回）、13枚で0.15%です。</li>
+<li>検算は、乱数4億回×2条件と、Jantenの公開値との一致で行いました（2026年11月29日）。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<ul><li>Q. 麻雀の配牌に、么九牌は何枚入りますか？<br>A. 子の配牌13枚で平均4.97枚です（52÷136×13）。いちばん多いのは5枚の23.4%、次が4枚の20.6%、6枚の19.1%です。</li><li>Q. 九種九牌になる確率はどれくらいですか？<br>A. 么九牌が9種類以上になるのは、14枚（親の配牌、または子の最初のツモの後）で0.32%、約309回に1回です。宣言できるのは14枚の時点で、親も子も同じです。配牌13枚だけで数えた参考値は0.15%です（Jantenも併記）。他家の鳴きで最初のツモが回ってこない局は含みません。</li><li>Q. 么九牌が0枚の配牌は、どれくらいまれですか？<br>A. 0.13%で、約773回に1回です。1枚以下まで広げると1.34%、2枚以下で6.4%です。</li><li>Q. 国士無双の向聴数が小さい配牌は、どれくらいありますか？<br>A. 国士無双だけを見た向聴数が4以下になるのは0.69%、5以下は3.8%、6以下は13.6%です（13枚）。</li><li>Q. 九種九牌は、実戦ではもっと多く起きませんか？<br>A. 1人の手は0.32%ですが、1局で4人のうち誰かに起きる確率は、4人を独立とした概算で約1.3%です。牌譜403万局の集計ではその約1.04%、というnoteの報告があります。差は、宣言しなかった局が含まれないためか、ルールの違いか、この記事では確かめていません。</li></ul>
+
+<div class="cta">
+<p style="margin:0 0 6px">次の1アクション：雀トレの一人麻雀で、配牌の向聴数を見てみる。</p>
+<p style="margin:0">・配牌ごとにシャンテンと待ちが出る → <a href="/rules/">麻雀のいろは（れんしゅうタブ）</a><br>
+・1問ずつ答え合わせ → <a href="/drill">何切るドリル</a></p>
+</div>
+
+<h2>次に読む</h2>
+<ul style="list-style:none;padding:0;margin:0">
+<li><a class="next" href="/articles/mahjong-haipai-shanten"><b>麻雀の配牌は平均何シャンテン？10万回の配牌を数えた結果</b>通常手・七対子・国士無双を含めた、配牌の向聴数の分布。</a></li>
+<li><a class="next" href="/articles/mahjong-haipai-dora"><b>麻雀の配牌にドラは何枚入る？親・子と赤ドラの有無で数えた分布表</b>同じ配牌13枚・14枚の、ドラの枚数の分布。</a></li>
+<li><a class="next" href="/articles/mahjong-yaku-beginner"><b>麻雀の役は何から覚える？初心者が最初に覚える5役</b>タンヤオなど、実戦で使う役の入口。</a></li>
+</ul>
+
+</div>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-11-29">2026年11月29日</time></p>
+<footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
