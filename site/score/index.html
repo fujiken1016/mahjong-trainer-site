@@ -811,5 +811,43 @@ renderTable(); renderCalc(); renderFu();
 </script>
 
 <p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-22">2026年8月22日</time>　最終更新：<time datetime="2026-10-23">2026年10月23日</time></p>
+<style id="k86-mobile">
+/* K86(J839) スマホ起点：早見表の補助文字を 9〜10px → 11.5〜12px、それ以外の文字は13〜14px以上、タップ標的を48px以上へ。表の4列幅は維持（375pxで折れないことを実測） */
+.kiriage{font-size:14px;min-height:48px}
+thead th{font-size:13px}
+th.fu{font-size:13px}
+th.fu small{font-size:11px}
+.tsu{font-size:11.5px}
+.only{font-size:11px}
+td button.cell{min-height:48px}
+.dash{font-size:14px}
+.limits .han{font-size:13px;width:56px}
+.limits .pts small{font-size:12px}
+.detail .t{font-size:14px}
+.detail .v .s{font-size:13px}
+.note{font-size:13px}
+.lbl{font-size:13px}
+.chips button{min-height:48px}
+.chips.small button{min-height:44px;font-size:14px}
+.step .val{font-size:15px}
+.step .val small{font-size:11px}
+.result .head{font-size:13px}
+.mrow .mno{font-size:12px}
+.mrow .seg button{min-height:48px;font-size:13px}
+.fuout .sum .raw{font-size:13px}
+.fuout .items{font-size:13px}
+.fuout th,.fuout td{font-size:13px}
+.fuout thead th{font-size:12px}
+.fuout th.rh{font-size:12px}
+.aff .pr{font-size:12px}
+.aff .item .tx b{font-size:14px}
+.aff .item .tx small{font-size:12px}
+.aff .links a{font-size:13px;min-height:48px;display:inline-flex;align-items:center}
+.mrow .yao{min-height:48px;font-size:13px}
+button[style*="font-size:12px"]{font-size:13px!important}
+.detail .x{min-width:48px;min-height:48px}
+.aff .item a{min-height:48px;font-size:13px}
+.seg button,.mode button,header button{min-height:48px}
+</style>
 </body>
 </html>
