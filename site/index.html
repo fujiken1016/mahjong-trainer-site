@@ -31,7 +31,7 @@
   .wrap{max-width:960px;margin:0 auto;padding:12px}
   a{color:var(--cyan)}
   button{font-family:inherit}
-  .primary{background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#04121f;font-weight:800;border:none;
+  .primary{background:linear-gradient(135deg,var(--cyan),#3b82f6);color:#04121f;font-weight:700;border:none;
     border-radius:12px;padding:12px 32px;font-size:15px;cursor:pointer;box-shadow:0 4px 16px rgba(52,229,255,.35);
     transition:transform .12s,box-shadow .12s}
   .primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(52,229,255,.5)}
@@ -40,23 +40,23 @@
   .ghost:hover{background:rgba(255,255,255,.14);color:var(--text)}
 
   /* ===== 開始画面 ===== */
-  #start{background:var(--panel);border:1px solid var(--panel-bd);border-radius:22px;padding:30px;max-width:580px;
+  #start{background:var(--panel);border:1px solid var(--panel-bd);border-radius:16px;padding:30px;max-width:580px;
     margin:36px auto;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-  .logo{font-size:34px;font-weight:900;font-style:italic;letter-spacing:.06em;
-    background:linear-gradient(100deg,var(--cyan),var(--magenta) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  .logo{font-size:34px;font-weight:700;font-style:italic;letter-spacing:.06em;
+    color:var(--cyan);
     margin-bottom:4px}
   .logo-sub{font-size:12px;color:var(--sub);letter-spacing:.3em;margin-bottom:14px}
   #start p{font-size:12.5px;color:var(--sub);line-height:1.8;margin-bottom:18px}
   .mode-row{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
   .mode-btn{background:rgba(255,255,255,.06);border:2px solid var(--panel-bd);border-radius:14px;padding:13px 22px;
-    color:var(--text);font-size:15px;font-weight:800;cursor:pointer;transition:all .15s}
+    color:var(--text);font-size:15px;font-weight:700;cursor:pointer;transition:all .15s}
   .mode-btn.sel{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(52,229,255,.35);transform:translateY(-2px)}
   .rules{margin:0 auto 20px;max-width:470px;text-align:left}
   .entry{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 auto 10px;max-width:470px}
   .entry a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:76px;padding:10px 6px;
     border:1px solid var(--panel-bd);border-radius:14px;background:rgba(255,255,255,.04);color:var(--text);text-decoration:none;text-align:center}
   .entry a:hover{border-color:var(--cyan,#2ee6ff)}
-  .entry .e-ic{font-size:22px;line-height:1}
+  .entry .e-ic{font-size:22px;line-height:1;color:var(--cyan);display:inline-flex}
   .entry b{display:block;font-size:15px}
   .entry small{display:block;font-size:13px;color:var(--sub);line-height:1.4}
   #start p.entry-lead{font-size:13px;margin:0 0 14px}
@@ -84,21 +84,21 @@
   #table-wrap{position:relative;overflow:hidden;flex:1;min-height:0}
   #table{width:640px;height:640px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transform-origin:center;
     background:radial-gradient(circle at 50% 46%, #3aa87f 0%, var(--felt1) 44%, var(--felt2) 100%);
-    border-radius:26px;border:4px solid #5a4a2e;
+    border-radius:16px;border:4px solid #5a4a2e;
     box-shadow:inset 0 0 90px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,213,74,.18), 0 14px 40px rgba(0,0,0,.5)}
   .centerbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:196px;height:172px;
-    background:linear-gradient(160deg,#17162e,#0b1226);border-radius:16px;border:2px solid rgba(255,205,90,.45);
+    background:#12172b;border-radius:16px;border:2px solid rgba(255,205,90,.45);
     box-shadow:0 6px 24px rgba(0,0,0,.55), 0 0 18px rgba(255,205,90,.12);
     display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 6px;gap:1px}
-  .cb-kyoku{font-size:17px;font-weight:900;font-style:italic;line-height:1.2;
-    background:linear-gradient(100deg,var(--gold),#ff9d5c);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .cb-kyoku{font-size:17px;font-weight:700;font-style:italic;line-height:1.2;
+    color:var(--gold)}
   .cb-sub{font-size:10px;color:var(--sub);white-space:nowrap}
   .cb-dora{display:flex;gap:2px;align-items:center}
   .cb-mid{display:flex;align-items:center;justify-content:space-between;width:100%;gap:2px}
   .cb-core{display:flex;flex-direction:column;align-items:center;gap:1px;flex:1;min-width:0}
-  .cb-score{font-size:11.5px;font-weight:800;color:var(--gold);line-height:1.25;white-space:nowrap}
+  .cb-score{font-size:11.5px;font-weight:700;color:var(--gold);line-height:1.25;white-space:nowrap}
   .cb-score .w{font-size:9.5px;color:var(--sub);font-weight:600;margin-right:2px}
-  .cb-score .ri{color:var(--bad);font-size:9px;font-weight:800;margin-left:2px}
+  .cb-score .ri{color:var(--bad);font-size:9px;font-weight:700;margin-left:2px}
   .cb-score.turnp .w{color:var(--cyan)}
 
   .rv{position:absolute;top:50%;left:50%;width:174px;height:150px;
@@ -119,12 +119,12 @@
   @keyframes glowPulse{0%,100%{box-shadow:0 0 6px rgba(52,229,255,.25)}50%{box-shadow:0 0 18px rgba(52,229,255,.6)}}
   .pc-1{right:8px;bottom:8px}.pc-2{top:8px;right:8px}.pc-3{top:8px;left:8px}
   .avatar{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
-    font-size:14px;font-weight:900;color:#fff;border:2px solid rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.5)}
-  .av0{background:linear-gradient(135deg,#38bdf8,#6366f1)} .av1{background:linear-gradient(135deg,#f472b6,#a855f7)}
+    font-size:14px;font-weight:700;color:#fff;border:2px solid rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+  .av0{background:#38bdf8} .av1{background:#f472b6}
   .av2{background:linear-gradient(135deg,#34d399,#0d9488)} .av3{background:linear-gradient(135deg,#fbbf24,#f43f5e)}
-  .pc-name{font-size:11px;font-weight:800;line-height:1.3}
-  .pc-score{font-size:12px;font-weight:800;color:var(--gold)}
-  .riichi-flag{background:linear-gradient(135deg,#ff4060,#ff9d3c);color:#fff;font-size:9.5px;font-weight:800;
+  .pc-name{font-size:11px;font-weight:700;line-height:1.3}
+  .pc-score{font-size:12px;font-weight:700;color:var(--gold)}
+  .riichi-flag{background:linear-gradient(135deg,#ff4060,#ff9d3c);color:#fff;font-size:9.5px;font-weight:700;
     border-radius:5px;padding:1.5px 6px;animation:riichiBlink 1.1s ease-in-out infinite}
   @keyframes riichiBlink{0%,100%{opacity:1}50%{opacity:.55}}
 
@@ -132,9 +132,9 @@
   .userzone{background:var(--panel);border:1.5px solid var(--panel-bd);border-radius:14px;padding:6px 12px;flex:none}
   .userzone.turn{border-color:var(--cyan);animation:glowPulse 1.4s ease-in-out infinite}
   .user-head{display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}
-  .pname{font-weight:800;font-size:12.5px}
+  .pname{font-weight:700;font-size:12.5px}
   .pwind{font-size:10px;color:var(--sub)}
-  .pscore{font-size:13px;font-weight:800;color:var(--gold)}
+  .pscore{font-size:13px;font-weight:700;color:var(--gold)}
   .handrow{display:flex;align-items:flex-end;gap:10px;justify-content:center}
   .hand{display:flex;align-items:flex-end;gap:2px;flex-wrap:nowrap;justify-content:center;margin-top:4px;flex:1;min-width:0}
   .hand .tsumo{margin-left:1.2%}
@@ -159,10 +159,10 @@
   .mini.pop{animation:tilePop .3s ease-out}
   @keyframes tilePop{from{transform:scale(1.7) translateY(-8px);opacity:.3}to{transform:none;opacity:1}}
   .controls{display:flex;gap:10px;align-items:center;margin-top:4px;min-height:0;flex-wrap:wrap;justify-content:center}
-  #riichi-btn{background:linear-gradient(135deg,#ff4060,#ff9d3c);color:#fff;font-weight:900;border:none;border-radius:11px;
+  #riichi-btn{background:linear-gradient(135deg,#ff4060,#ff9d3c);color:#fff;font-weight:700;border:none;border-radius:11px;
     padding:10px 22px;font-size:14px;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(255,64,96,.4);letter-spacing:.1em}
   #riichi-btn.armed{outline:3px solid #fff;animation:riichiBlink 1s infinite}
-  #kan-btn{background:linear-gradient(135deg,var(--gold),#ff9d5c);color:#3a2404;font-weight:900;border:none;border-radius:11px;
+  #kan-btn{background:linear-gradient(135deg,var(--gold),#ff9d5c);color:#3a2404;font-weight:700;border:none;border-radius:11px;
     padding:10px 22px;font-size:14px;cursor:pointer;display:none;letter-spacing:.1em;box-shadow:0 4px 14px rgba(255,213,74,.35)}
   #undo-btn{display:none}
   .status-note{font-size:12px;color:#bfe3ff}
@@ -170,10 +170,10 @@
   /* ===== フィードバック（卓上オーバーレイ） ===== */
   .fb{position:absolute;bottom:8px;left:10px;width:min(62%,540px);z-index:6;
     background:rgba(8,12,38,.85);border:1px solid var(--panel-bd);border-radius:12px;padding:6px 10px;
-    display:flex;flex-direction:column;gap:6px;max-height:126px;overflow-y:auto;backdrop-filter:blur(2px)}
+    display:flex;flex-direction:column;gap:6px;max-height:126px;overflow-y:auto}
   .fb-item{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:4px}
   .fb-item:last-child{border-bottom:none;padding-bottom:0}
-  .fb .mark{font-size:16px;font-weight:900;line-height:1.3;flex:none;animation:gradePop .35s ease-out}
+  .fb .mark{font-size:16px;font-weight:700;line-height:1.3;flex:none;animation:gradePop .35s ease-out}
   .fb-k{color:var(--sub);font-size:10px;margin-right:4px}
   @keyframes gradePop{from{transform:scale(2.1) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
   .g-best{color:var(--good);text-shadow:0 0 12px rgba(74,222,128,.6)}
@@ -188,8 +188,8 @@
     display:flex;align-items:center;gap:12px;background:rgba(8,12,38,.92);border:1.5px solid var(--panel-bd);
     border-radius:18px;padding:12px 26px;box-shadow:0 12px 40px rgba(0,0,0,.55);
     animation:toastIn 1.6s ease forwards;white-space:nowrap}
-  .grade-toast .tmark{font-size:46px;font-weight:900;line-height:1}
-  .grade-toast .tlabel{font-size:16px;font-weight:800}
+  .grade-toast .tmark{font-size:46px;font-weight:700;line-height:1}
+  .grade-toast .tlabel{font-size:16px;font-weight:700}
   .grade-toast .tsub{font-size:11.5px;color:var(--sub);margin-top:2px}
   @keyframes toastIn{0%{transform:translateX(-50%) scale(.4);opacity:0}
     12%{transform:translateX(-50%) scale(1.12);opacity:1}
@@ -205,19 +205,19 @@
   .cutin.riichi .cutin-band{background:linear-gradient(90deg,transparent,rgba(255,64,96,.92),rgba(255,157,60,.92),transparent)}
   .cutin.call .cutin-band{background:linear-gradient(90deg,transparent,rgba(74,222,128,.9),rgba(52,229,255,.9),transparent);height:90px}
   .cutin.yakuman .cutin-band{background:linear-gradient(90deg,transparent,rgba(255,213,74,.95),rgba(255,64,96,.95),transparent);height:150px}
-  .cutin-text{position:relative;font-size:58px;font-weight:900;font-style:italic;letter-spacing:.2em;color:#fff;
+  .cutin-text{position:relative;font-size:58px;font-weight:700;font-style:italic;letter-spacing:.2em;color:#fff;
     text-shadow:0 0 20px rgba(255,255,255,.95),0 5px 0 rgba(0,0,0,.35);animation:textIn .95s ease forwards}
   @keyframes bandIn{0%{transform:translateX(-55%) skewY(-4deg);opacity:0}16%{transform:translateX(0) skewY(-4deg);opacity:1}
     80%{transform:translateX(6%) skewY(-4deg);opacity:1}100%{transform:translateX(22%) skewY(-4deg);opacity:0}}
   @keyframes textIn{0%{transform:scale(2.4);opacity:0}20%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.9);opacity:0}}
 
   /* ===== モーダル ===== */
-  #overlay{position:fixed;inset:0;background:rgba(4,8,26,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;backdrop-filter:blur(3px)}
+  #overlay{position:fixed;inset:0;background:rgba(4,8,26,.8);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
   #overlay.show{display:flex}
-  .modal{background:linear-gradient(160deg,#1c1a45,#101736);border:1px solid var(--panel-bd);border-radius:20px;padding:22px;
+  .modal{background:#15193a;border:1px solid var(--panel-bd);border-radius:16px;padding:22px;
     max-width:660px;width:100%;max-height:88vh;overflow-y:auto;animation:modalIn .25s ease-out;box-shadow:0 24px 80px rgba(0,0,0,.6)}
   @keyframes modalIn{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-  .modal h2{font-size:17px;margin-bottom:12px;font-weight:800}
+  .modal h2{font-size:17px;margin-bottom:12px;font-weight:700}
   .modal .hand-show{display:flex;gap:3px;flex-wrap:wrap;margin:10px 0;align-items:center}
   .modal .hand-show .mini{width:27px;height:36px}
   .modal .hand-show .mini svg{width:22px}
@@ -227,7 +227,7 @@
   .modal .hand-show .meld-gap{width:12px}
   .yaku-list{font-size:13px;line-height:1.9;margin:8px 0;color:#c6d2f0}
   .yaku-list b{color:var(--text)}
-  .pts-line{font-size:17px;font-weight:900;margin:10px 0;color:var(--gold)}
+  .pts-line{font-size:17px;font-weight:700;margin:10px 0;color:var(--gold)}
   .score-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
   .score-table td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
   .delta-plus{color:var(--good)} .delta-minus{color:var(--bad)}
@@ -317,7 +317,7 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
 <script src="/oc.js" defer></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"お金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"かかりません。すべての機能を無料で使えます。会員登録やメールアドレスの入力も不要です。"}},{"@type":"Question","name":"賭け事に使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えません。雀トレは麻雀のルールと戦術を学ぶための学習ツールであり、現金・賭け金・換金性のあるポイントは一切扱いません。 アプリ内の点数はゲーム上の数値です。"}},{"@type":"Question","name":"スマートフォンでも動きますか？","acceptedAnswer":{"@type":"Answer","text":"動きます。縦持ちのスマートフォン画面を前提に作っており、横持ちやタブレット、パソコンでも利用できます。"}},{"@type":"Question","name":"データはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"ルール設定や学習の進み具合は、お使いのブラウザの中（ローカルストレージ）にのみ保存されます。 サーバーに個人情報を送信することはありません。詳しくはプライバシーポリシーをご覧ください。"}},{"@type":"Question","name":"ルールを知らなくても遊べますか？","acceptedAnswer":{"@type":"Answer","text":"実戦モードはルールを一通り知っている前提です。全く初めての方は、先に麻雀のいろはのレッスンから始めてください。 🔰 麻雀のいろは 🀄 何切るドリル 🧮 点数計算 📖 記事一覧"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"お金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"かかりません。すべての機能を無料で使えます。会員登録やメールアドレスの入力も不要です。"}},{"@type":"Question","name":"賭け事に使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えません。雀トレは麻雀のルールと戦術を学ぶための学習ツールであり、現金・賭け金・換金性のあるポイントは一切扱いません。 アプリ内の点数はゲーム上の数値です。"}},{"@type":"Question","name":"スマートフォンでも動きますか？","acceptedAnswer":{"@type":"Answer","text":"動きます。縦持ちのスマートフォン画面を前提に作っており、横持ちやタブレット、パソコンでも利用できます。"}},{"@type":"Question","name":"データはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"ルール設定や学習の進み具合は、お使いのブラウザの中（ローカルストレージ）にのみ保存されます。 サーバーに個人情報を送信することはありません。詳しくはプライバシーポリシーをご覧ください。"}},{"@type":"Question","name":"ルールを知らなくても遊べますか？","acceptedAnswer":{"@type":"Answer","text":"実戦モードはルールを一通り知っている前提です。全く初めての方は、先に麻雀のいろはのレッスンから始めてください。 麻雀のいろは 何切るドリル 点数計算 記事一覧"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"雀トレ｜麻雀の初心者向け練習ツール｜ルールから点数計算まで無料","url":"https://mahjong.mainichi-lab.com/","inLanguage":"ja","datePublished":"2026-08-02","dateModified":"2026-11-15"}</script>
 <style id="k86-mobile">
 /* K86(J839) スマホ起点：開始画面と解説の文字を14px以上・タップ標的48px。対局盤面（縮尺表示）は触らない。ピンチ拡大を許可（WCAG 1.4.4）し、二度押し拡大だけ止める */
@@ -359,9 +359,9 @@ html{touch-action:manipulation}
     <!-- J516 2026-11-15: 初見の人が「ルール設定17項目の壁」から始まっていた。手本（ゲームエイト雀魂攻略の上部クイックナビ／
          麻雀ウザク式何切る？の「1日1回チャレンジ」）に倣い、最初の1画面に入口を3つ置く。設定は折りたたむ。 -->
     <nav class="entry" aria-label="はじめての方の入口">
-      <a href="rules/"><span class="e-ic" aria-hidden="true">🔰</span><span><b>はじめて</b><small>10課で学ぶ</small></span></a>
-      <a href="/drill"><span class="e-ic" aria-hidden="true">🀄</span><span><b>今日の1問</b><small>毎日の何切る</small></span></a>
-      <a href="/score/"><span class="e-ic" aria-hidden="true">🧮</span><span><b>点数早見表</b><small>符と翻で引く</small></span></a>
+      <a href="rules/"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span><b>はじめて</b><small>10課で学ぶ</small></span></a>
+      <a href="/drill"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span><b>今日の1問</b><small>毎日の何切る</small></span></a>
+      <a href="/score/"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span><span><b>点数早見表</b><small>符と翻で引く</small></span></a>
     </nav>
     <p class="entry-lead">ルールが分かる人は、そのまま下の「対局開始」でAI3人と打てます。</p>
     <div class="mode-row">
@@ -409,7 +409,7 @@ html{touch-action:manipulation}
     </div>
     </details>
     <button class="primary" id="start-btn">対局開始</button>
-    <p class="k86-links" style="margin-top:14px"><a href="/drill">← ドリルモードへ</a>　<a href="rules/">🔰 麻雀を基礎から学ぶ</a>　<a href="/articles/">📖 初心者向け記事</a></p>
+    <p class="k86-links" style="margin-top:14px"><a href="/drill">← ドリルモードへ</a>　<a href="rules/">麻雀を基礎から学ぶ</a>　<a href="/articles/">初心者向け記事</a></p>
     <div style="margin-top:12px;font-size:13px;line-height:1.85;color:var(--sub)">
       <nav class="fnav"><a href="/articles/">記事一覧</a><span class="sep" aria-hidden="true">／</span><a href="/privacy">プライバシーポリシー</a><span class="sep" aria-hidden="true">／</span><a href="/disclaimer">免責事項</a><span class="sep" aria-hidden="true">／</span><a href="/about">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/contact">お問い合わせ</a></nav>
       麻雀のルールと戦術を学ぶための無料の練習ツールです。現金・賭け金は一切扱いません。
@@ -488,10 +488,10 @@ html{touch-action:manipulation}
       <p>実戦モードはルールを一通り知っている前提です。全く初めての方は、先に<a href="rules/">麻雀のいろは</a>のレッスンから始めてください。</p>
 
       <div class="lnk">
-        <a href="rules/">🔰 麻雀のいろは</a>
-        <a href="/drill">🀄 何切るドリル</a>
-        <a href="/score/">🧮 点数計算</a>
-        <a href="/articles/">📖 記事一覧</a>
+        <a href="rules/">麻雀のいろは</a>
+        <a href="/drill">何切るドリル</a>
+        <a href="/score/">点数計算</a>
+        <a href="/articles/">記事一覧</a>
       </div>
     </section>
   </div>
@@ -2168,7 +2168,7 @@ async function showFinal(){
     <table class="score-table">${rows}</table>
     <div class="yaku-list">判定 ${graded.length}打 ／ ◎最善 ${bestCnt}打（${graded.length?Math.round(bestCnt/graded.length*100):0}%）／ 要見直し ${missCnt}打</div>`;
   while (true){
-    const c = await showChoice(html, ["📖 振り返りを見る", "もう一度遊ぶ", "ルール変更"]);
+    const c = await showChoice(html, ["振り返りを見る", "もう一度遊ぶ", "ルール変更"]);
     if (c === 1){ startGame(); return; }
     if (c === 2){ resetToStart(); return; }
     await showReview();
@@ -2205,7 +2205,7 @@ function showReview(){
         $("modal-content").innerHTML = `
           <h2>振り返り（鳴き判断） <span style="font-size:12px;color:var(--sub)">${e.label} ${e.junme}巡目${d.threats?`／${d.threats}リーチ中`:""}</span></h2>
           <div style="display:flex;align-items:center;gap:10px">
-            <span class="mark g-${e.grade}" style="font-size:30px;font-weight:900">${marks[e.grade]||""}</span>
+            <span class="mark g-${e.grade}" style="font-size:30px;font-weight:700">${marks[e.grade]||""}</span>
             <span style="font-size:12px;color:var(--sub)">捨て牌 <span class="mini">${faceSvg(d.callTile)}</span>　ドラ表示 ${d.dora.map(x=>`<span class="mini">${faceSvg(x.t,x.red)}</span>`).join("")}</span>
           </div>
           <div class="hand-show">${handHtml}</div>
@@ -2243,7 +2243,7 @@ function showReview(){
       $("modal-content").innerHTML = `
         <h2>振り返り <span style="font-size:12px;color:var(--sub)">${e.label} ${e.junme}巡目${d.threats?`／${d.threats}リーチ中`:""}${d.riichiDecl?"／リーチ宣言":""}</span></h2>
         <div style="display:flex;align-items:center;gap:10px">
-          <span class="mark g-${e.grade}" style="font-size:30px;font-weight:900">${marks[e.grade]||""}</span>
+          <span class="mark g-${e.grade}" style="font-size:30px;font-weight:700">${marks[e.grade]||""}</span>
           <span style="font-size:12px;color:var(--sub)">ドラ表示 ${d.dora.map(x=>`<span class="mini">${faceSvg(x.t,x.red)}</span>`).join("")}</span>
         </div>
         <div class="hand-show">${handHtml}</div>
