@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻雀の配牌に対子は何組？3組以上は15.4%、4組以上は2.2%｜七対子が近い配牌を数えた | 雀トレ</title>
+<meta name="description" content="麻雀の配牌13枚に対子が3組以上ある確率は15.4%、4組以上は2.2%。対子の数ごとに、七対子が標準形より近い割合（3組47%・4組84%）と、1ツモで対子が増える確率を、厳密計算と乱数8,000万回で数えました。">
+<link rel="canonical" href="https://mahjong.mainichi-lab.com/articles/mahjong-haipai-toitsu">
+<meta property="og:title" content="麻雀の配牌に対子は何組？">
+<meta property="og:site_name" content="雀トレ">
+<meta property="og:image" content="https://mahjong.mainichi-lab.com/og_mahjong_toitsu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://mahjong.mainichi-lab.com/og_mahjong_toitsu.jpg">
+<meta property="og:description" content="配牌13枚に対子が3組以上は15.4%、4組以上は2.2%。七対子が標準形より近い割合と、1ツモで対子が増える確率を、厳密計算と乱数8,000万回で数えました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahjong.mainichi-lab.com/articles/mahjong-haipai-toitsu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/_legal_style.css">
+<link rel="stylesheet" href="/_article_style.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌に対子は何組？3組以上は15.4%、4組以上は2.2%｜七対子が近い配牌を数えた","datePublished":"2026-11-30","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-toitsu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-30"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"配牌の対子の数と七対子","item":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-toitsu"}]}</script>
+<script src="/oc.js" defer></script>
+<style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(52,229,255,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#141238;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="/">← 雀トレに戻る</a>
+<h1>麻雀の配牌に対子は何組？3組以上は15.4%、4組以上は2.2%｜七対子が近い配牌を数えた</h1>
+
+<div class="card">
+<p class="lead">先に結論です。配牌13枚で、対子（同じ牌が2枚以上ある牌の種類）が3組以上あるのは15.4%（約6.5回に1回）、4組以上は2.2%（約46回に1回）です。七対子の向聴数が標準形より小さい配牌は、全体で17.0%。対子が3組なら47%、4組なら84%です。</p>
+
+<div class="rulebox">
+<p>この記事の数字の出どころ：牌136枚から13枚または14枚を取る、全部の組み合わせを数えました（厳密計算）。同じ式を別の書き方のC言語で、乱数2,000万回ずつ4回数えて照らし合わせています（2026年11月30日に計算）。標準形との比較は、C言語の8,000万回と、雀トレのエンジンの800万回で数えました。他家の鳴きや、実際の打ち方は入っていません。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+<p class="t">目次</p>
+<ol>
+<li><a href="#bun">配牌の対子は、何組あるのが普通か</a></li>
+<li><a href="#oya">親の14枚だと、どれだけ変わるか</a></li>
+<li><a href="#hikaku">対子の数ごとに、七対子と標準形はどちらが近いか</a></li>
+<li><a href="#tsumo">ツモで対子は増えるのか</a></li>
+<li><a href="#kensan">数え方と検算</a></li>
+<li><a href="#shiryo">参考にした資料</a></li>
+<li><a href="#matome">まとめ</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="bun">配牌の対子は、何組あるのが普通か</h2>
+<p><b>結論：子の配牌13枚で、対子は1組が37.0%、2組が34.7%、3組が13.2%です。平均は1.55組です。</b>（厳密計算、2026年11月30日時点）</p>
+<p>ここでの対子は、同じ牌が2枚以上ある牌の種類の数です。3枚や4枚ある牌も1組と数えます。七対子は同じ牌を2組にできないので、この数え方が七対子の向聴数につながります。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p1" viewBox="0 0 293 206" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="p1">配牌13枚の対子の数の確率。1組が37.0%、2組が34.7%、3組が13.2%、0組が12.9%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">0組</text><rect x="48" y="8" width="28" height="18" rx="4" fill="#7f93c9"/><text x="84" y="22">12.9%</text><text x="4" y="55">1組</text><rect x="48" y="41" width="81" height="18" rx="4" fill="#34e5ff"/><text x="137" y="55">37.0%</text><text x="4" y="88">2組</text><rect x="48" y="74" width="76" height="18" rx="4" fill="#34e5ff"/><text x="132" y="88">34.7%</text><text x="4" y="121">3組</text><rect x="48" y="107" width="29" height="18" rx="4" fill="#7f93c9"/><text x="85" y="121">13.2%</text><text x="4" y="154">4組</text><rect x="48" y="140" width="5" height="18" rx="4" fill="#7f93c9"/><text x="61" y="154">2.1%</text><text x="4" y="187">5組</text><rect x="48" y="173" width="2" height="18" rx="4" fill="#7f93c9"/><text x="58" y="187">0.1%</text></g></svg></div>
+<figcaption>図1：子の配牌13枚にある対子（同じ牌が2枚以上ある牌の種類）の数の確率（厳密計算、2026年11月30日）。1〜2組で71.7%を占めます。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><thead><tr><th scope="col">対子の数</th><th scope="col">確率（%）</th><th scope="col">その数以上（%）</th><th scope="col">以上は何回に1回</th><th scope="col">七対子の向聴数</th></tr></thead><tbody><tr><th scope="row">0組</th><td class="num">12.87</td><td class="num hi">100.00</td><td class="num">—</td><td class="num">6</td></tr><tr><th scope="row">1組</th><td class="num">37.03</td><td class="num hi">87.13</td><td class="num">—</td><td class="num">5</td></tr><tr><th scope="row">2組</th><td class="num">34.72</td><td class="num hi">50.10</td><td class="num">2.0</td><td class="num">4</td></tr><tr><th scope="row">3組</th><td class="num">13.21</td><td class="num hi">15.38</td><td class="num">6.5</td><td class="num">3</td></tr><tr><th scope="row">4組</th><td class="num">2.06</td><td class="num hi">2.17</td><td class="num">46</td><td class="num">2</td></tr><tr><th scope="row">5組</th><td class="num">0.115</td><td class="num hi">0.116</td><td class="num">862</td><td class="num">1</td></tr><tr><th scope="row">6組</th><td class="num">0.002</td><td class="num hi">0.002</td><td class="num">6.6万</td><td class="num">0</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月30日時点）。「七対子の向聴数」は6から対子の数を引いた値です。「以上は何回に1回」は、100÷確率を四捨五入した値（10回未満は小数1位）です。</p>
+<ul>
+<li>対子が1組もない配牌は12.9%で、約7.8回に1回です。</li>
+<li>2組以上は50.1%で、ちょうど半分です。</li>
+<li>6組（七対子のテンパイ）は約6.6万回に1回です。</li>
+</ul>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p2" viewBox="0 0 293 140" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="p2">対子がn組以上ある確率。2組以上50.1%、3組以上15.4%、4組以上2.2%、5組以上0.12%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">2組以上</text><rect x="72" y="8" width="75" height="18" rx="4" fill="#34e5ff"/><text x="155" y="22">50.10%</text><text x="4" y="55">3組以上</text><rect x="72" y="41" width="23" height="18" rx="4" fill="#34e5ff"/><text x="103" y="55">15.38%</text><text x="4" y="88">4組以上</text><rect x="72" y="74" width="3" height="18" rx="4" fill="#ff7ad9"/><text x="83" y="88">2.17%</text><text x="4" y="121">5組以上</text><rect x="72" y="107" width="2" height="18" rx="4" fill="#ff7ad9"/><text x="82" y="121">0.12%</text></g></svg></div>
+<figcaption>図2：子の配牌13枚で、対子がn組以上ある確率（厳密計算、2026年11月30日）。</figcaption></figure>
+<p>向聴数が2以下になる、対子4組以上の配牌は2.2%です。約46回に1回なので、1日に10局打っても、4〜5日に1回ほどです。</p>
+
+<h2 id="oya">親の14枚だと、どれだけ変わるか</h2>
+<p><b>結論：親の配牌14枚（切る前）で、対子3組以上は22.9%、4組以上は4.4%です。子の13枚の約1.5倍と約2.0倍です。</b>（厳密計算、2026年11月30日時点）</p>
+<p>牌が1枚増えると、対子の数は大きく変わります。ただし、親は最初に1枚切るので、手に残るのは13枚です。この表は「切る前の目安」と読んでください。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p3" viewBox="0 0 293 140" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="p3">子の13枚と親の14枚で、対子3組以上は15.4%と22.9%、4組以上は2.2%と4.4%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">3組以上 子</text><rect x="84" y="8" width="46" height="18" rx="4" fill="#34e5ff"/><text x="138" y="22">15.4%</text><text x="4" y="55">3組以上 親</text><rect x="84" y="41" width="69" height="18" rx="4" fill="#ff7ad9"/><text x="161" y="55">22.9%</text><text x="4" y="88">4組以上 子</text><rect x="84" y="74" width="7" height="18" rx="4" fill="#34e5ff"/><text x="99" y="88">2.2%</text><text x="4" y="121">4組以上 親</text><rect x="84" y="107" width="13" height="18" rx="4" fill="#ff7ad9"/><text x="105" y="121">4.4%</text></g></svg></div>
+<figcaption>図3：子の配牌13枚と、親の配牌14枚（切る前）で、対子が3組以上・4組以上ある確率の比較（厳密計算、2026年11月30日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><thead><tr><th scope="col">対子の数</th><th scope="col">子（13枚）%</th><th scope="col">親（14枚）%</th><th scope="col">親は子の何倍</th></tr></thead><tbody><tr><th scope="row">1組以上</th><td class="num hi">87.13</td><td class="num hi">91.21</td><td class="num">1.0</td></tr><tr><th scope="row">2組以上</th><td class="num hi">50.10</td><td class="num hi">59.96</td><td class="num">1.2</td></tr><tr><th scope="row">3組以上</th><td class="num hi">15.38</td><td class="num hi">22.90</td><td class="num">1.5</td></tr><tr><th scope="row">4組以上</th><td class="num hi">2.17</td><td class="num hi">4.38</td><td class="num">2.0</td></tr><tr><th scope="row">5組以上</th><td class="num hi">0.12</td><td class="num hi">0.36</td><td class="num">3.1</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月30日時点）。親の14枚は、切る前の枚数です。</p>
+<ul>
+<li>5組以上は、子0.12%（約862回に1回）に対して、親0.36%です。</li>
+<li>親の14枚で対子が7組そろえば、七対子の完成形です。その確率は約282万回に1回で、0.00004%です。</li>
+</ul>
+
+<h2 id="hikaku">対子の数ごとに、七対子と標準形はどちらが近いか</h2>
+<p><b>結論：七対子の向聴数が標準形より小さい配牌は、全体で17.0%です。対子が3組だと47.3%、4組だと84.0%、5組だと98.0%になります。</b>（子の配牌13枚、8,000万回、2026年11月30日）</p>
+<p>Jantenの七対子の解説は、対子が3組なら標準形が主体、4組なら七対子が有力、5組なら七対子が本線としています。この目安を、向聴数の比較で確かめました。標準形の向聴数は、4面子1雀頭を作るまでの数で、雀トレのエンジンと同じ数え方です。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p4" viewBox="0 0 293 206" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="p4">対子の数ごとに、七対子が標準形より近い配牌の割合。2組19.6%、3組47.3%、4組84.0%、5組98.0%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">0組</text><rect x="48" y="8" width="2" height="18" rx="4" fill="#7f93c9"/><text x="58" y="22">0.9%</text><text x="4" y="55">1組</text><rect x="48" y="41" width="5" height="18" rx="4" fill="#7f93c9"/><text x="61" y="55">5.4%</text><text x="4" y="88">2組</text><rect x="48" y="74" width="19" height="18" rx="4" fill="#7f93c9"/><text x="75" y="88">19.6%</text><text x="4" y="121">3組</text><rect x="48" y="107" width="45" height="18" rx="4" fill="#34e5ff"/><text x="101" y="121">47.3%</text><text x="4" y="154">4組</text><rect x="48" y="140" width="80" height="18" rx="4" fill="#34e5ff"/><text x="136" y="154">84.0%</text><text x="4" y="187">5組</text><rect x="48" y="173" width="93" height="18" rx="4" fill="#7f93c9"/><text x="149" y="187">98.0%</text></g></svg></div>
+<figcaption>図4：配牌の対子の数ごとに、七対子の向聴数が標準形より小さい配牌の割合（80,000,000回の配牌、2026年11月30日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><thead><tr><th scope="col">対子の数</th><th scope="col">七対子が近い（%）</th><th scope="col">同じ（%）</th><th scope="col">標準形が近い（%）</th><th scope="col">配牌の割合（%）</th></tr></thead><tbody><tr><th scope="row">0組</th><td class="num hi">0.9</td><td class="num">7.4</td><td class="num">91.7</td><td class="num">12.87</td></tr><tr><th scope="row">1組</th><td class="num hi">5.4</td><td class="num">22.0</td><td class="num">72.6</td><td class="num">37.03</td></tr><tr><th scope="row">2組</th><td class="num hi">19.6</td><td class="num">38.9</td><td class="num">41.5</td><td class="num">34.72</td></tr><tr><th scope="row">3組</th><td class="num hi">47.3</td><td class="num">41.3</td><td class="num">11.4</td><td class="num">13.21</td></tr><tr><th scope="row">4組</th><td class="num hi">84.0</td><td class="num">15.0</td><td class="num">1.0</td><td class="num">2.06</td></tr><tr><th scope="row">5組</th><td class="num hi">98.0</td><td class="num">1.7</td><td class="num">0.2</td><td class="num">0.11</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p6" viewBox="0 0 330 107" width="100%" style="display:block;max-width:420px;min-width:330px" xmlns="http://www.w3.org/2000/svg"><title id="p6">配牌全体で、七対子と標準形のどちらが近いか。七対子が近い17.0%、同じ28.4%、標準形が近い54.6%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">七対子が近い</text><rect x="102" y="8" width="37" height="18" rx="4" fill="#34e5ff"/><text x="147" y="22">17.0%</text><text x="4" y="55">同じ</text><rect x="102" y="41" width="62" height="18" rx="4" fill="#7f93c9"/><text x="172" y="55">28.4%</text><text x="4" y="88">標準形が近い</text><rect x="102" y="74" width="120" height="18" rx="4" fill="#ff7ad9"/><text x="230" y="88">54.6%</text></g></svg></div>
+<figcaption>図5：子の配牌13枚で、七対子の向聴数と標準形の向聴数を比べた割合（80,000,000回の配牌、2026年11月30日）。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の計測（C言語、8,000万回の配牌）。「近い」は向聴数が小さいこと。国士無双は比べていません。6組は1,181回しかなく、省いています。</p>
+<ul>
+<li>対子が2組だと、七対子が近いのは19.6%、同じが38.9%で、標準形のほうが近い配牌が41%と多数です。</li>
+<li>標準形の向聴数の平均は、対子が増えるほど小さくなります。0組で4.09、3組で3.45、5組で2.74です。七対子の向聴数は、6から対子の数を引いた値なので、3組なら3です。</li>
+<li>3組だと、七対子が近い47%と、同じ41%で、七対子が標準形以下の向聴数になるのは89%です。標準形のほうが近いのは11%だけです。</li>
+<li>4組になると、七対子が近いのは84%に上がります。標準形のほうが近いのは1.0%です。</li>
+</ul>
+<p>注意点があります。向聴数は、テンパイまでの枚数の数え方です。七対子は待ちが単騎の1種類になるので、同じ向聴数でも、和了までの遠さは標準形と同じではありません。受け入れの広さの比較は、<a href="/articles/mahjong-nanikiru-q2">何切る第2問（七対子か面子手か）</a>にあります。</p>
+<p>全体では、七対子が標準形より近い配牌は17.0%です。<a href="/articles/mahjong-haipai-shanten">配牌のシャンテンの記事</a>にある「七対子だけが最短 16.3%」は、国士無双より近い条件も付けた値で、同じ定義（七対子が標準形・国士無双のどちらより近い）で8,000万回を数えると16.3%で、一致しました。</p>
+
+<h2 id="tsumo">ツモで対子は増えるのか</h2>
+<p><b>結論：配牌13枚の次のツモで対子が1組増える確率は、全体で23.9%です。対子3組の手だと16.7%、4組だと11.9%です。</b>（厳密計算、2026年11月30日時点）</p>
+<p>ここでの「増える」は、ツモ牌が手の中に1枚だけある牌と同じ、という意味です。1枚だけある牌は、あと3枚ずつ残っています。手の中に見えていない牌は123枚（136−13）として数えました。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p5" viewBox="0 0 293 206" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="p5">次の1回のツモで対子が増える確率。対子0組31.7%、2組21.7%、3組16.7%、4組11.9%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">0組</text><rect x="48" y="8" width="89" height="18" rx="4" fill="#7f93c9"/><text x="145" y="22">31.7%</text><text x="4" y="55">1組</text><rect x="48" y="41" width="75" height="18" rx="4" fill="#7f93c9"/><text x="131" y="55">26.6%</text><text x="4" y="88">2組</text><rect x="48" y="74" width="61" height="18" rx="4" fill="#34e5ff"/><text x="117" y="88">21.7%</text><text x="4" y="121">3組</text><rect x="48" y="107" width="47" height="18" rx="4" fill="#34e5ff"/><text x="103" y="121">16.7%</text><text x="4" y="154">4組</text><rect x="48" y="140" width="33" height="18" rx="4" fill="#34e5ff"/><text x="89" y="154">11.9%</text><text x="4" y="187">5組</text><rect x="48" y="173" width="20" height="18" rx="4" fill="#7f93c9"/><text x="76" y="187">7.1%</text></g></svg></div>
+<figcaption>図6：配牌13枚の対子の数ごとに、最初のツモで「手の中に1枚だけある牌と同じ牌」を引き、対子が1組増える確率（厳密計算、2026年11月30日）。</figcaption></figure>
+<div class="scroll-x"><table class="cmp"><thead><tr><th scope="col">対子の数</th><th scope="col">1回のツモ（%）</th><th scope="col">3回のツモ（%）</th><th scope="col">6回のツモ（%）</th></tr></thead><tbody><tr><th scope="row">0組</th><td class="num">31.7</td><td class="num hi">68.5</td><td class="num">90.4</td></tr><tr><th scope="row">1組</th><td class="num">26.6</td><td class="num hi">60.9</td><td class="num">85.1</td></tr><tr><th scope="row">2組</th><td class="num">21.7</td><td class="num hi">52.2</td><td class="num">77.6</td></tr><tr><th scope="row">3組</th><td class="num">16.7</td><td class="num hi">42.6</td><td class="num">67.5</td></tr><tr><th scope="row">4組</th><td class="num">11.9</td><td class="num hi">31.8</td><td class="num">53.9</td></tr><tr><th scope="row">5組</th><td class="num">7.1</td><td class="num hi">20.0</td><td class="num">36.3</td></tr><tr><th scope="row">全体</th><td class="num">23.9</td><td class="num hi">55.8</td><td class="num">80.2</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="p7" viewBox="0 0 293 107" width="100%" style="display:block;max-width:360px;min-width:293px" xmlns="http://www.w3.org/2000/svg"><title id="p7">対子3組の手が、切らずに引き続けて手の1枚牌と同じ牌を1枚以上引く確率。1回16.7%、3回42.6%、6回67.5%（2026年11月29日時点）</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">1回のツモ</text><rect x="84" y="8" width="39" height="18" rx="4" fill="#34e5ff"/><text x="131" y="22">16.7%</text><text x="4" y="55">3回のツモ</text><rect x="84" y="41" width="98" height="18" rx="4" fill="#34e5ff"/><text x="190" y="55">42.6%</text><text x="4" y="88">6回のツモ</text><rect x="84" y="74" width="155" height="18" rx="4" fill="#ff7ad9"/><text x="247" y="88">67.5%</text></g></svg></div>
+<figcaption>図7：対子3組の配牌13枚で、ツモ回数ごとに「手の中に1枚だけある牌と同じ牌」を1枚以上引く確率（厳密計算、2026年11月30日）。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算（2026年11月30日時点）。3回・6回は、牌を切らずに続けて引いた場合に、手の1枚牌と同じ牌を1枚以上引く確率です。</p>
+<ul>
+<li>対子が多いほど、1枚だけの牌が少なくなるので、対子が増える確率は下がります。対子0組（13種の1枚牌）は31.7%、対子4組（5枚の1枚牌）は11.9%です。</li>
+<li>対子3組の手が、3回のツモで対子を1組以上増やせる確率は42.6%、6回なら67.5%です。</li>
+<li>この数字は、引いた牌が後から対子になる分と、切る牌で1枚牌が減る分を入れていません。実戦の目安として読んでください。</li>
+</ul>
+
+<h2 id="kensan">数え方と検算</h2>
+<p><b>結論：厳密計算を、別の書き方の乱数と、雀トレのエンジンの両方と照らし合わせ、一致しました。</b>（厳密計算、2026年11月30日時点）</p>
+<div class="scroll-x"><table class="cmp"><thead><tr><th scope="col">検算</th><th scope="col">この記事の値</th><th scope="col">比べた値</th></tr></thead><tbody><tr><th scope="row">厳密計算 vs C言語の乱数（8,000万回）</th><td class="num">7セルで最大 z=1.18</td><td class="num">2,000万回×4シード</td></tr><tr><th scope="row">厳密計算 vs エンジン（800万回）</th><td class="num">7セルで最大 z=1.67</td><td class="num">200万回×4シード</td></tr><tr><th scope="row">C言語 vs エンジン、同じ50万配牌で1手ずつ</th><td class="num">標準形・七対子・国士の不一致 0</td><td class="num">50万手×3つの数</td></tr><tr><th scope="row">C言語 vs エンジン、表のセル比較</th><td class="num">18セルで最大 z=2.95</td><td class="num">8,000万回 対 800万回</td></tr><tr><th scope="row">既存記事の「七対子だけが最短 16.3%」</th><td class="num">本記事の同じ定義で16.26%</td><td class="num">10万回の実測（11月11日）</td></tr></tbody></table></div>
+<ol>
+<li>厳密計算：牌の種類34個それぞれについて、手に何枚入るか（0〜4枚）を選び、選び方の通り数（4枚から選ぶ組み合わせ）を掛けて、全部足しました。合計は136C13・136C14と一致しています。</li>
+<li>乱数：C言語で牌136枚から13枚を取る作業を、2,000万回、乱数の種を変えて4回。標準形の向聴数は、エンジンとは別の書き方で書き直したものです。</li>
+<li>エンジン：雀トレの <span class="hand">engine.js</span> の標準形・七対子・国士無双の向聴数を、C言語が配った50万配牌の1手ずつと比べて、不一致は0でした。</li>
+<li>七対子の向聴数は、6−対子の数に、牌の種類が7に足りない分を足した値です。足りない分が効くのは、対子6組の配牌のうち約3.4%だけで、全体では約0.00057%です。</li>
+</ol>
+<p>これは、麻雀の仕組みを数字で確かめるための記事で、賭けを勧めるものではありません。</p>
+
+<h2 id="shiryo">参考にした資料</h2>
+<p>2026年11月30日に、次の3ページを開いて読みました。</p>
+<ul>
+<li>雀天（Janten）「七対子（チートイツ）とは？条件・点数・作り方のコツを解説」（https://janten.net/guide/chitoitsu ）：対子2組は4向聴・3組は3向聴…6組はテンパイ、という対応と、対子4組以上で有力、3〜4組は両天秤という目安。確率の数字はありません。</li>
+<li>雀天（Janten）「向聴数（シャンテン数）」（https://janten.net/guide/shanten ）：七対子の向聴数は「6−対子の数」で、同じ牌4枚は1組と数える。牌の種類が7に足りないときは、足りない分だけ増える。配牌は3〜4向聴が多く平均は約3.5向聴。</li>
+<li>ゲームエイト「七対子（チートイツ）の条件と点数【雀魂】」（https://game8.jp/jantama/661443 ）：七対子の出現率は約2〜3%（50回に1回）と書かれています。配牌の対子の数の目安や確率は書かれていません。</li>
+</ul>
+<p>検索（「麻雀 配牌 対子 何個 確率」ほか2回）では、配牌の対子の数ごとの確率を示したページは見つかりませんでした（網羅的な調査ではありません）。この記事は、Jantenの目安の表に、確率と標準形との比較を足したものです。</p>
+
+<h2 id="matome">まとめ</h2>
+<ul>
+<li>配牌13枚の対子は、平均1.55組。1〜2組が72%です。</li>
+<li>3組以上は15.4%（約6.5回に1回）、4組以上は2.2%（約46回に1回）、6組（七対子のテンパイ）は約6.6万回に1回です。</li>
+<li>七対子の向聴数が標準形より小さい配牌は17.0%。対子3組で47%、4組で84%、5組で98%です。</li>
+<li>次の1回のツモで対子が増える確率は、全体で23.9%、対子3組で16.7%です。</li>
+<li>検算は、乱数8,000万回・エンジン800万回・50万配牌の1手ごとの比較で行いました（2026年11月30日）。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<ul><li>Q. 配牌に対子は、平均で何組ありますか？<br>A. 子の13枚で平均1.55組です。いちばん多いのは1組（37.0%）で、2組が34.7%、0組が12.9%です。</li><li>Q. 七対子をテンパイしている配牌は、どれくらいありますか？<br>A. 対子が6組あれば七対子のテンパイです。子の13枚では0.0015%、約6.6万回に1回です。</li><li>Q. 対子が3組あれば、七対子を狙うべきですか？<br>A. 向聴数だけなら、七対子が標準形より近いのが47%、同じが41%です。ただし、七対子は待ちが1種類の単騎になります。受け入れの広さは数えていないので、この記事だけでは「狙うべき」とは言えません。</li><li>Q. 対子が4組あれば、七対子が有力ですか？<br>A. 向聴数では、七対子が標準形より近い配牌が84%、標準形のほうが近いのは1%です。七対子の向聴数は2です。</li><li>Q. 同じ牌が4枚ある場合は、対子2組と数えますか？<br>A. 数えません。七対子は同じ牌を2組にできないので、4枚あっても1組です。この記事も、2枚以上ある牌の種類の数で数えています。</li></ul>
+
+<div class="cta">
+<p style="margin:0 0 6px">次の1アクション：雀トレの一人麻雀で、配牌の対子の数を数えてみる。</p>
+<p style="margin:0">・配牌ごとにシャンテンと待ちが出る → <a href="/rules/">麻雀のいろは（れんしゅうタブ）</a><br>
+・1問ずつ答え合わせ → <a href="/drill">何切るドリル</a></p>
+</div>
+
+<h2>次に読む</h2>
+<ul style="list-style:none;padding:0;margin:0">
+<li><a class="next" href="/articles/mahjong-nanikiru-q2"><b>何切る 第2問｜七対子か面子手か、5対子の手を受け入れ枚数で比較</b>七対子が近い配牌で、どちらに進むかを数字で決める。</a></li>
+<li><a class="next" href="/articles/mahjong-haipai-shanten"><b>麻雀の配牌は平均何シャンテン？10万回の配牌を数えた結果</b>配牌の向聴数の分布と、七対子・国士無双の近さ。</a></li>
+<li><a class="next" href="/articles/mahjong-haipai-yaochu"><b>麻雀の配牌に么九牌は何枚？九種九牌は0.32%、国士の種類数を全部数えた</b>同じ配牌13枚・14枚で、么九牌の枚数を数えた表。</a></li>
+</ul>
+
+</div>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-11-30">2026年11月30日</time></p>
+<footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
