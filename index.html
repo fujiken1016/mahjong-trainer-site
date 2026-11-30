@@ -35,7 +35,7 @@
   /* J516 2026-11-15: 手牌は必ず1列（本人指示 K70）。手本＝App Store「麻雀何切る牌効率」(★4.8・317件)と
      「麻雀ウザク式何切る？」(★4.5・387件)はどちらも手牌14枚を1列で見せ、1タップで即決しない（選択→決定）。
      幅は .wrap(最大760px・左右16px)と .board(左右10px)の内側に14枚＋隙間＋ツモの離れが収まるよう計算する。
-     375px で約20.6px幅になるため、当たり判定は ::after で上下に広げ、誤タップは「選択→決定」の2段で吸収する。 */
+     375px で約20.6px幅になるため、当たり判定は ::after で上下に12pxずつ広げ（320px幅でも高さ48px以上・見た目は不変）、誤タップは「選択→決定」の2段で吸収する。 */
   .hand{display:flex;align-items:flex-end;gap:2px;flex-wrap:nowrap;padding-top:8px}
   .hand .tsumo{margin-left:8px}
   .tile{position:relative;flex:none;width:clamp(16px,calc((min(100vw,760px) - 52px - 26px - 8px) / 14),43px);aspect-ratio:3/4;background:linear-gradient(#faf7f2,#ebe5da);border-radius:5px;
@@ -44,7 +44,7 @@
     transition:transform .08s}
   .tile:hover{transform:translateY(-5px)}
   .tile.disabled{cursor:default;pointer-events:none}
-  .tile::after{content:"";position:absolute;left:-1px;right:-1px;top:-10px;bottom:-10px}
+  .tile::after{content:"";position:absolute;left:-1px;right:-1px;top:-12px;bottom:-12px}
   .tile:focus-visible{outline:3px solid #fff;outline-offset:1px}
   .tile.sel{outline:3px solid var(--ok);transform:translateY(-8px)}
   .tile.picked{outline:3px solid var(--accent);transform:translateY(-6px)}
