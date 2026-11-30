@@ -18,6 +18,8 @@
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <style>
+time{white-space:nowrap}
+
   :root{
     --bg1:#151038; --bg2:#0a1030; --panel:rgba(255,255,255,.055); --panel-bd:rgba(255,255,255,.1);
     --text:#eef2ff; --sub:#9aa5c9;
@@ -284,7 +286,7 @@
     .yaku-list{font-size:12px}
     .rev-table{font-size:10.5px}
     #start{padding:18px;margin:12px auto}
-    .logo{font-size:26px}
+    .logo{font-size:28px}
     .mode-btn{padding:10px 14px;font-size:13px}
     .seg button{padding:4px 8px;font-size:11px}
     .rule-row .lbl{font-size:11.5px}
@@ -301,9 +303,11 @@
 
   /* ===== 開始画面の説明セクション（SSRで本文として出す） ===== */
   #intro{margin-top:26px;padding-top:22px;border-top:1px solid var(--panel-bd);text-align:left}
-  #intro h2{font-size:15px;color:var(--cyan);margin:22px 0 8px;letter-spacing:.02em}
+  #intro h2{font-size:20px;color:var(--cyan);margin:22px 0 8px;letter-spacing:.02em}
   #intro h2:first-child{margin-top:0}
-  #intro h3{font-size:13px;color:var(--gold);margin:14px 0 5px}
+  #intro h2,#intro h3{text-wrap:balance;word-break:auto-phrase}
+  #intro p,#intro li{text-wrap:pretty;word-break:auto-phrase}
+  #intro h3{font-size:15px;color:var(--gold);margin:14px 0 5px}
   #intro p{font-size:12.5px;color:var(--sub);line-height:1.9;margin-bottom:10px;text-align:left}
   #intro ul,#intro ol{margin:0 0 12px 1.2em;padding:0}
   #intro li{font-size:12.5px;color:var(--sub);line-height:1.9;margin-bottom:5px}
@@ -318,6 +322,15 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
 <script src="/oc.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"お金はかかりますか？","acceptedAnswer":{"@type":"Answer","text":"かかりません。すべての機能を無料で使えます。会員登録やメールアドレスの入力も不要です。"}},{"@type":"Question","name":"賭け事に使えますか？","acceptedAnswer":{"@type":"Answer","text":"使えません。雀トレは麻雀のルールと戦術を学ぶための学習ツールであり、現金・賭け金・換金性のあるポイントは一切扱いません。 アプリ内の点数はゲーム上の数値です。"}},{"@type":"Question","name":"スマートフォンでも動きますか？","acceptedAnswer":{"@type":"Answer","text":"動きます。縦持ちのスマートフォン画面を前提に作っており、横持ちやタブレット、パソコンでも利用できます。"}},{"@type":"Question","name":"データはどこに保存されますか？","acceptedAnswer":{"@type":"Answer","text":"ルール設定や学習の進み具合は、お使いのブラウザの中（ローカルストレージ）にのみ保存されます。 サーバーに個人情報を送信することはありません。詳しくはプライバシーポリシーをご覧ください。"}},{"@type":"Question","name":"ルールを知らなくても遊べますか？","acceptedAnswer":{"@type":"Answer","text":"実戦モードはルールを一通り知っている前提です。全く初めての方は、先に麻雀のいろはのレッスンから始めてください。 麻雀のいろは 何切るドリル 点数計算 記事一覧"}}]}</script>
+<style id="k83-rm">
+/* J933(K83) prefers-reduced-motion：動きを止め、情報（採点トースト・カットイン）は静止したまま同じ時間だけ表示する */
+@media (prefers-reduced-motion:reduce){
+  .pchip.turn,.userzone.turn,.riichi-flag,#riichi-btn.armed,.tile.deal,.mini.pop,.fb .mark,.modal{animation:none!important}
+  .grade-toast{animation:none!important;opacity:1}
+  .cutin-band,.cutin-text{animation:none!important;opacity:1}
+  *{scroll-behavior:auto!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2182,7 +2195,7 @@ function showReview(){
           <div class="hand-show">${handHtml}</div>
           <div class="yaku-list" style="font-size:12px">${e.text}</div>
           <div style="overflow-x:auto"><table class="rev-table">
-            <tr><th>選択肢</th><th>総合EV</th><th>鳴き後</th><th>受け</th><th>打点期待</th><th>役の当て</th><th></th></tr>${rowsHtml}</table></div>
+            <tr><th scope="col">選択肢</th><th scope="col">総合EV</th><th scope="col">鳴き後</th><th scope="col">受け</th><th scope="col">打点期待</th><th scope="col">役の当て</th><th scope="col"></th></tr>${rowsHtml}</table></div>
           <div class="rev-nav">
             <button class="ghost" id="rv-prev" ${idx===0?"disabled":""}>◀ 前</button>
             <span class="rev-count">${idx+1} / ${list.length}</span>
@@ -2220,7 +2233,7 @@ function showReview(){
         <div class="hand-show">${handHtml}</div>
         <div class="yaku-list" style="font-size:12px">青枠=あなたの選択 / 緑枠=最善打。${e.text}</div>
         <div style="overflow-x:auto"><table class="rev-table">
-          <tr><th>打牌</th><th>総合EV</th><th>向聴</th><th>受け</th><th>和了率</th><th>打点期待</th><th>放銃率</th><th></th></tr>${rowsHtml}</table></div>
+          <tr><th scope="col">打牌</th><th scope="col">総合EV</th><th scope="col">向聴</th><th scope="col">受け</th><th scope="col">和了率</th><th scope="col">打点期待</th><th scope="col">放銃率</th><th scope="col"></th></tr>${rowsHtml}</table></div>
         <div class="rev-nav">
           <button class="ghost" id="rv-prev" ${idx===0?"disabled":""}>◀ 前</button>
           <span class="rev-count">${idx+1} / ${list.length}</span>

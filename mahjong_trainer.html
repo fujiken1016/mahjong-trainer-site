@@ -19,6 +19,8 @@
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
 <style>
+time{white-space:nowrap}
+
 /* ============ 麻雀のいろは — NEON EDITION ============ */
 :root{
   --bg:#070b12; --bg2:#0b1220; --surface:#101826; --surface2:#16223a;
@@ -149,7 +151,7 @@ details .body{padding:0 15px 11px;font-size:13.5px;color:var(--ink-soft)}
 .check input{margin-top:5px;accent-color:var(--cyan);width:17px;height:17px;flex:0 0 auto}
 /* ---- home ---- */
 .home-hero{padding:30px 0 10px}
-.home-hero h2{font-size:26px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.home-hero h2{font-size:26px;font-weight:700;margin-top:10px;margin-bottom:8px;color:var(--ink)}
 .mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
 .mode-grid button{appearance:none;font:inherit;text-align:left;border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--bg2));color:var(--ink);border-radius:14px;padding:15px 16px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .15s,box-shadow .15s,transform .12s}
 .mode-grid button:hover{border-color:var(--cyan);box-shadow:var(--glow-cyan);transform:translateY(-2px)}
@@ -303,7 +305,7 @@ details .body{padding:0 15px 11px;font-size:13.5px;color:var(--ink-soft)}
     <h2>声に出すことば（発声）</h2>
     <p>対人麻雀では、次の6つは<b>必ず声に出して</b>宣言します。黙ってやるとトラブルのもと。</p>
     <div class="scroll-x"><table class="tbl">
-      <tr><th>ことば</th><th>いつ言う？</th></tr>
+      <tr><th scope="col">ことば</th><th scope="col">いつ言う？</th></tr>
       <tr><td><b>ポン</b></td><td>他の人の捨て牌で刻子（同じ牌3枚）を作るとき</td></tr>
       <tr><td><b>チー</b></td><td>左どなりの捨て牌で順子（連番3枚）を作るとき</td></tr>
       <tr><td><b>カン</b></td><td>同じ牌4枚をそろえて宣言するとき</td></tr>
@@ -638,7 +640,7 @@ const LESSONS=[
  {h:"点数は「翻が増えると倍々」だけ覚える",
   b:`<p>正確な点数計算はベテランでも間違えます。<b>最初は覚えなくてOK</b>。目安だけ持っておきましょう（子のアガリ）。</p>
   <div class="scroll-x"><table class="tbl">
-  <tr><th>翻数</th><th>だいたいの点数</th><th>イメージ</th></tr>
+  <tr><th scope="col">翻数</th><th scope="col">だいたいの点数</th><th scope="col">イメージ</th></tr>
   <tr><td>1翻</td><td>1000点</td><td>リーチのみ、タンヤオのみ</td></tr>
   <tr><td>2翻</td><td>2000点</td><td>リーチ＋タンヤオ</td></tr>
   <tr><td>3翻</td><td>3900点</td><td>リーチ＋タンヤオ＋ドラ1</td></tr>

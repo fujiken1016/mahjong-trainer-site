@@ -12,13 +12,16 @@
 .book .by{font-size:14px;color:var(--sub);margin-top:2px}
 .book p{margin-top:8px}
 .buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:12px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#c9223a,#a4172c);border:1px solid #d94459;color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.buy{text-align:center;text-wrap:balance}
 .buy:hover{filter:brightness(1.12)}
 .cta{border:1px solid rgba(52,229,255,.3);background:rgba(52,229,255,.07);border-radius:12px;padding:14px 16px;margin:18px 0}
 .cta a{font-weight:700}
 table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
 table.cmp th,table.cmp td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top;word-break:auto-phrase;text-wrap:balance}
 table.cmp th{color:var(--cyan);white-space:nowrap}
-.scroll-x{overflow-x:auto}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x::before{content:"← 表は横にスクロールできます →";display:none;position:sticky;left:0;font-size:14px;line-height:1.6;color:var(--sub);padding:0 0 4px}
+@media(max-width:700px){.scroll-x::before{display:block}}
 </style>
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
@@ -39,10 +42,10 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
 <h2>1. 買う前に決めること：いまどの段階か</h2>
 <p>麻雀の学習は、ざっくり3段階に分かれます。段階を飛ばした本を買うと、ほぼ確実に途中で止まります。</p>
 <div class="scroll-x"><table class="cmp">
-<tr><th>段階</th><th>できるようになること</th><th>選ぶ本</th></tr>
-<tr><th>① ルール</th><td>配牌から和了まで、1局を止まらずに進められる</td><td>マンガ・オールカラーの入門書</td></tr>
-<tr><th>② 役と点数</th><td>あがったときに何の役か言える／点数の見当がつく</td><td>役一覧が図で載っている入門書・早見表</td></tr>
-<tr><th>③ 牌効率</th><td>「どれを切るか」を理由つきで選べる</td><td>牌効率・何切るの専門書</td></tr>
+<tr><th scope="col">段階</th><th scope="col">できるようになること</th><th scope="col">選ぶ本</th></tr>
+<tr><th scope="row">① ルール</th><td>配牌から和了まで、1局を止まらずに進められる</td><td>マンガ・オールカラーの入門書</td></tr>
+<tr><th scope="row">② 役と点数</th><td>あがったときに何の役か言える／点数の見当がつく</td><td>役一覧が図で載っている入門書・早見表</td></tr>
+<tr><th scope="row">③ 牌効率</th><td>「どれを切るか」を理由つきで選べる</td><td>牌効率・何切るの専門書</td></tr>
 </table></div>
 <p>初心者がまず買うのは①だけで十分です。②は①の本に大抵ついてきます。③は、対人で1回打ってからで遅くありません。</p>
 
@@ -53,7 +56,7 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
 
 <h2>3. 目的別のおすすめ</h2>
 
-<h3 style="font-size:14px;margin:20px 0 4px">① まったくの未経験から始めるなら</h3>
+<h3 style="font-size:17px;margin:20px 0 4px">① まったくの未経験から始めるなら</h3>
 <div class="book">
   <div class="t">マンガでわかる！東大式麻雀入門</div>
   <div class="by">井出洋介／池田書店　185ページ</div>
@@ -61,7 +64,7 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
   <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F5003986%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">【PR】楽天ブックスで見る 1,265円〜</a>
 </div>
 
-<h3 style="font-size:14px;margin:20px 0 4px">② 牌の見た目から覚えたい・役を紙で持っておきたいなら</h3>
+<h3 style="font-size:17px;margin:20px 0 4px">② 牌の見た目から覚えたい・役を紙で持っておきたいなら</h3>
 <div class="book">
   <div class="t">いちばんわかりやすい麻雀入門 新版（オールカラー）</div>
   <div class="by">横山竜介／西東社</div>
@@ -69,7 +72,7 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
   <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12201203%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">【PR】楽天ブックスで見る 1,100円〜</a>
 </div>
 
-<h3 style="font-size:14px;margin:20px 0 4px">③ 点数計算だけを先に片付けたいなら</h3>
+<h3 style="font-size:17px;margin:20px 0 4px">③ 点数計算だけを先に片付けたいなら</h3>
 <div class="book">
   <div class="t">マンガでわかる！東大式麻雀点数計算入門</div>
   <div class="by">井出洋介／池田書店</div>
@@ -79,7 +82,7 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
   <p style="margin:2px 0 0;font-size:15px;line-height:1.7;color:var(--sub)">Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
 </div>
 
-<h3 style="font-size:14px;margin:20px 0 4px">④ ルールを覚えた「次の1冊」</h3>
+<h3 style="font-size:17px;margin:20px 0 4px">④ ルールを覚えた「次の1冊」</h3>
 <div class="book">
   <div class="t">ウザク式麻雀学習 牌効率</div>
   <div class="by">G・ウザク／三才ブックス</div>
@@ -92,11 +95,11 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
 <h2>書誌データ（国立国会図書館の書誌より）</h2>
 <p>紹介した4冊の刊行年・ページ数・当時の本体価格です（国立国会図書館サーチで確認、2026年11月16日）。実際の販売価格は版や在庫で変わるので、買う前に各ショップの表示を見てください。</p>
 <div class="scroll-x"><table class="cmp">
-<tr><th>本</th><th>出版社</th><th>刊行年</th><th>ページ数</th><th>刊行時の定価</th></tr>
-<tr><th>マンガでわかる！東大式麻雀入門</th><td>池田書店</td><td>2007年</td><td>185</td><td>950円</td></tr>
-<tr><th>いちばんわかりやすい麻雀入門（オールカラー）</th><td>西東社</td><td>2013年（新版は別の版）</td><td>207</td><td>1,000円</td></tr>
-<tr><th>マンガでわかる！東大式麻雀点数計算入門</th><td>池田書店</td><td>2014年</td><td>167</td><td>900円</td></tr>
-<tr><th>ウザク式麻雀学習 牌効率</th><td>三才ブックス</td><td>2019年</td><td>224</td><td>1,300円</td></tr>
+<tr><th scope="col">本</th><th scope="col">出版社</th><th scope="col">刊行年</th><th scope="col">ページ数</th><th scope="col">刊行時の定価</th></tr>
+<tr><th scope="row">マンガでわかる！東大式麻雀入門</th><td>池田書店</td><td>2007年</td><td>185</td><td>950円</td></tr>
+<tr><th scope="row">いちばんわかりやすい麻雀入門（オールカラー）</th><td>西東社</td><td>2013年（新版は別の版）</td><td>207</td><td>1,000円</td></tr>
+<tr><th scope="row">マンガでわかる！東大式麻雀点数計算入門</th><td>池田書店</td><td>2014年</td><td>167</td><td>900円</td></tr>
+<tr><th scope="row">ウザク式麻雀学習 牌効率</th><td>三才ブックス</td><td>2019年</td><td>224</td><td>1,300円</td></tr>
 </table></div>
 <p>ページ数を見ると、①と③は200ページ未満で読み切りやすい厚さです。②は2013年刊の版で207ページと、いちばん厚い入門書です（新版はページ数が変わっている場合があります）。</p>
 

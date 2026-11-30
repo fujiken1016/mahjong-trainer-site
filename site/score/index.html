@@ -23,9 +23,29 @@
 <script src="/oc.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"点数のいろは","url":"https://mahjong.mainichi-lab.com/score/","inLanguage":"ja","datePublished":"2026-08-22","dateModified":"2026-10-23"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "符を数えるのが苦手です。飛ばせませんか？", "acceptedAnswer": {"@type": "Answer", "text": "実戦ではかなり飛ばせます。門前ロンで愚形待ち・役牌の雀頭が無ければ、たいてい30符か40符のどちらかです。まず「30符と40符の列だけ覚える」で困る場面はほとんど無く、そこから外れたときだけ符計算タブを開けば足ります。"}}, {"@type": "Question", "name": "20符のロンが空欄なのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "20符になるのはピンフをツモったときだけだからです。ピンフを門前でロンすると門前ロンの10符が付いて30符になるので、20符のロンという組み合わせ自体が成立しません。"}}, {"@type": "Question", "name": "25符の1翻が空欄です。", "acceptedAnswer": {"@type": "Answer", "text": "25符は七対子だけで、七対子そのものが2翻あるためです。さらにツモは、七対子＋門前ツモで最低3翻になるので3翻から埋まります。"}}, {"@type": "Question", "name": "点数が友だちの計算と1段階ずれます。", "acceptedAnswer": {"@type": "Answer", "text": "切り上げ満貫の設定が違っている可能性が高いです。30符4翻と60符3翻だけは、採用するかどうかで7,700点と8,000点のように結果が変わります。表の上の切り替えを合わせてください。"}}, {"@type": "Question", "name": "数え方そのものを覚えたいです。", "acceptedAnswer": {"@type": "Answer", "text": "下のリンクから、点数計算のきほんを解説した無料の読みものに進めます。ルールから入りたい場合は「麻雀のいろは」の入門レッスンが先です。"}}]}</script>
+<style id="k83-fx">
+/* J818(K83) トースト通知＋シェイク。トースト＝0.25秒で上から降りて2.2秒（長文は5秒＋×で閉じる）／シェイク＝0.4秒・左右に4往復。prefers-reduced-motion では動かさず静止表示 */
+.fx-toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#1f2933;color:#fff;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:translate(-50%,calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear .25s}
+.fx-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s}
+.fx-toast.fx-err{background:#8a1c1c}
+.fx-toast .fx-x{display:none;flex:none;width:48px;height:48px;margin:-12px -16px -12px 0;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.fx-toast.long .fx-x{display:block}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.fx-shake{animation:fx-shake .4s ease-in-out}
+.fx-bad{outline:2px solid #b3261e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fx-toast,.fx-toast.on{transition:none!important}.fx-shake{animation:none!important}}
+/* J818(K83) スケルトンスクリーン：読み込みに0.12秒以上かかる時だけ、結果欄に骨組みを1.4秒周期で流す。reduced-motion では動かさず薄い帯のまま */
+.fx-skel{display:block;height:1em;margin:.7em 0;border-radius:8px;background:linear-gradient(90deg,rgba(127,127,127,.18) 25%,rgba(127,127,127,.34) 37%,rgba(127,127,127,.18) 63%);background-size:400% 100%;animation:fx-shimmer 1.4s ease infinite}
+@keyframes fx-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  .chips button.is-dis{opacity:.32}
+  .mrow .yao.is-dis{opacity:.32}
+  .fusec.disabled-sec .seg,.fusec.disabled-sec .mrow{cursor:not-allowed}
+</style>
 </head>
 <body>
 <style>
+time{white-space:nowrap}
+
   :root{
     --felt:#0c1f16;
     --felt2:#122a1e;
@@ -237,7 +257,7 @@
   .fuout thead th{font-size:10px;color:var(--muted);padding:2px 0 4px;border-top:none}
   .fuout td{font-variant-numeric:tabular-nums;font-weight:600}
   .fuout th.rh{font-size:10px;color:var(--gold);font-weight:600;width:52px}
-  .disabled-sec{opacity:.35;pointer-events:none}
+  .disabled-sec{opacity:.35}
 
   /* ---------- 下タブ ---------- */
   nav{
@@ -273,7 +293,7 @@
     <div class="tblwrap">
       <table id="scoreTable">
         <thead>
-          <tr><th class="fu">符</th><th>1翻</th><th>2翻</th><th>3翻</th><th>4翻</th></tr>
+          <tr><th scope="col" class="fu">符</th><th scope="col">1翻</th><th scope="col">2翻</th><th scope="col">3翻</th><th scope="col">4翻</th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -286,11 +306,11 @@
     <style>
   .aff{margin-top:14px;background:var(--felt2);border:1px solid var(--line);border-radius:14px;padding:12px}
   .aff .pr{font-size:9px;color:var(--muted);letter-spacing:.05em;margin-bottom:6px}
-  .aff h2{font-family:var(--serif);font-size:14px;font-weight:600;letter-spacing:.06em;margin-bottom:8px}
+  .aff h2{font-family:var(--serif);font-size:18px;font-weight:600;letter-spacing:.06em;margin-top:10px;margin-bottom:8px}
   .aff .item{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}
   .aff .item .em{font-size:20px;flex:none}
   .aff .item .tx{flex:1;min-width:0;line-height:1.45}
-  .aff .item .tx b{font-size:12.5px;display:block}
+  .aff .item .tx b{font-size:12.5px;display:block;text-wrap:balance;word-break:auto-phrase}
   .aff .item .tx small{font-size:10.5px;color:var(--muted)}
   .aff .item a{
     flex:none;display:flex;align-items:center;min-height:42px;padding:0 12px;
@@ -405,8 +425,10 @@
   /* J516 2026-11-15: 解説が画面の端に貼り付いていた（左右の余白0）。main と同じ左右余白を持たせ、PC幅では読みやすい行長に収める */
   .guide{margin:26px 0 8px;padding:18px 16px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.95}
   @media (min-width:760px){body>header,body>main,body>.guide,body>aside,body>.aff{max-width:720px;margin-left:auto;margin-right:auto}}
+  /* 320px：早見表の「1,300/2,600」が右端で切れていた（実測 +12px）。符の列を詰め、数字の字間を少し詰める */
+  @media (max-width:340px){th.fu{width:36px}.ron,.tsu{letter-spacing:-.07em}}
   .guide h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.04em;margin-bottom:10px;color:var(--ivory)}
-  .guide h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:20px 0 8px;color:var(--gold)}
+  .guide h3{font-family:var(--serif);font-size:18px;font-weight:700;margin:20px 0 8px;color:var(--gold)}
   .guide p{margin-bottom:10px;color:var(--ivory)}
   .guide ul{margin:0 0 10px;padding-left:1.2em}
   .guide li{margin-bottom:7px;color:var(--ivory)}
@@ -601,7 +623,7 @@ function renderTable() {
       }
       return `<td${lim ? ' class="mangan"' : ""} data-han="${han}" data-fu="${fu}"><button class="cell">${inner}</button></td>`;
     }).join("");
-    return `<tr><th class="fu">${fu}${label}</th>${cells}</tr>`;
+    return `<tr><th scope="row" class="fu">${fu}${label}</th>${cells}</tr>`;
   }).join("");
 
   document.getElementById("limitList").innerHTML = LIMITS.map(L => {
@@ -638,7 +660,11 @@ hanChips.addEventListener("click", e => {
 const fuChips = document.getElementById("fuChips");
 fuChips.innerHTML = FUS.map(f => `<button data-f="${f}">${f}</button>`).join("");
 fuChips.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.getAttribute("aria-disabled") === "true") {   // J933(K83) 入力ミス：選べない符を押した
+    fx.shake(b); fx.toast(cHan >= 5 ? "5翻以上は符を数えません（満貫以上は点数が決まっています）" : "この翻数には、その符の組み合わせがありません");
+    return;
+  }
   cFu = +b.dataset.f; renderCalc();
 });
 document.querySelectorAll(".step button").forEach(b => {
@@ -656,7 +682,7 @@ function renderCalc() {
     const f = +b.dataset.f;
     const [okR, okT] = valid(cHan, f);
     const dis = noFu || !(cTsumo ? okT : okR);
-    b.disabled = dis;
+    b.setAttribute("aria-disabled", dis ? "true" : "false"); b.classList.toggle("is-dis", dis);
     b.classList.toggle("on", !noFu && f === cFu && !dis);
   });
   // 選択中の符が無効になったら近い有効符へ
@@ -733,11 +759,20 @@ meldsEl.addEventListener("click", e => {
     if (tb.dataset.t === "shuntsu") fuState.melds[i].yao = false;
     renderFu(); return;
   }
+  if (e.target.closest(".yao") && fuState.melds[i].t === "shuntsu") { fx.shake(e.target.closest(".yao")); fx.toast("順子には么九の加符がありません。刻子・槓子で使います"); return; }   // J933(K83)
   if (e.target.closest(".yao") && fuState.melds[i].t !== "shuntsu") {
     fuState.melds[i].yao = !fuState.melds[i].yao;
     renderFu();
   }
 });
+
+// J933(K83) ピンフ／七対子のとき詳細入力は使えない：押しても無反応だったので、シェイク＋理由のトーストを出す
+document.getElementById("fuDetailSec").addEventListener("click", e => {
+  if (fuState.special === "none") return;
+  e.stopPropagation(); e.preventDefault();
+  fx.shake(e.target.closest(".seg,.mrow,.yao") || document.getElementById("fuDetailSec"));
+  fx.toast(fuState.special === "chiitoi" ? "七対子は25符で固定です。面子・待ち・雀頭の入力は使いません" : "ピンフは20符（ツモ）／30符（ロン）で固定です。面子・待ち・雀頭の入力は使いません");
+}, true);
 
 function calcFu() {
   const s = fuState, items = [];
@@ -766,10 +801,12 @@ function renderFu() {
   // ピンフ/七対子は詳細入力を無効化
   const sec = document.getElementById("fuDetailSec");
   sec.classList.toggle("disabled-sec", fuState.special !== "none");
+  sec.setAttribute("aria-disabled", fuState.special !== "none" ? "true" : "false");
   // ピンフは門前のみ
   if (fuState.special === "pinfu" && !fuState.menzen) {
     fuState.menzen = true;
     const seg = document.getElementById("fuMenzen");
+    fx.shake(seg); fx.toast("ピンフは門前のみなので「門前」に戻しました");   // J933(K83)
     seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === "menzen"));
   }
   meldsEl.querySelectorAll(".mrow").forEach((row, i) => {
@@ -777,7 +814,7 @@ function renderFu() {
     row.querySelectorAll("button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t === m.t));
     const yao = row.querySelector(".yao");
     yao.classList.toggle("on", m.yao);
-    yao.disabled = m.t === "shuntsu";
+    yao.setAttribute("aria-disabled", m.t === "shuntsu" ? "true" : "false"); yao.classList.toggle("is-dis", m.t === "shuntsu");
   });
 
   const r = calcFu();
@@ -796,14 +833,14 @@ function renderFu() {
       const t = tsumo(h, r.fin, oya);
       return `<td style="font-size:10.5px">${oya ? fmt(t.all) + "∀" : fmt(t.ko) + "/" + fmt(t.oya)}</td>`;
     }).join("");
-    return `<tr><th class="rh">${heads[key]}</th>${tds}</tr>`;
+    return `<tr><th scope="row" class="rh">${heads[key]}</th>${tds}</tr>`;
   }).join("");
 
   document.getElementById("fuResult").innerHTML =
     `<div class="sum"><span class="raw">合計 ${r.raw}符 → 切り上げ</span>
       <span class="fin">${r.fin}<small>符</small></span></div>
      <div class="items">${r.items.map(([k, v]) => v === "" ? k : `${k} +${v}`).join("　/　")}</div>
-     <table><thead><tr><th class="rh"></th><th>1翻</th><th>2翻</th><th>3翻</th><th>4翻</th></tr></thead>
+     <table><thead><tr><th scope="col" class="rh"></th><th scope="col">1翻</th><th scope="col">2翻</th><th scope="col">3翻</th><th scope="col">4翻</th></tr></thead>
      <tbody>${cells}</tbody></table>`;
 }
 
@@ -850,5 +887,36 @@ button[style*="font-size:12px"]{font-size:13px!important}
 .aff .item a{min-height:48px;font-size:13px}
 .seg button,.mode button,header button{min-height:48px}
 </style>
+<script>/* J818(K83) window.fx.toast(msg,{err,silent,ms}) / window.fx.shake(el)。依存なし */
+(function () {
+  if (window.fx) return;
+  var box = null, msgEl = null, timer = null;
+  function mount() {
+    if (box) return;
+    box = document.createElement('div'); box.className = 'fx-toast'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    msgEl = document.createElement('span');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'fx-x'; x.textContent = '×'; x.setAttribute('aria-label', '閉じる');
+    x.addEventListener('click', hide);
+    box.appendChild(msgEl); box.appendChild(x); document.body.appendChild(box);
+  }
+  function hide() { clearTimeout(timer); if (box) box.classList.remove('on'); }
+  function toast(msg, o) {
+    o = o || {}; mount();
+    var long = !!o.long || String(msg).length > 22;
+    msgEl.textContent = msg;
+    box.className = 'fx-toast' + (o.err ? ' fx-err' : '') + (long ? ' long' : '');
+    if (o.silent) box.setAttribute('aria-hidden', 'true'); else box.removeAttribute('aria-hidden');
+    void box.offsetWidth; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(hide, o.ms || (long ? 5000 : 2200));
+  }
+  function shake(t) {
+    if (!t) return;
+    t.classList.remove('fx-shake'); void t.offsetWidth; t.classList.add('fx-shake', 'fx-bad'); t.setAttribute('aria-invalid', 'true');
+    setTimeout(function () { t.classList.remove('fx-shake'); }, 450);
+    setTimeout(function () { t.classList.remove('fx-bad'); t.removeAttribute('aria-invalid'); }, 2500);
+  }
+  window.fx = { toast: toast, shake: shake };
+})();
+</script>
 </body>
 </html>

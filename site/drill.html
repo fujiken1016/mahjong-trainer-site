@@ -14,6 +14,8 @@
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <style>
+time{white-space:nowrap}
+
   :root{
     --bg:#0f172a; --panel:#1e293b; --panel2:#273549; --text:#e2e8f0; --sub:#94a3b8;
     --accent:#38bdf8; --good:#4ade80; --ok:#facc15; --bad:#f87171;
@@ -32,7 +34,7 @@
   .chip b{color:var(--text);font-size:14px;margin-left:4px}
   .board{background:linear-gradient(160deg,#14532d,#166534);border-radius:16px;padding:18px 14px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
   .prompt{font-size:13px;color:#dcfce7;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-  .prompt .shanten-tag{background:rgba(0,0,0,.3);border-radius:6px;padding:3px 8px;font-size:12px}
+  .prompt .shanten-tag{background:rgba(0,0,0,.3);border-radius:5px;padding:3px 8px;font-size:12px}
   /* J516 2026-11-15: 手牌は必ず1列（本人指示 K70）。手本＝App Store「麻雀何切る牌効率」(★4.8・317件)と
      「麻雀ウザク式何切る？」(★4.5・387件)はどちらも手牌14枚を1列で見せ、1タップで即決しない（選択→決定）。
      幅は .wrap(最大760px・左右16px)と .board(左右10px)の内側に14枚＋隙間＋ツモの離れが収まるよう計算する。
@@ -52,8 +54,8 @@
   @media (max-width:480px){.board{padding:16px 6px;margin-inline:-8px;border-radius:12px}.hand{gap:1px}.hand .tsumo{margin-left:5px}.tile{width:calc((min(100vw,760px) - 32px + 16px - 12px - 13px - 5px) / 14)}}
   .confirm{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:16px;border:none;border-radius:12px;
     background:#0b3d20;color:#bbf7d0;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
-  .confirm:disabled{cursor:default;color:#86efac;opacity:.75}
-  .confirm:not(:disabled){background:var(--accent);color:#0f172a}
+  .confirm:disabled,.confirm[aria-disabled="true"]{cursor:default;color:#86efac;opacity:.75}
+  .confirm:not(:disabled):not([aria-disabled="true"]){background:var(--accent);color:#0f172a}
   .confirm .mini{display:inline-block;width:22px}
   .confirm .mini svg{width:100%;height:auto;display:block}
   .tile.bestmark{outline:3px solid var(--good);transform:translateY(-6px)}
@@ -85,9 +87,9 @@
   button:hover{filter:brightness(1.1)}
   /* ツール本体の下に置く静的な解説（2026-09-14 追加）。本文は16px・行間1.9。 */
   .guide{margin-top:28px;padding-top:20px;border-top:1px solid #334155}
-  .guide h2{font-size:20px;line-height:1.4;margin-bottom:10px}
-  .guide h3{font-size:17px;line-height:1.6;margin:22px 0 8px}
-  .guide p{font-size:16px;line-height:1.9;color:#cbd5e1;margin-bottom:12px}
+  .guide h2{font-size:22px;line-height:1.4;margin-bottom:10px}
+  .guide h3{font-size:18px;line-height:1.6;margin:22px 0 8px}
+  .guide p{font-size:16px;line-height:1.9;color:#cbd5e1;margin-bottom:16px}
   .guide ol{margin:0 0 12px 1.4em}
   .guide ol li{font-size:16px;line-height:1.9;color:#cbd5e1;margin-bottom:10px}
   .guide ol li b{color:var(--text)}
@@ -406,7 +408,7 @@ function render(){
   // J516: 1タップで即決しない＝選択→決定の2段（同じ牌をもう一度タップしても決定）
   selected = null;
   const cf = $("confirm");
-  cf.disabled = true;
+  cf.disabled = false; cf.setAttribute("aria-disabled","true");   // J933(K83)：押せない見た目のまま押しても反応する（シェイク＋トースト）
   cf.textContent = "切る牌をタップして選ぶ";
   const hook = (el, id) => {
     el.dataset.tile = id;
@@ -434,7 +436,7 @@ function selectTile(id, el){
   selected = el;
   el.classList.add("sel");
   const cf = $("confirm");
-  cf.disabled = false;
+  cf.disabled = false; cf.removeAttribute("aria-disabled");
   cf.innerHTML = `打 <span aria-hidden="true">${miniTile(id)}</span> ${tileJp(id)} で決定`;
 }
 function answer(pick, el){
@@ -476,7 +478,7 @@ function answer(pick, el){
 function renderRanking(g){
   const shown = rows.slice(0,5);
   if (!shown.some(r => r.d === g.mine.d)) shown.push(g.mine);
-  let html = "<tr><th>打牌</th><th>向聴</th><th>受け入れ</th><th>有効牌</th><th></th></tr>";
+  let html = "<tr><th scope=\"col\">打牌</th><th scope=\"col\">向聴</th><th scope=\"col\">受け入れ</th><th scope=\"col\">有効牌</th><th scope=\"col\"></th></tr>";
   for (const r of shown){
     const tags = [];
     if (r.d === g.best.d) tags.push('<span class="tag best">最善</span>');
@@ -494,7 +496,10 @@ function next(){
   else enterMode(false);
 }
 $("next").onclick = next;
-$("confirm").onclick = () => { if (selected && !answered) answer(Number(selected.dataset.tile), selected); };
+$("confirm").onclick = () => {
+  if (selected && !answered) { answer(Number(selected.dataset.tile), selected); return; }
+  if (!answered) { fx.shake($("hand")); fx.toast("まず切る牌を1枚タップして選んでください"); }   // J933(K83) 入力ミス：何も選ばずに決定
+};
 $("mode").onchange = () => { if (!dailyMode) enterMode(false); };   // 復習箱の途中で難易度を変えたら通常ドリルへ出る
 $("st-reset").onclick = () => { if(confirm("成績をリセットしますか？")){ stats={total:0,best:0,streak:0}; saveStats(); fx.toast("成績をリセットしました"); } };
 
