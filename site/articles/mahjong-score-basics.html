@@ -14,8 +14,9 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の点数計算の入口｜符計算を後回しにして「よく出る形」だけ覚える","datePublished":"2026-08-13","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-score-basics","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about", "sameAs": ["https://note.com/fujiken818", "https://qiita.com/fujiken818", "https://github.com/fujiken1016"]},"image":"https://mahjong.mainichi-lab.com/img/articles/score.webp","publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-23"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の点数計算の入口｜符計算を後回しにして「よく出る形」だけ覚える","datePublished":"2026-08-13","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-score-basics","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about", "sameAs": ["https://note.com/fujiken818", "https://qiita.com/fujiken818", "https://github.com/fujiken1016"]},"image":"https://mahjong.mainichi-lab.com/img/articles/score.webp","publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-30"}</script>
 <script src="/oc.js" defer></script>
+<style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}h2,h3,table td{word-break:auto-phrase;text-wrap:balance}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats>div{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center}.stats .n{display:block;font-size:22px;line-height:1.5;font-weight:700;color:var(--cyan);word-break:auto-phrase}.stats .n i{font-style:normal;white-space:nowrap}.stats .l{display:block;font-size:14px;line-height:1.6;color:var(--sub);word-break:auto-phrase}.stats>div:last-child{grid-column:1/-1}@media(min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.stats>div:last-child{grid-column:auto}}.stats .n i.w{white-space:normal;overflow-wrap:anywhere}ul.nx{list-style:none;margin:0;padding:0}ul.nx li{margin:0}.next .tx{display:block;color:var(--cyan);font-weight:700;margin-bottom:2px}</style>
 </head><body><div class="wrap">
 <a class="home" href="/">← 雀トレに戻る</a>
 <h1>点数計算は「よく出る形」だけ覚える｜符計算を後回しにする入口</h1>
@@ -25,15 +26,31 @@
 <p class="lead">点数計算は、初心者がいちばん後回しにしがちな部分です。ただ、実戦で本当に必要なのは<b>符を計算する力</b>ではなく、<b>よく出る点数を見当できる力</b>です。この記事では符計算を後回しにして、実戦で困らない最低限だけを整理します。</p>
 
 <div class="rulebox">
-<p><b>この記事の前提ルール</b>：日本で一般的な4人打ちのリーチ麻雀（25000点持ち／Mリーグや主要なネット麻雀とほぼ同じ設定）で計算しています。<b>点数の扱いはローカルルールの差が特に大きい</b>ため、分かれるものには「採用ルールによる」と明記しました。実際に打つ卓のルールが優先されます。<br>
+<p><b>この記事の前提ルール</b>：日本で一般的な4人打ちのリーチ麻雀を、25000点持ちのMリーグ（参考）に合わせて計算しています。日本プロ麻雀連盟の公式競技ルールは30000点持ちで、違いは<a href="#rule-src">記事の後半の表</a>にまとめました（出典と確認日つき）。<b>点数の扱いはローカルルールの差が特に大きい</b>ため、分かれるものには「採用ルールによる」と明記しました。実際に打つ卓のルールが優先されます。<br>
 なお雀トレは麻雀のルールと戦術を学ぶための無料の学習ツールで、現金・賭け金は一切扱いません。ここでの点数はすべてゲーム内の点棒の話です。</p>
 </div>
 
-<h2>1. 点数は「翻」と「符」で決まる。でも符は後回しでいい</h2>
+<nav class="toc" aria-label="目次">
+<p class="t">目次</p>
+<ol>
+<li><a href="#s1">1. 点数は「翻」と「符」で決まる。でも符は後回しでいい</a></li>
+<li><a href="#s2">2. まず覚える表：ロンあがりの点数</a></li>
+<li><a href="#s3">3. 満貫からは符が関係なくなる</a></li>
+<li><a href="#s4">4. ツモの場合の分け方</a></li>
+<li><a href="#s5">5. 符が知りたくなったときの最小知識</a></li>
+<li><a href="#s6">6. 実戦でいちばん出る5パターン</a></li>
+<li><a href="#s7">7. 卓では点数より「役の申告」が大事</a></li>
+<li><a href="#rule-src">この記事のルールの根拠（出典つき）</a></li>
+<li><a href="#matome">まとめ</a></li>
+</ol>
+</nav>
+
+<h2 id="s1">1. 点数は「翻」と「符」で決まる。でも符は後回しでいい</h2>
 <p>アガリ点は、役の数で決まる<b>翻（ハン）</b>と、手の形の細かさで決まる<b>符（フ）</b>の2つで決まります。このうち符の計算が難所です。</p>
 <p>ですが実戦では、符は<b>30符か40符のどちらか</b>になることが圧倒的に多く、しかもその差はせいぜい数百点〜1300点です。初心者のうちは「30符の表」だけ覚えて、ズレは周りが直してくれると割り切って構いません。</p>
+<figure class="hf"><div class="stats"><div><span class="n"><i>1000点</i></span><span class="l">1翻（子・30符・ロン）</span></div><div><span class="n"><i>2000点</i></span><span class="l">2翻（同）</span></div><div><span class="n"><i>3900点</i></span><span class="l">3翻（同）</span></div></div><figcaption>図：30符・子のロンの最初の3行（次の表と同じ値）。</figcaption></figure>
 
-<h2>2. まず覚える表：ロンあがりの点数</h2>
+<h2 id="s2">2. まず覚える表：ロンあがりの点数</h2>
 <p>ロン（他家の捨て牌であがる）の場合、放銃した1人が全額を払います。太字が最優先で覚える行です。</p>
 
 <div class="scroll-x"><table class="cmp">
@@ -43,11 +60,11 @@
 <tr><th scope="row">3翻</th><td><b>3900</b></td><td><b>5800</b></td><td>5200</td><td>7700</td></tr>
 <tr><th scope="row">4翻</th><td>7700<span class="muted">※</span></td><td>11600<span class="muted">※</span></td><td>8000</td><td>12000</td></tr>
 </table></div>
-<p class="muted">※30符4翻（と60符3翻）を満貫8000／12000として扱う「切り上げ満貫」は採用ルールによります。ネット麻雀では採用している場もあり、卓の設定で確認してください。</p>
+<p class="muted">※30符4翻（と60符3翻）を満貫8000／12000として扱う「切り上げ満貫」は採用ルールによります。日本プロ麻雀連盟の公式競技ルールでは「なし」（30符4翻は子7700／親11600）、Mリーグ（参考）では「あり」と記載されています（出典は後半の表・2026年11月30日確認）。卓の設定で確認してください。</p>
 
 <p>最初に暗記するのは<b>1000／2000／3900</b>（子）と<b>1500／2900／5800</b>（親）の6つだけで十分です。この6つで、初心者の手の大半は説明できます。</p>
 
-<h2>3. 満貫からは符が関係なくなる</h2>
+<h2 id="s3">3. 満貫からは符が関係なくなる</h2>
 <p>5翻以上は符に関係なく点数が固定されます。ここから先は暗記が楽で、しかもよく出ます。</p>
 <div class="scroll-x"><table class="cmp">
 <thead><tr><th scope="col">区分</th><th scope="col">翻数</th><th scope="col">子のロン</th><th scope="col">親のロン</th></tr></thead>
@@ -59,7 +76,7 @@
 </table></div>
 <p class="muted">※13翻以上を役満（数え役満）とするのが一般的ですが、三倍満止まりとするルールもあります（採用ルールによる）。役満の複合（ダブル役満）を認めるかも採用ルールによります。</p>
 
-<h2>4. ツモの場合の分け方</h2>
+<h2 id="s4">4. ツモの場合の分け方</h2>
 <p>ツモ（自分で引いてあがる）は全員で払います。表記は「<b>子が払う額／親が払う額</b>」です。親がツモった場合は3人が同額を払うので「○○オール」と言います。</p>
 <div class="scroll-x"><table class="cmp">
 <thead><tr><th scope="col">手の大きさ</th><th scope="col">子がツモ</th><th scope="col">親がツモ</th></tr></thead>
@@ -75,7 +92,7 @@
 </table></div>
 <div class="note"><p>覚え方のコツは<b>満貫の「2000／4000」を基準にすること</b>。跳満はその1.5倍（3000／6000）、倍満は2倍（4000／8000）、三倍満は3倍（6000／12000）、役満は4倍（8000／16000）と、きれいに並びます。</p></div>
 
-<h2>5. 符が知りたくなったときの最小知識</h2>
+<h2 id="s5">5. 符が知りたくなったときの最小知識</h2>
 <p>ここは「読まなくても打てる」パートです。30符と40符のどちらか分からないときの目安だけ置いておきます。</p>
 <ul>
 <li><b>20符</b>：ピンフをツモったとき（この形だけ）</li>
@@ -85,7 +102,7 @@
 </ul>
 <p>符は「刻子（3枚そろい）」「字牌」「カン」「悪い待ち」で増える、とだけ理解しておけば、卓上の会話にはついていけます。</p>
 
-<h2>6. 実戦でいちばん出る5パターン</h2>
+<h2 id="s6">6. 実戦でいちばん出る5パターン</h2>
 <div class="scroll-x"><table class="cmp">
 <thead><tr><th scope="col">手の内容</th><th scope="col">翻</th><th scope="col">子のあがり点の目安</th></tr></thead>
 <tr><th scope="row">リーチのみ</th><td>1翻</td><td>1000〜1300（ロン）</td></tr>
@@ -96,9 +113,37 @@
 </table></div>
 <p>この幅感（<b>安手は1000〜2000点、リーチ＋2つ付けば約4000点、裏ドラが乗れば満貫級</b>）が体に入れば、点差を見て「あと何回あがればいいか」が判断できるようになります。</p>
 
-<h2>7. 卓では点数より「役の申告」が大事</h2>
+<h2 id="s7">7. 卓では点数より「役の申告」が大事</h2>
 <p>アガったとき、まず求められるのは点数の宣言ではなく<b>役の申告</b>です。「リーチ、タンヤオ、ドラ1です」と言えば、点数は周りが出してくれます（ドラが配牌に何枚入るかは<a href="/articles/mahjong-haipai-dora">配牌のドラ枚数の記事</a>）。ネット麻雀なら自動計算なので、そもそも数える必要がありません。</p>
-<p>点数計算は<b>実戦を数十回こなしてから</b>覚えても遅くありません。むしろ、何度も見た形から先に覚えるほうが定着します。</p>
+<p>点数計算は<b>実戦を数十回こなしてから</b>覚えても遅くありません。むしろ、何度も見た形から先に覚えるほうが定着します。卓での流れは次の3つだけです。</p>
+<ul>
+<li>アガったら、役を声に出す（例：リーチ、タンヤオ）</li>
+<li>ドラの枚数を言う（例：ドラ1）</li>
+<li>点数は周りが出してくれる。ネット麻雀なら自動計算</li>
+</ul>
+
+<h2 id="rule-src">この記事のルールの根拠（出典つき）</h2>
+<p>この記事の点数表は、基本点（符×2の（翻＋2）乗。満貫以上は基本点が固定）を、子のロンは4倍・親のロンは6倍して100点単位に切り上げる計算です。2026年11月30日に、記事内の表の値をすべて計算し直して一致を確認しました。</p>
+<p>ルールの扱いが分かれる項目は、日本プロ麻雀連盟の公式競技ルールの対応表で次のとおりです。自分が打つ卓がどちらに近いかを、座る前に確認してください。</p>
+<div class="scroll-x"><table class="cmp">
+<thead><tr><th scope="col">項目</th><th scope="col">日本プロ麻雀連盟 公式</th><th scope="col">Mリーグ（参考）</th></tr></thead>
+<tr><th scope="row">配給原点（持ち点）</th><td>30000点</td><td>25000点</td></tr>
+<tr><th scope="row">切り上げ満貫（30符4翻を満貫扱い）</th><td>なし（30符4翻は子7700／親11600）</td><td>あり</td></tr>
+<tr><th scope="row">役満の複合（ダブル役満など）</th><td>あり（最高4倍役満）</td><td>あり（最高4倍役満）</td></tr>
+<tr><th scope="row">積み場（1本あたり）</th><td>300点</td><td>300点</td></tr>
+<tr><th scope="row">連風牌の雀頭の符</th><td>2符</td><td>2符</td></tr>
+<tr><th scope="row">流局時のノーテン罰符</th><td>場3000点</td><td>場3000点</td></tr>
+</table></div>
+<p class="muted">出典：日本プロ麻雀連盟「競技ルール」の対応表（<a href="https://www.ma-jan.or.jp/activity/game_rule.html" target="_blank" rel="noopener">https://www.ma-jan.or.jp/activity/game_rule.html</a>）。2026年11月30日に確認。「Mリーグ（参考）」は同じ表の列の記載です。</p>
+
+<h2 id="matome">まとめ</h2>
+<ul>
+<li>点数は「翻と符」で決まるが、符は後回しでよい。まず30符・子の1000／2000／3900を覚える</li>
+<li>満貫以上は符に関係なく点数が固定される（満貫は子8000／親12000）</li>
+<li>切り上げ満貫など、ルールで分かれる点は、打つ卓の設定を最初に確認する</li>
+</ul>
+<figure class="hf"><div class="stats"><div><span class="n"><i>8000点</i></span><span class="l">満貫の子のロン</span></div><div><span class="n"><i>12000点</i></span><span class="l">満貫の親のロン</span></div><div><span class="n"><i>2000／4000点</i></span><span class="l">満貫の子のツモ</span></div></div><figcaption>図：満貫の基準（この記事の表と同じ値）。</figcaption></figure>
+<p><b>次の1アクション</b>：<a href="/score/">点数のいろは</a>で、自分の手を30符・子の表に当てはめて確かめてみてください。</p>
 
 <div class="cta">
 <p style="margin:0 0 6px"><b>まず「あがれる形」を作れるようになる。</b></p>
@@ -115,9 +160,11 @@
 </div>
 
 <h2>次に読む</h2>
-<a class="next" href="/articles/mahjong-yaku-beginner"><b>最初に覚える5役</b>点数の前に、まず役。実戦のアガリのほとんどをカバーする5役だけに絞ります。</a>
-<a class="next" href="/articles/mahjong-riichi-naki"><b>リーチする？鳴く？の目安</b>打点はリーチと鳴きの判断で大きく変わります。迷いやすい2つの分岐を整理しました。</a>
+<ul class="nx">
+<li><a class="next" href="/articles/mahjong-yaku-beginner"><span class="tx">最初に覚える5役</span>点数の前に、まず役。実戦のアガリのほとんどをカバーする5役だけに絞ります。</a></li>
+<li><a class="next" href="/articles/mahjong-riichi-naki"><span class="tx">リーチする？鳴く？の目安</span>打点はリーチと鳴きの判断で大きく変わります。迷いやすい2つの分岐を整理しました。</a></li>
+</ul>
 
 </div>
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-13">2026年8月13日</time>　最終更新：<time datetime="2026-11-23">2026年11月23日</time></p>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-13">2026年8月13日</time>　最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
 <footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
