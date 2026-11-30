@@ -24,3 +24,7 @@ ol{padding-left:22px;margin:8px 0}
 .next:hover{border-color:var(--cyan)}
 .next b{color:var(--cyan);display:block;margin-bottom:2px}
 .answer{color:var(--cyan);font-weight:700}
+/* J938(K86) 本文・一覧中のリンクは行の高さを変えず、縦の当たり判定だけ48px前後に広げる（インライン要素の縦paddingは行間に影響しない） */
+li>a{padding:14px 0}
+/* J938 書籍カードの題名・著者行の孤立文字を文節で均等に折る */
+.book .t,.book .by{text-wrap:balance;word-break:auto-phrase}

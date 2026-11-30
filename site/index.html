@@ -52,7 +52,7 @@ time{white-space:nowrap}
   #start p{font-size:12.5px;color:var(--sub);line-height:1.8;margin-bottom:18px}
   .mode-row{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
   .mode-btn{background:rgba(255,255,255,.06);border:2px solid var(--panel-bd);border-radius:14px;padding:13px 22px;
-    color:var(--text);font-size:15px;font-weight:700;cursor:pointer;transition:all .15s}
+    color:var(--text);font-size:15px;font-weight:700;cursor:pointer;transition:color .15s,background-color .15s,border-color .15s,box-shadow .15s,transform .15s}
   .mode-btn.sel{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 14px rgba(52,229,255,.35);transform:translateY(-2px)}
   .rules{margin:0 auto 20px;max-width:470px;text-align:left}
   .entry{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 auto 10px;max-width:470px}
@@ -71,7 +71,7 @@ time{white-space:nowrap}
   .rule-row .lbl{font-size:12.5px;color:var(--sub)}
   .seg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
   .seg button{background:rgba(255,255,255,.05);border:1.5px solid var(--panel-bd);border-radius:9px;padding:5px 11px;
-    color:var(--sub);font-size:12px;font-weight:700;cursor:pointer;transition:all .12s}
+    color:var(--sub);font-size:12px;font-weight:700;cursor:pointer;transition:color .12s,background-color .12s,border-color .12s,box-shadow .12s}
   .seg button.sel{border-color:var(--cyan);color:var(--cyan);background:rgba(52,229,255,.1)}
 
   /* ===== 対局画面（雀魂風・スクロールなし1画面） ===== */
@@ -147,7 +147,7 @@ time{white-space:nowrap}
     transition:transform .1s,box-shadow .1s}
   .tile:hover{transform:translateY(-7px);box-shadow:0 4px 0 var(--tside),0 10px 16px rgba(52,229,255,.4)}
   .tile.disabled{cursor:default;pointer-events:none}
-  .tile.dimmed{opacity:.3;cursor:default;pointer-events:none}
+  .tile.dimmed{opacity:.3;cursor:not-allowed}
   .tile svg{width:90%;height:auto;pointer-events:none;display:block}
   .tile.deal{animation:dealIn .34s ease-out backwards}
   @keyframes dealIn{from{transform:translateY(18px) scale(.6);opacity:0}to{transform:none;opacity:1}}
@@ -351,6 +351,11 @@ html{touch-action:manipulation}
   #intro h3{font-size:17px}
   #intro .note{font-size:14px}
   #intro a{display:inline-block;min-height:32px}
+  /* J938(K86) 本文中のリンクは行の高さを変えず、縦の当たり判定だけ48px以上に広げる（インライン要素の縦padding＝行間に影響しない）。ボタン状のリンク列は文字15px・高さ48px */
+  #intro p a,#intro li a{display:inline;min-height:0;line-height:inherit;padding:15px 2px;margin:0 -2px}
+  #intro .lnk a{font-size:15px;min-height:48px;line-height:48px}
+  .fnav a{min-height:48px}
+  .entry small,.rules-box summary,.rule-row .lbl{text-wrap:balance;word-break:auto-phrase}
 }
 </style>
 <style id="k83-rm">
@@ -362,6 +367,55 @@ html{touch-action:manipulation}
   *{scroll-behavior:auto!important}
 }
 </style>
+<style id="k83-fx">
+/* J818(K83) トースト通知＋シェイク。トースト＝0.25秒で上から降りて2.2秒（長文は5秒＋×で閉じる）／シェイク＝0.4秒・左右に4往復。prefers-reduced-motion では動かさず静止表示 */
+.fx-toast{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));z-index:2147483000;display:flex;align-items:center;gap:4px;width:max-content;max-width:min(92vw,440px);padding:12px 16px;border-radius:12px;background:#1f2933;color:#fff;font-size:16px;line-height:1.5;box-shadow:0 6px 20px rgba(0,0,0,.25);transform:translate(-50%,calc(-100% - 24px));opacity:0;visibility:hidden;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s linear .25s}
+.fx-toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .25s ease-out,opacity .25s ease-out,visibility 0s}
+.fx-toast.fx-err{background:#8a1c1c}
+.fx-toast .fx-x{display:none;flex:none;width:48px;height:48px;margin:-12px -16px -12px 0;border:0;background:transparent;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.fx-toast.long .fx-x{display:block}
+@keyframes fx-shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-7px)}30%{transform:translateX(6px)}45%{transform:translateX(-5px)}60%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+.fx-shake{animation:fx-shake .4s ease-in-out}
+.fx-bad{outline:2px solid #b3261e;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fx-toast,.fx-toast.on{transition:none!important}.fx-shake{animation:none!important}}
+/* J818(K83) スケルトンスクリーン：読み込みに0.12秒以上かかる時だけ、結果欄に骨組みを1.4秒周期で流す。reduced-motion では動かさず薄い帯のまま */
+.fx-skel{display:block;height:1em;margin:.7em 0;border-radius:8px;background:linear-gradient(90deg,rgba(127,127,127,.18) 25%,rgba(127,127,127,.34) 37%,rgba(127,127,127,.18) 63%);background-size:400% 100%;animation:fx-shimmer 1.4s ease infinite}
+@keyframes fx-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  .chips button.is-dis{opacity:.32}
+  .mrow .yao.is-dis{opacity:.32}
+  .fusec.disabled-sec .seg,.fusec.disabled-sec .mrow{cursor:not-allowed}
+</style>
+<script>/* J818(K83) window.fx.toast(msg,{err,silent,ms}) / window.fx.shake(el)。依存なし */
+(function () {
+  if (window.fx) return;
+  var box = null, msgEl = null, timer = null;
+  function mount() {
+    if (box) return;
+    box = document.createElement('div'); box.className = 'fx-toast'; box.setAttribute('role', 'status'); box.setAttribute('aria-live', 'polite');
+    msgEl = document.createElement('span');
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'fx-x'; x.textContent = '×'; x.setAttribute('aria-label', '閉じる');
+    x.addEventListener('click', hide);
+    box.appendChild(msgEl); box.appendChild(x); document.body.appendChild(box);
+  }
+  function hide() { clearTimeout(timer); if (box) box.classList.remove('on'); }
+  function toast(msg, o) {
+    o = o || {}; mount();
+    var long = !!o.long || String(msg).length > 22;
+    msgEl.textContent = msg;
+    box.className = 'fx-toast' + (o.err ? ' fx-err' : '') + (long ? ' long' : '');
+    if (o.silent) box.setAttribute('aria-hidden', 'true'); else box.removeAttribute('aria-hidden');
+    void box.offsetWidth; box.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(hide, o.ms || (long ? 5000 : 2200));
+  }
+  function shake(t) {
+    if (!t) return;
+    t.classList.remove('fx-shake'); void t.offsetWidth; t.classList.add('fx-shake', 'fx-bad'); t.setAttribute('aria-invalid', 'true');
+    setTimeout(function () { t.classList.remove('fx-shake'); }, 450);
+    setTimeout(function () { t.classList.remove('fx-bad'); t.removeAttribute('aria-invalid'); }, 2500);
+  }
+  window.fx = { toast: toast, shake: shake };
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -2423,7 +2477,11 @@ function renderAll(){
     if (G.dealAnim) div.style.animationDelay = (i*35) + "ms";
     div.innerHTML = faceSvg(t, red);
     if (!clickable) div.classList.add("disabled");
-    else if (UI.riichiArmed && !UI.riichiOptions.includes(t)) div.classList.add("dimmed");
+    else if (UI.riichiArmed && !UI.riichiOptions.includes(t)) {
+      div.classList.add("dimmed");
+      /* J938(K83) 選べない牌をタップしたら、0.4秒シェイクで「それは選べない」を伝え、理由をトーストで出す */
+      div.onclick = () => { window.fx.shake(div); window.fx.toast("リーチ宣言では、テンパイを保てる牌だけ切れます。明るい牌から選んでください"); };
+    }
     else div.onclick = () => UI.awaiting.resolve(t, UI.riichiArmed);
     handDiv.appendChild(div);
   };
