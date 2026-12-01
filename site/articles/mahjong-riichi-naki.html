@@ -35,6 +35,25 @@ nav.toc li{font-size:14px;line-height:1.9}
 nav.toc li a{display:block;min-height:48px;padding:13px 4px;text-decoration:none}
 nav.toc li a:hover{text-decoration:underline}
 /*J1098*/.j98k{margin:20px 0;max-width:640px}.j98k p{margin:0}.j98k .q{position:relative;background:var(--panel);border:1px dashed var(--bd);border-radius:18px;padding:10px 14px;color:var(--sub);font-size:16px;line-height:1.8}.j98k .q::after{content:"";position:absolute;left:24px;bottom:-9px;width:10px;height:10px;border-radius:50%;background:var(--panel);border:1px dashed var(--bd)}.j98k .tg{display:block;font-size:14px;font-weight:700;line-height:1.6;color:var(--cyan);margin:0 0 2px}.j98k .a{margin:16px 0 0;border-left:3px solid var(--cyan);padding:4px 0 4px 12px;font-size:16px;line-height:1.8;color:var(--text)}.j98c{display:flex;gap:10px;align-items:flex-start;margin:6px 0 20px}.j98c img{flex:0 0 48px;width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--panel);object-fit:cover}.j98c .bb{position:relative;flex:1;min-width:0;background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:9px 12px}.j98c .bb::before{content:"";position:absolute;left:-7px;top:18px;width:12px;height:12px;background:var(--panel);border-left:1px solid var(--bd);border-bottom:1px solid var(--bd);transform:rotate(45deg)}.j98c .nm{display:block;font-size:14px;font-weight:700;line-height:1.6;color:var(--cyan);margin:0 0 2px}.j98c p{font-size:16px;line-height:1.8;margin:0;word-break:auto-phrase}
+
+/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
+.book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:14px 16px 16px;margin:12px 0 0}
+.book.j18 .t{font-size:16px;font-weight:700;line-height:1.6;color:var(--text);word-break:auto-phrase;text-wrap:pretty}
+.book.j18 .by{font-size:14px;color:var(--sub);margin-top:2px}
+.book.j18 p{margin-top:8px;font-size:15px;line-height:1.8}
+.j18-row{display:flex;gap:14px;align-items:flex-start}
+.j18-cover{flex:0 0 88px;width:88px;height:124px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.j18-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.j18-main{min-width:0;flex:1}
+.j18-main .t{margin-top:0}
+.j18-rate{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.j18-rate b{color:var(--text)}
+.j18-chip{display:inline-block;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;color:var(--sub);border:1px solid var(--bd);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
+.book.j18 .buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#c9223a,#a4172c);border:1px solid #d94459;color:#fff;font-size:15px;font-weight:700;text-decoration:none;width:100%;box-sizing:border-box;text-align:center;text-wrap:balance;word-break:auto-phrase}
+.book.j18 .buy:hover{filter:brightness(1.12)}
+.book.j18 .alt{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;margin-top:2px}
+.j18-why{margin-top:8px;font-size:15px;line-height:1.8}
+@media(max-width:360px){.j18-row{flex-direction:column}}
 </style>
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
@@ -326,8 +345,20 @@ nav.toc li a:hover{text-decoration:underline}
 <div class="cta">
 <p style="margin:0 0 6px"><b>リーチ・鳴き・押し引きを本でも学びたい人へ。</b></p>
 <p style="margin:0">押し引きに絞った1冊です。この記事の目安を読んで、もっと細かく知りたくなったときに。</p>
-<a href="https://www.amazon.co.jp/dp/4839991502?tag=mainichilab01-22" target="_blank" rel="sponsored noopener" style="display:flex;align-items:center;min-height:48px;font-weight:700">麻雀・一番やさしい押し引きの教科書（マイナビ出版） ↗</a>
-<p style="margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--sub)">Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
+<div class="book j18" data-aff="RAKUTEN_MJ_RIICHI_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18673402%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="麻雀・一番やさしい押し引きの教科書の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1500/9784839991500_1_4.jpg?_ex=200x200" width="88" height="124" alt="麻雀・一番やさしい押し引きの教科書の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t">麻雀・一番やさしい押し引きの教科書<span class="j18-chip">PR</span></div>
+      <div class="by">平澤元気／マイナビ出版</div>
+      <p class="j18-rate">2026年8月発売（楽天ブックス掲載）。レビューはまだ少ないため点数は載せていません。</p>
+    </div>
+  </div>
+  <p class="j18-why">向く人：この記事の目安を読んで、リーチ・鳴き・押し引きをもっと細かく知りたくなった人。向かない人：役をまだ覚えている途中の人は、先に5役から。</p>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F18673402%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">楽天ブックスで詳細を見る　2,200円（12/1時点）</a>
+  <a class="alt" data-aff="AMAZON_MJ_RIICHI_A" href="https://www.amazon.co.jp/dp/4839991502?tag=mainichilab01-22" target="_blank" rel="sponsored noopener">Amazonで見る ↗</a>
+  <p style="margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--sub)">価格は楽天ブックスの2026年12月1日時点の表示で変わることがあります。Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
+</div>
 </div>
 
 <h2>次に読む</h2>

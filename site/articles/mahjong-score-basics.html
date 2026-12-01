@@ -23,6 +23,25 @@ figure.stair .say{font-size:16px;line-height:1.8;font-weight:700;margin:10px 0 0
 figure.stair figcaption{font-size:14px;line-height:1.8;color:var(--sub);margin-top:6px}
 figure.stair .k{display:inline-block}
 
+
+/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
+.book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:14px 16px 16px;margin:12px 0 0}
+.book.j18 .t{font-size:16px;font-weight:700;line-height:1.6;color:var(--text);word-break:auto-phrase;text-wrap:pretty}
+.book.j18 .by{font-size:14px;color:var(--sub);margin-top:2px}
+.book.j18 p{margin-top:8px;font-size:15px;line-height:1.8}
+.j18-row{display:flex;gap:14px;align-items:flex-start}
+.j18-cover{flex:0 0 88px;width:88px;height:124px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.j18-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.j18-main{min-width:0;flex:1}
+.j18-main .t{margin-top:0}
+.j18-rate{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.j18-rate b{color:var(--text)}
+.j18-chip{display:inline-block;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;color:var(--sub);border:1px solid var(--bd);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
+.book.j18 .buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#c9223a,#a4172c);border:1px solid #d94459;color:#fff;font-size:15px;font-weight:700;text-decoration:none;width:100%;box-sizing:border-box;text-align:center;text-wrap:balance;word-break:auto-phrase}
+.book.j18 .buy:hover{filter:brightness(1.12)}
+.book.j18 .alt{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;margin-top:2px}
+.j18-why{margin-top:8px;font-size:15px;line-height:1.8}
+@media(max-width:360px){.j18-row{flex-direction:column}}
 </style>
 </head><body><div class="wrap">
 <a class="home" href="/">← 雀トレに戻る</a>
@@ -163,8 +182,20 @@ figure.stair .k{display:inline-block}
 <div class="cta">
 <p style="margin:0 0 6px"><b>点数計算を本でも確かめたい人へ。</b></p>
 <p style="margin:0">自分で数えられるようになりたくなったら、点数計算に絞った入門書があります。実戦を何局か打ってからで十分です。</p>
-<a href="https://www.amazon.co.jp/dp/4262108260?tag=mainichilab01-22" target="_blank" rel="sponsored noopener" style="display:flex;align-items:center;min-height:48px;font-weight:700">マンガでわかる！東大式麻雀点数計算入門（池田書店） ↗</a>
-<p style="margin:6px 0 0;font-size:15px;line-height:1.7;color:var(--sub)">Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
+<div class="book j18" data-aff="RAKUTEN_MJ_SCORE_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F13011848%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="マンガでわかる！東大式麻雀<span style="white-space:nowrap">点数計算入門</span>の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8261/9784262108261.jpg?_ex=200x200" width="88" height="124" alt="マンガでわかる！東大式麻雀<span style="white-space:nowrap">点数計算入門</span>の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t">マンガでわかる！東大式麻雀<span style="white-space:nowrap">点数計算入門</span><span class="j18-chip">PR</span></div>
+      <div class="by">井出洋介／池田書店</div>
+      <p class="j18-rate">楽天ブックスのレビュー <b>5点満点中4.5</b>（4件・2026年12月1日時点）</p>
+    </div>
+  </div>
+  <p class="j18-why">向く人：実戦を何局か打って「自分で点数を数えたい」と思った人。同じ井出洋介氏の入門書と続けて読めます。向かない人：まだ1局の流れが怪しい人は、先に入門書から。</p>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F13011848%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">楽天ブックスで詳細を見る　990円（12/1時点）</a>
+  <a class="alt" data-aff="AMAZON_MJ_SCORE_A" href="https://www.amazon.co.jp/dp/4262108260?tag=mainichilab01-22" target="_blank" rel="sponsored noopener">Amazonで見る ↗</a>
+  <p style="margin:2px 0 0;font-size:14px;line-height:1.7;color:var(--sub)">価格は楽天ブックスの2026年12月1日時点の表示で変わることがあります。Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
+</div>
 </div>
 
 <h2>次に読む</h2>
