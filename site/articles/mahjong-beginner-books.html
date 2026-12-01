@@ -23,18 +23,33 @@ table.cmp th{color:var(--cyan);white-space:nowrap}
 .scroll-x::before{content:"← 表は横にスクロールできます →";display:none;position:sticky;left:0;font-size:14px;line-height:1.6;color:var(--sub);padding:0 0 4px}
 @media(max-width:700px){.scroll-x::before{display:block}}
 ul.rl a{display:inline-block;padding:12px 0}nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}h2,h3,table td{word-break:auto-phrase;text-wrap:balance}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stats>div{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center}.stats .n{display:block;font-size:22px;line-height:1.5;font-weight:700;color:var(--cyan);word-break:auto-phrase}.stats .n i{font-style:normal;white-space:nowrap}.stats .l{display:block;font-size:14px;line-height:1.6;color:var(--sub);word-break:auto-phrase}.stats>div:last-child{grid-column:1/-1}@media(min-width:560px){.stats{grid-template-columns:repeat(3,1fr)}.stats>div:last-child{grid-column:auto}}.stats .n i.w{white-space:normal;overflow-wrap:anywhere}ul.nx{list-style:none;margin:0;padding:0}ul.nx li{margin:0}.next .tx{display:block;color:var(--cyan);font-weight:700;margin-bottom:2px}/*J1098*/.j98p{margin:22px auto;max-width:560px}.j98p img{display:block;width:100%;height:auto;border:1px solid var(--bd);border-radius:12px;background:var(--panel)}.j98p figcaption{font-size:14px;line-height:1.8;color:var(--sub);margin-top:8px}.j98p ol{margin:8px 0 0;padding-left:22px;font-size:16px;line-height:1.8}
+/*J1118 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変）*/
+.book.j18{padding:14px 16px 16px}
+.j18-row{display:flex;gap:14px;align-items:flex-start}
+.j18-cover{flex:0 0 88px;width:88px;height:124px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.j18-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.j18-main{min-width:0;flex:1}
+.j18-main .t{margin-top:0}
+.j18-rate{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.j18-rate b{color:var(--text)}
+.j18-chip{display:inline-block;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;color:var(--sub);border:1px solid var(--bd);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
+.book.j18 .buy{margin-top:14px;width:100%;box-sizing:border-box}
+.j18-deal{border:1px solid rgba(255,214,102,.45);background:rgba(255,214,102,.08);border-radius:12px;padding:12px 14px;margin:14px 0;font-size:15px;line-height:1.8}
+.j18-deal b{display:block;margin-bottom:2px}
+.j18-deal small{display:block;margin-top:4px;font-size:14px;line-height:1.7;color:var(--sub)}
+@media(max-width:360px){.j18-row{flex-direction:column}}
 </style>
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
 <script src="/oc.js" defer></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"麻雀初心者におすすめの本の選び方【2026年版】入門書から牌効率まで | 雀トレ","url":"https://mahjong.mainichi-lab.com/articles/mahjong-beginner-books","inLanguage":"ja","datePublished":"2026-08-12","dateModified":"2026-11-30"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"麻雀初心者におすすめの本の選び方【2026年版】入門書から牌効率まで | 雀トレ","url":"https://mahjong.mainichi-lab.com/articles/mahjong-beginner-books","inLanguage":"ja","datePublished":"2026-08-12","dateModified":"2026-12-01"}</script>
 </head><body><div class="wrap">
 <a class="home" href="/">← 雀トレに戻る</a>
 <h1>麻雀初心者におすすめの本の選び方<span style="white-space:nowrap">【2026年版】</span></h1>
 <figure class="eyecatch" style="margin:12px 0 18px"><img src="/img/articles/books.webp" width="960" height="540" alt="机の上に積まれた本と麻雀牌" decoding="async" fetchpriority="high" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px"></figure>
-<p class="muted" style="font-size:14px;color:var(--sub)">楽天ブックスの価格は2026年11月時点のもので、変動します。ボタンの金額の※はこの注記を指します。</p>
+<p class="muted" style="font-size:14px;color:var(--sub)">楽天ブックスの価格・レビュー数は2026年12月1日時点（楽天ウェブサービスで取得）のもので、変動します。本ページには広告（アフィリエイトリンク）を含みます。</p>
 
 <div class="card">
 <p class="lead">麻雀の本は数が多くて、初心者がいきなり本屋に行くと「厚い戦術書」を掴んでしまいがちです。ですが最初に必要なのは戦術ではなく、<b>1局を最後まで進められること</b>。ここでは、始めたばかりの人がどの順番で何を買えばいいのかを整理しました。</p>
@@ -75,39 +90,64 @@ ul.rl a{display:inline-block;padding:12px 0}nav.toc ol{padding-left:22px}nav.toc
 </ul>
 
 <h2 id="s3">3. 目的別のおすすめ</h2>
+<div class="j18-deal" data-j18-checked="2026-12-01" data-j18-days="60"><b>楽天ブックスで買うなら（楽天会員の方へ）</b>楽天ブックスで1回の注文が3,000円以上（クーポン割引後・税込）になると、SPUで＋0.5倍のポイントが付きます。最初の1冊だけでは届きにくく、②や④まで進むときのまとめ買い向きです。<small>月の獲得上限500ポイント・エントリー不要・常時（期間限定ポイントで翌月15日付与）。楽天市場の公式「SPU」ページで2026年12月1日に確認。条件は変わることがあります。</small></div>
 
 <h3 style="font-size:17px;margin:20px 0 4px">① まったくの未経験から始めるなら</h3>
-<div class="book">
-  <div class="t">マンガでわかる！東大式麻雀入門</div>
-  <div class="by">井出洋介／池田書店　185ページ</div>
+<div class="book j18" data-aff="RAKUTEN_MJ_BOOK1_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F5003986%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="マンガでわかる！東大式麻雀入門の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/2621/26210733.jpg?_ex=200x200" width="88" height="124" alt="マンガでわかる！東大式麻雀入門の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t">マンガでわかる！東大式麻雀入門<span class="j18-chip">PR</span></div>
+      <div class="by">井出洋介／池田書店　185ページ</div>
+      <p class="j18-rate">楽天ブックスのレビュー <b>5点満点中4.29</b>（38件・2026年12月1日時点）</p>
+    </div>
+  </div>
   <p>マンガパートでルールの流れを掴み、解説パートで役を確認する構成。「1局がどう終わるのか」が最初に頭に入るので、途中で迷子になりにくい一冊です。麻雀を打つ友人がいない状態でも、これ1冊で入門は足ります。</p>
-  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F5003986%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">【PR】楽天ブックスで見る 1,265円〜※</a>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F5003986%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">楽天ブックスで詳細を見る　1,265円（12/1時点）</a>
 </div>
 
 <h3 style="font-size:17px;margin:20px 0 4px">② 牌の見た目から覚えたい・役を紙で持っておきたいなら</h3>
-<div class="book">
-  <div class="t">いちばんわかりやすい麻雀入門 新版（オールカラー）</div>
-  <div class="by">横山竜介／西東社</div>
+<div class="book j18" data-aff="RAKUTEN_MJ_BOOK2_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12201203%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="いちばんわかりやすい麻雀入門 新版（オールカラー）の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/0951/9784791620951.jpg?_ex=200x200" width="88" height="124" alt="いちばんわかりやすい麻雀入門 新版（オールカラー）の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t">いちばんわかりやすい麻雀入門 新版（オールカラー）<span class="j18-chip">PR</span></div>
+      <div class="by">横山竜介／西東社</div>
+      <p class="j18-rate">楽天ブックスのレビュー <b>5点満点中4.7</b>（10件・2026年12月1日時点）</p>
+    </div>
+  </div>
   <p>全ページカラーで、牌の絵がそのままの色で載っています。索子（ソーズ）の8など見分けにくい牌を、本と手元の牌を並べて確認できるのが強み。役の一覧ページを開いたまま卓に置いておく使い方ができます。</p>
-  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12201203%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">【PR】楽天ブックスで見る 1,100円〜※</a>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F12201203%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">楽天ブックスで詳細を見る　1,100円（12/1時点）</a>
 </div>
 
 <h3 style="font-size:17px;margin:20px 0 4px">③ 点数計算だけを先に片付けたいなら</h3>
-<div class="book">
-  <div class="t">マンガでわかる！東大式麻雀<span style="white-space:nowrap">点数計算入門</span></div>
-  <div class="by">井出洋介／池田書店</div>
+<div class="book j18" data-aff="RAKUTEN_MJ_BOOK3_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F13011848%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="マンガでわかる！東大式麻雀点数計算入門の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/8261/9784262108261.jpg?_ex=200x200" width="88" height="124" alt="マンガでわかる！東大式麻雀点数計算入門の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t">マンガでわかる！東大式麻雀<span style="white-space:nowrap">点数計算入門</span><span class="j18-chip">PR</span></div>
+      <div class="by">井出洋介／池田書店</div>
+      <p class="j18-rate">楽天ブックスのレビュー <b>5点満点中4.5</b>（4件・2026年12月1日時点）</p>
+    </div>
+  </div>
   <p>点数計算は初心者が最後まで手をつけない部分ですが、自分で数えられると卓での立場が変わります。同じ井出洋介氏のシリーズなので、①を読んだ人はそのまま入れます。対人で何度か打った後、「自分で数えたい」と思った段階で読むのが最短です。</p>
-  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F13011848%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">【PR】楽天ブックスで見る 990円〜※</a>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F13011848%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">楽天ブックスで詳細を見る　990円（12/1時点）</a>
   <a href="https://www.amazon.co.jp/dp/4262108260?tag=mainichilab01-22" target="_blank" rel="sponsored noopener" style="display:flex;align-items:center;min-height:48px;font-weight:700;justify-content:center">Amazonで見る ↗</a>
   <p style="margin:2px 0 0;font-size:15px;line-height:1.7;color:var(--sub)">Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
 </div>
 
 <h3 style="font-size:17px;margin:20px 0 4px">④ ルールを覚えた「次の1冊」</h3>
-<div class="book">
-  <div class="t">ウザク式麻雀学習 牌効率</div>
-  <div class="by">G・ウザク／三才ブックス</div>
+<div class="book j18" data-aff="RAKUTEN_MJ_BOOK4_A">
+  <div class="j18-row">
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15826859%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="ウザク式麻雀学習 牌効率の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1117/9784866731117_1_3.jpg?_ex=200x200" width="88" height="124" alt="ウザク式麻雀学習 牌効率の表紙" loading="lazy" decoding="async"></a>
+    <div class="j18-main">
+      <div class="t">ウザク式麻雀学習 牌効率<span class="j18-chip">PR</span></div>
+      <div class="by">G・ウザク／三才ブックス</div>
+      <p class="j18-rate">楽天ブックスのレビュー <b>5点満点中4.64</b>（11件・2026年12月1日時点）</p>
+    </div>
+  </div>
   <p>どの牌を切ると受け入れが広くなるかを、形ごとに図で整理した定番書。「なんとなく切る」から「理由を言って切る」に変わる本で、ここから先の上達が一気に速くなります。逆に、ルールがあやふやなうちに読むと数字の羅列に見えるので、①か②を終えてからどうぞ。</p>
-  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15826859%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">【PR】楽天ブックスで見る 1,760円〜※</a>
+  <a class="buy" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15826859%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener">楽天ブックスで詳細を見る　1,760円（12/1時点）</a>
   <a href="https://www.amazon.co.jp/dp/4866731117?tag=mainichilab01-22" target="_blank" rel="sponsored noopener" style="display:flex;align-items:center;min-height:48px;font-weight:700;justify-content:center">Amazonで見る ↗</a>
   <p style="margin:2px 0 0;font-size:15px;line-height:1.7;color:var(--sub)">Amazonのアソシエイトとして、フジケン（個人事業主）は適格販売により収入を得ています。</p>
 </div>
@@ -185,5 +225,6 @@ ul.rl a{display:inline-block;padding:12px 0}nav.toc ol{padding-left:22px}nav.toc
 </ul>
 
 </div>
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-12">2026年8月12日</time>　最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
-<footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-12">2026年8月12日</time>　最終更新：<time datetime="2026-12-01">2026年12月1日</time></p>
+<footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div><script>/*J1118 期限つき・確認日つきの「いま得な情報」は、期限か確認日から60日を過ぎたら自動で隠す*/(function(){try{var n=Date.now();document.querySelectorAll("[data-j18-until],[data-j18-checked]").forEach(function(e){var u=e.getAttribute("data-j18-until"),c=e.getAttribute("data-j18-checked"),d=e.getAttribute("data-j18-days");var t=u?Date.parse(u):(c&&d?Date.parse(c+"T00:00:00+09:00")+d*864e5:NaN);if(t&&n>t)e.hidden=true;});}catch(x){}})();</script>
+</body></html>
