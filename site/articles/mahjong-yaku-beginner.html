@@ -42,6 +42,13 @@
 .book.j18 .alt{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;margin-top:2px}
 .j18-why{margin-top:8px;font-size:15px;line-height:1.8}
 @media(min-width:700px){.j18-cover{width:120px;height:168px;margin-right:16px}}
+
+/*J1153 K95/K96：表が幅335pxに押し込まれ、成立条件の列が1行3〜5字で縦に潰れていた（手本マイベストの比較表＝列に最小幅＋左1列を固定して横に流す）*/
+.scroll-x table.cmp{min-width:480px;table-layout:fixed}.scroll-x table.cmp th:nth-child(3),.scroll-x table.cmp td:nth-child(3){width:150px}
+.scroll-x table.cmp th:first-child,.scroll-x table.cmp td:first-child{position:sticky;left:0;background:#1a1d44;width:104px;min-width:104px;max-width:104px;box-shadow:1px 0 0 var(--bd);z-index:1}
+.scroll-x table.cmp th:nth-child(2),.scroll-x table.cmp td:nth-child(2){width:196px;min-width:196px;max-width:196px}
+/*目次：リンクの二重の縦余白（li>a の14px＋min-height48px）で項目間が約57pxに開いていた＝48pxに*/
+nav.toc li>a{padding:0}
 </style>
 </head><body><div class="wrap">
 <a class="home" href="/">← 雀トレに戻る</a>

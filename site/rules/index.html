@@ -220,6 +220,11 @@ footer a{display:inline-flex;align-items:center;min-height:48px}
   .chips button.is-dis{opacity:.32}
   .mrow .yao.is-dis{opacity:.32}
   .fusec.disabled-sec .seg,.fusec.disabled-sec .mrow{cursor:not-allowed}
+/*J1153 K86/K95：13〜13.5px の本文・注記20件を14pxへ（設計の下限）。タブ・ピル・表見出しなど12〜12.5pxの部品は触らない*/
+.muted,.stat,.shop-inline a.si-go,nav.tabs button{font-size:14px}
+.note,.explain,.hint-list,.tbl,details .body,.shop-why,.shop-btn,.shop-inline .si-t{font-size:14px}
+/*J1153 K95：フッターの「／」が行頭に取り残される＝区切りを消し間隔だけに*/
+footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
 </style>
 <script>/* J818(K83) window.fx.toast(msg,{err,silent,ms}) / window.fx.shake(el)。依存なし */
 (function () {
