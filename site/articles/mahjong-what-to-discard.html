@@ -26,24 +26,25 @@
 
 
 /*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
-.book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:14px 16px 16px;margin:12px 0 0}
+.book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:12px 12px 14px;margin:12px 0 0}
 .book.j18 .t{font-size:16px;font-weight:700;line-height:1.6;color:var(--text);word-break:auto-phrase;text-wrap:pretty}
 .book.j18 .by{font-size:14px;color:var(--sub);margin-top:2px}
 .book.j18 p{margin-top:8px;font-size:15px;line-height:1.8}
 .cta .book.j18{border:0;background:none;padding:10px 0 0;margin:6px 0 0}
-.j18-row{display:flex;gap:14px;align-items:flex-start}
-.j18-cover{flex:0 0 88px;width:88px;height:124px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+/*J1139 K95：表紙は左に浮かせて文字を回り込ませる（表紙の下に空白を作らない）。表紙104×146＝1:1.4・手本7件の中央値＝design_guidelines §5-2-e*/
+.j18-row{display:contents}.book.j18{display:flow-root}.book.j18 .buy,.book.j18 .alt{clear:both}
+.j18-cover{float:left;width:104px;height:146px;margin:0 12px 6px 0;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
 .j18-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.j18-main{min-width:0;flex:1}
+.j18-main{min-width:0}
 .j18-main .t{margin-top:0}
 .j18-rate{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
-.j18-rate b{color:var(--text)}
+.j18-rate b{color:var(--text);white-space:nowrap}
 .j18-chip{display:inline-block;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;color:var(--sub);border:1px solid var(--bd);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
 .book.j18 .buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#c9223a,#a4172c);border:1px solid #d94459;color:#fff;font-size:15px;font-weight:700;text-decoration:none;width:100%;box-sizing:border-box;text-align:center;text-wrap:balance;word-break:auto-phrase}
 .book.j18 .buy:hover{filter:brightness(1.12)}
 .book.j18 .alt{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;margin-top:2px}
 .j18-why{margin-top:8px;font-size:15px;line-height:1.8}
-@media(max-width:360px){.j18-row{flex-direction:column}}
+@media(min-width:700px){.j18-cover{width:120px;height:168px;margin-right:16px}}
 </style>
 </head><body><div class="wrap">
 <a class="home" href="/">← 雀トレに戻る</a>
@@ -182,7 +183,7 @@
 <p style="margin:0">「どれを切るか」を理由つきで選べるようになりたいときの次の1冊です。ルールと役が頭に入ってからどうぞ。</p>
 <div class="book j18" data-aff="RAKUTEN_MJ_DISCARD_A">
   <div class="j18-row">
-    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15826859%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="ウザク式麻雀学習　牌効率の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1117/9784866731117_1_3.jpg?_ex=200x200" width="88" height="124" alt="ウザク式麻雀学習　牌効率の表紙" loading="lazy" decoding="async"></a>
+    <a class="j18-cover" href="https://hb.afl.rakuten.co.jp/ichiba/56850033.f41b8543.56850034.48ac58ba/_RTLink143604?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fbook%2F15826859%2F&amp;link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener" aria-label="ウザク式麻雀学習　牌効率の書影（楽天ブックスで見る）"><img src="https://thumbnail.image.rakuten.co.jp/@0_mall/book/cabinet/1117/9784866731117_1_3.jpg?_ex=200x200" width="104" height="146" alt="ウザク式麻雀学習　牌効率の表紙" loading="lazy" decoding="async"></a>
     <div class="j18-main">
       <div class="t">ウザク式麻雀学習　牌効率<span class="j18-chip">PR</span></div>
       <div class="by">G・ウザク／三才ブックス</div>
