@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>麻雀のあがり形の51.4%は役なし（理論）｜リーチなしでロンできる形を全部数えた | 雀トレ</title>
+<title>麻雀の門前あがり形の51.4%は役なし（理論）｜リーチなしでロンできる形を全部数えた | 雀トレ</title>
 <meta name="description" content="門前のあがり形を全部数えると、リーチをかけずにロンできる形は48.6%、残る51.4%は役なしです。役ごとの出現率と天鳳の実測の差、么九牌の枚数で役なしの割合がどう変わるかも出しました。">
 <link rel="canonical" href="https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai">
-<meta property="og:title" content="麻雀のあがり形の約51%は役なし">
+<meta property="og:title" content="麻雀の門前あがり形の約51%は役なし">
 <meta property="og:site_name" content="雀トレ">
 <meta property="og:image" content="https://mahjong.mainichi-lab.com/og_mahjong_yaku.jpg">
 <meta property="og:image:width" content="1200">
@@ -18,14 +18,14 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀のあがり形の51.4%は役なし（理論）","datePublished":"2026-12-01","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-01"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の門前あがり形の51.4%は役なし（理論）","datePublished":"2026-12-01","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-01"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"役なしの割合","item":"https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai"}]}</script>
 <script src="/oc.js" defer></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(52,229,255,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#141238;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}table.fit th,table.fit td,table.fit td.num{white-space:normal;min-width:0}table.fit th[scope=row]{min-width:0}.fitwrap::before{display:none!important}table.fit th,table.fit td{padding:7px 6px}</style>
 </head>
 <body><div class="wrap">
 <a class="home" href="/">← 雀トレに戻る</a>
-<h1>麻雀のあがり形の51.4%は役なし（理論）</h1>
+<h1>麻雀の門前あがり形の51.4%は役なし（理論）</h1>
 
 <div class="card">
 <p class="lead">先に結論です。2026年12月1日時点の厳密計算で、門前であがる形（14枚が完成した形）を全部数えると、リーチ・ドラ抜きで役が付かない形は51.4%でした。つまり、リーチをかけずにロンできる形は48.6%です。ツモなら門前清自摸和が付くので、役なしは0%になります。</p>
@@ -37,7 +37,7 @@
 </div>
 
 <div class="rulebox">
-<p>2026年12月1日時点の数字の出どころ：4面子と雀頭（または七対子）が完成した14枚の形を全部数え、あがり牌も14枚のうち1枚を等しい確率で選び、役だけの翻数を数えた厳密計算です。子の東場南家で、役牌は白・發・中・東・南の5種類。リーチ・一発・ドラ・槓・海底河底・国士無双は入れていません。打牌の選び方を入れない理論値です。</p>
+<p>2026年12月1日時点の数字の出どころ：4面子と雀頭（または七対子）が完成した14枚の形を全部数えた厳密計算です。あがり牌は14枚のうち1枚を等しい確率で選び、役だけの翻数を数えました。子の東場南家で、役牌は白・發・中・東・南の5種類。リーチ・一発・ドラ・槓・海底河底・国士無双は入れていません。打牌の選び方を入れない理論値です。</p>
 </div>
 
 <p>麻雀は、役がないとあがれません。リーチをかければ必ず役が付きますが、かけないで（ダマで）あがれる形は、全体のどれくらいなのでしょうか。この記事は、それを数えました。待ちの種類の割合は<a href="/articles/mahjong-machi-wariai">待ちの割合の記事</a>に、符の分布は<a href="/articles/mahjong-fu-bunpu">符の分布の記事</a>に、役の覚え方は<a href="/articles/mahjong-yaku-beginner">役の覚え方の記事</a>にあります。</p>
@@ -70,10 +70,10 @@
 <div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">役だけの翻数</th><th scope="col">ロン（%）</th><th scope="col">ツモ（%）</th></tr></thead><tbody><tr><th scope="row">役なし（0翻）</th><td class="num hi">51.4</td><td class="num">0</td></tr><tr><th scope="row">1翻</th><td class="num hi">29.9</td><td class="num">51.2</td></tr><tr><th scope="row">2翻</th><td class="num hi">16.6</td><td class="num">29.8</td></tr><tr><th scope="row">3翻</th><td class="num hi">1.57</td><td class="num">16.8</td></tr><tr><th scope="row">4翻</th><td class="num hi">0.32</td><td class="num">1.71</td></tr><tr><th scope="row">5翻以上（役満を除く）</th><td class="num hi">0.17</td><td class="num">0.49</td></tr><tr><th scope="row">役満</th><td class="num hi">0.0026</td><td class="num">0.017</td></tr></tbody></table></div>
 <figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="y6" viewBox="0 0 300 192" width="100%" style="display:block;max-width:440px;min-width:300px" xmlns="http://www.w3.org/2000/svg"><title id="y6">役だけの翻数の割合。ロン（水色）とツモ（ピンク）。1翻はロン29.9%・ツモ51.2%、2翻はロン16.6%・ツモ29.8%、3翻はロン1.57%・ツモ16.8%</title>
 <g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="30">0翻</text><rect x="60" y="8" width="178" height="16" rx="4" fill="#34e5ff"/><text x="244" y="21">51.4%</text><rect x="60" y="28" width="2" height="16" rx="4" fill="#ff7ad9"/><text x="68" y="41">0%</text><text x="4" y="76">1翻</text><rect x="60" y="54" width="104" height="16" rx="4" fill="#34e5ff"/><text x="170" y="67">29.9%</text><rect x="60" y="74" width="177" height="16" rx="4" fill="#ff7ad9"/><text x="243" y="87">51.2%</text><text x="4" y="122">2翻</text><rect x="60" y="100" width="58" height="16" rx="4" fill="#34e5ff"/><text x="124" y="113">16.6%</text><rect x="60" y="120" width="103" height="16" rx="4" fill="#ff7ad9"/><text x="169" y="133">29.8%</text><text x="4" y="168">3翻</text><rect x="60" y="146" width="5" height="16" rx="4" fill="#34e5ff"/><text x="71" y="159">1.57%</text><rect x="60" y="166" width="58" height="16" rx="4" fill="#ff7ad9"/><text x="124" y="179">16.8%</text></g></svg></div>
-<figcaption>図2：役だけの翻数の割合の比較です。上の水色の棒がロン、下のピンクの棒がツモです。ツモは門前清自摸和の1翻が加わるため、ロンの割合が1翻ぶんずれた値になります。</figcaption></figure>
+<figcaption>図2：役だけの翻数の割合の比較です。上の水色の棒がロン、下のピンクの棒がツモです。ツモは門前清自摸和の1翻が加わるため、ロンの割合がほぼ1翻ぶんずれた値になります（三暗刻など、ロンとツモで変わる役のぶん少し違います）。</figcaption></figure>
 <p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算。あがり形は12,857,769,584,826通り（牌の選び方の重み付き）。ツモの1翻は、門前清自摸和だけの形も含む。</p>
 <ul>
-<li>役の翻だけで5翻以上（満貫以上）になるのは、ロンで0.17%です。ほとんどはリーチ・ドラ・裏ドラに頼ります。</li>
+<li>役の翻だけで5翻以上（符によらず満貫以上が確定する形）になるのは、ロンで0.17%です（役満を除く）。ほとんどはリーチ・ドラ・裏ドラに頼ります。</li>
 <li>役満（国士無双を除く）は、ロンで0.0026%、ツモで0.017%です。ツモのほうが多いのは、4つの刻子が全部暗刻になり、四暗刻が成立しやすいためです。</li>
 <li>2翻以上の形は18.7%で、全体の約5分の1です。</li>
 </ul>
@@ -96,14 +96,14 @@
 <g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">定番3役</text><rect x="96" y="8" width="83" height="18" rx="4" fill="#34e5ff"/><text x="187" y="22">33.4%</text><text x="4" y="55">七対子だけ</text><rect x="96" y="41" width="29" height="18" rx="4" fill="#ff7ad9"/><text x="133" y="55">11.5%</text><text x="4" y="88">その他の役</text><rect x="96" y="74" width="9" height="18" rx="4" fill="#34e5ff"/><text x="113" y="88">3.7%</text><text x="4" y="121">役なし</text><rect x="96" y="107" width="128" height="18" rx="4" fill="#7f93c9"/><text x="232" y="121">51.4%</text></g></svg></div>
 <figcaption>図5：門前ロンの形を、付く役で分けた割合（厳密計算）。定番3役は平和・断么九・役牌、七対子だけは定番3役が付かない七対子の形です。出典＝この記事の厳密計算。</figcaption></figure>
 <div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">分け方</th><th scope="col">割合（%）</th></tr></thead><tbody><tr><th scope="row">平和・断么九・役牌のどれかが付く</th><td class="num hi">33.4</td></tr><tr><th scope="row">七対子の形で、上の3つが付かない</th><td class="num hi">11.5</td></tr><tr><th scope="row">その他の役だけが付く（一盃口・三色・一気通貫・染め手など）</th><td class="num hi">3.74</td></tr><tr><th scope="row">役なし（ロンできない）</th><td class="num hi">51.4</td></tr></tbody></table></div>
-<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算。七対子の形は全体の11.7%（天和の記事の11.7%と同じ）。七対子の形でも、断么九や役牌が重なる場合は、上の「定番3役」に入れています。</p>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算。七対子の形は全体の11.7%（<a href="/articles/mahjong-haipai-tenhou">天和の記事</a>の11.7%と同じ）。七対子の形でも、断么九や役牌が重なる場合は、上の「定番3役」に入れています。</p>
 <ul>
-<li>七対子だけで助かっている形（11.5%）がなければ、役が付く形は37.2%に下がります。</li>
+<li>七対子だけで助かっている形（11.5%）がなければ、役が付く形は約37%に下がります。</li>
 <li>一盃口・三色同順・一気通貫・染め手などの「その他の役」だけで助かる形は、3.74%と小さい数字です。</li>
 </ul>
 
 <h2 id="yaku">役ごとの出現率：理論と天鳳の差</h2>
-<p><b>結論：平和だけは理論（20.9%）と天鳳（20.3%）が近く、それ以外は大きく違います。対々和は、天鳳が理論の104倍、混一色は19倍です。</b></p>
+<p><b>結論：平和の理論（20.9%）と天鳳（20.3%）は数字が近いですが、偶然かもしれません。それ以外は大きく違います。対々和は、天鳳が理論の104倍、混一色は19倍です。</b></p>
 <p>理論は「その役が成立しうる形の割合（門前ロンの形）」、天鳳は鳳凰卓東南戦の2023年（1,511,570和了）の和了に対する割合です。</p>
 <figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="y3" viewBox="0 0 300 284" width="100%" style="display:block;max-width:440px;min-width:300px" xmlns="http://www.w3.org/2000/svg"><title id="y3">役ごとの出現率。理論（水色）と天鳳2023（ピンク）。平和は理論20.9%、天鳳20.3%、断么九は理論7.25%、天鳳22.0%、役牌は理論7.92%、天鳳39.3%、七対子は理論11.7%、天鳳2.87%、混一色は理論0.24%、天鳳4.55%、対々和は理論0.014%、天鳳1.48%</title>
 <g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="30">平和</text><rect x="96" y="8" width="76" height="16" rx="4" fill="#34e5ff"/><text x="178" y="21">20.9%</text><rect x="96" y="28" width="73" height="16" rx="4" fill="#ff7ad9"/><text x="175" y="41">20.3%</text><text x="4" y="76">断么九</text><rect x="96" y="54" width="26" height="16" rx="4" fill="#34e5ff"/><text x="128" y="67">7.25%</text><rect x="96" y="74" width="80" height="16" rx="4" fill="#ff7ad9"/><text x="182" y="87">22.0%</text><text x="4" y="122">役牌</text><rect x="96" y="100" width="29" height="16" rx="4" fill="#34e5ff"/><text x="131" y="113">7.92%</text><rect x="96" y="120" width="142" height="16" rx="4" fill="#ff7ad9"/><text x="244" y="133">39.3%</text><text x="4" y="168">七対子</text><rect x="96" y="146" width="42" height="16" rx="4" fill="#34e5ff"/><text x="144" y="159">11.7%</text><rect x="96" y="166" width="10" height="16" rx="4" fill="#ff7ad9"/><text x="112" y="179">2.87%</text><text x="4" y="214">混一色</text><rect x="96" y="192" width="2" height="16" rx="4" fill="#34e5ff"/><text x="104" y="205">0.24%</text><rect x="96" y="212" width="16" height="16" rx="4" fill="#ff7ad9"/><text x="118" y="225">4.55%</text><text x="4" y="260">対々和</text><rect x="96" y="238" width="2" height="16" rx="4" fill="#34e5ff"/><text x="104" y="251">0.014%</text><rect x="96" y="258" width="5" height="16" rx="4" fill="#ff7ad9"/><text x="107" y="271">1.48%</text></g></svg></div>
@@ -116,7 +116,7 @@
 <ul>
 <li>断么九・役牌・混一色・対々和は、鳴いても付く役です。天鳳の実測には鳴いたあがりが含まれるので、理論を大きく上回ると考えられます（門前と副露の内訳は未確認）。</li>
 <li>七対子は、理論の11.7%に対して天鳳は2.87%です。理論は、形としてそうなっているだけの割合なので、七対子を狙って作る人がいなければ、実測は低くなります。</li>
-<li>平和は門前でないと付かない役です。理論と近い値になった理由は確かめていません。</li>
+<li>平和は門前でしか付かない役です。天鳳の分母には鳴いたあがりも入るため、門前だけで割ると実測はもっと高い可能性があります。「近い」のは偶然かもしれません。</li>
 </ul>
 
 <h2 id="yao">么九牌の枚数で、役なしの割合が変わる</h2>
@@ -159,6 +159,7 @@
 <h2 id="zentei">数え方の前提と限界</h2>
 <ol>
 <li>あがり形：4面子と雀頭（または七対子）が完成した14枚を数えます。重みは、牌の選び方（4枚から選ぶ組み合わせ）の積で、あがり牌は14枚のうち1枚を等しい確率で選びます。</li>
+<li>席・場：子の東場南家のみで検証していて、ほかの席・場は確かめていません。</li>
 <li>役：門前で、リーチ・ダブルリーチ・一発・ドラ・赤・裏ドラ・槓・嶺上・海底河底・槍槓は数えません。子の東場南家で、役牌は白・發・中・東・南。</li>
 <li>翻数：分解の仕方とあがり牌の位置（待ちの解釈）を全部試し、役の翻の合計が最大になるものを採用します。符は見ません。</li>
 <li>役の定義：平和は4順子・雀頭が役牌でない・両面待ちのとき。三暗刻・四暗刻は、ロンであがった牌で完成する刻子を明刻とします。役満は、大三元・四暗刻・字一色・緑一色・九蓮宝燈・清老頭・小四喜・大四喜（国士無双は除く）。</li>
@@ -179,9 +180,9 @@
 <ul>
 <li>門前のあがり形のうち、リーチ・ドラ抜きで役が付かないのは51.4%で、リーチなしでロンできるのは48.6%です。</li>
 <li>役が付く形の大部分は、平和・断么九・役牌（33.4%）と、七対子（11.5%）です。</li>
-<li>役の翻だけで満貫以上になるのは、ロンで0.17%しかありません。</li>
+<li>役の翻だけで5翻以上（符によらず満貫以上が確定する形）になるのは、ロンで0.17%しかありません（役満を除く）。</li>
 <li>么九牌が1〜4枚の手は、約6割が役なしです。0枚（断么九）と、多い手（7枚以上）で役なしは減ります。</li>
-<li>天鳳の実測と比べると、平和だけが近く、断么九・役牌・混一色・対々和は実測が理論をはるかに上回ります（鳴きを含むため。内訳は未確認）。</li>
+<li>天鳳の実測と比べると、平和の数字は近く見えますが（分母が違うので偶然かもしれません）、断么九・役牌・混一色・対々和は実測が理論をはるかに上回ります（鳴きと、役を狙う打ち方を含むため。内訳は未確認）。</li>
 <li>リーチをかけると、役なしの形が全部1翻以上になります。</li>
 </ul>
 
@@ -189,7 +190,7 @@
 <ul><li>Q. 役なしのあがり形はどれくらいありますか？<br>A. 理論では、門前でロンしたとき、リーチ・一発・ドラなどを数えない役だけで見ると51.4%の形が役なしです。残る48.6%は、リーチをかけなくてもロンできます。</li><li>Q. ツモなら役なしでもあがれますか？<br>A. 門前でツモれば門前清自摸和が付くので、あがれます。ただし役が門前清自摸和の1翻だけの形は、ツモの51.2%です。</li><li>Q. 一番付きやすい役は何ですか？<br>A. 理論では、平和が20.9%、七対子が11.7%、役牌が7.92%、断么九が7.25%です（門前ロン。形として成立する割合で、重なる役を含みます）。</li><li>Q. 天鳳の出現率と合わないのはなぜですか？<br>A. 理論は門前の形を等しい重みで数えた値で、天鳳は鳴いたあがりと打ち手の選び方を含む実測です。断么九・役牌・混一色・対々和は、鳴いても付く役なので、実測のほうがずっと多くなります。内訳は確かめられていません。</li><li>Q. 手牌を見て、リーチが必要な形はわかりますか？<br>A. 目安は么九牌（1・9・字牌）の数です。0枚なら断么九で必ず役あり、1〜4枚だと58.8〜62.2%が役なし、7枚以上は役なしが少なくなります。待ちの形や面子の並びでも変わるので、あくまで平均です。</li><li>Q. 役なしの割合を、リーチ判断に使えますか？<br>A. 理論値なので、そのまま判断には使えません。手の形が決まってからは、あがり牌と受け入れで決まります。この記事の割合は、全部の形を等しい重みで数えた平均です。</li></ul>
 
 <div class="cta">
-<p style="margin:0 0 6px">次の1アクション：自分の手が役なしにならないか、確かめる。</p>
+<p style="margin:0 0 6px">次の1アクション：配牌の么九牌を数え、1〜4枚なら役なしの6割に当たると意識して、何切るドリルで試す。</p>
 <p style="margin:0">・役を1つずつ覚える → <a href="/articles/mahjong-yaku-beginner">役の覚え方</a><br>
 ・翻と符から点数を引く → <a href="/score/">点数のいろは</a><br>
 ・何待ちの形かを数える → <a href="/articles/mahjong-machi-wariai">待ちの割合</a><br>
