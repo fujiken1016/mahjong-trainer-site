@@ -103,7 +103,8 @@ time{white-space:nowrap}
   footer a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
   .fnav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;margin:2px 0}
   .fnav a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px}
-  .fnav .sep{color:var(--sub)}
+  .fnav .sep{display:none}
+  .fnav{column-gap:10px}  /* J1160(K95): リンク列を折り返すと区切りの／が行頭に孤立していた→区切りは出さず、下線つきのリンクを間隔で分ける */
   .tablewrap{overflow-x:auto}
   /* ===== 今日の1問（ロールモデル型C+D。ROLE_MODEL_tools.md 参照） ===== */
   .daily{background:var(--panel2);border:1px solid #33465f;border-radius:16px;padding:16px;margin-bottom:12px}

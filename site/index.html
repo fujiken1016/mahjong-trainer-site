@@ -244,7 +244,8 @@ time{white-space:nowrap}
   footer{margin-top:12px;font-size:13px;color:var(--sub);line-height:1.85}
   .fnav{display:flex;flex-wrap:wrap;align-items:center;gap:0 2px;margin:2px 0}
   .fnav a{display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:var(--sub)}
-  .fnav .sep{color:var(--sub)}
+  .fnav .sep{display:none}
+  .fnav{column-gap:10px}  /* J1160(K95): 区切りの／が折り返しで行頭に孤立する→区切りは出さず間隔で分ける */
 
   /* ===== スマホ最適化 ===== */
   body{touch-action:manipulation;-webkit-text-size-adjust:100%}
