@@ -153,7 +153,7 @@
 <li>国士無双と四暗刻は、式でも確かめました（13×6×4¹² など）。</li>
 <li>役満の形のほとんどは1/20億より珍しいので、乱数では出ません。乱数で確かめられたのは天和の総数だけで、役満ごとの値は別の列挙との一致で確かめました。</li>
 </ol>
-<pre style="font-size:14px;line-height:1.6;overflow-x:auto;background:rgba(255,255,255,.06);padding:10px 12px;border-radius:8px;margin:10px 0"><code>for 面子4つの組(55種から重複あり) × 雀頭(34種):
+<pre style="font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(255,255,255,.06);padding:10px 12px;border-radius:8px;margin:10px 0"><code>for 面子4つの組(55種から重複あり) × 雀頭(34種):
     n = 牌の種類ごとの枚数   # 各4枚まで
     if 4枚を超える: 次へ
     集合[n] |= 役満の印      # 同じnは1つにまとめる
