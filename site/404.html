@@ -26,7 +26,7 @@
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
-<style>.legal-tiles{display:flex;gap:6px;margin:4px 0 0;justify-content:center}.legal-tiles img{width:44px;height:auto;aspect-ratio:3/4;background:linear-gradient(#faf7f2,#ebe5da);border:1px solid #d7cfc2;border-radius:8px;box-shadow:0 3px 0 #2b7a52;padding:3px}</style></head>
+<style>.legal-tiles{display:flex;gap:6px;margin:4px 0 0;justify-content:center}.legal-tiles img{width:44px;height:auto;aspect-ratio:3/4;background:linear-gradient(#faf7f2,#ebe5da);border:1px solid #d7cfc2;border-radius:8px;box-shadow:0 3px 0 #2b7a52;padding:3px}</style><style>.nf-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:36px 0 0;text-align:left}.nf-links a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:64px;padding:11px 14px;border:1px solid #2a3566;border-radius:12px;background:rgba(0,0,0,.28);color:var(--text);text-decoration:none}.nf-links b{font-size:15px;line-height:1.4}.nf-links span{font-size:13px;line-height:1.6;color:var(--sub)}.nf h1{margin-top:16px}.nf-lead{margin:36px 0 -14px;font-size:14px;font-weight:700;color:#ffd23e;text-align:left}@media(max-width:420px){.nf-links{grid-template-columns:1fr}}</style></head>
 <body>
 <div class="nf">
   <div class="code">404</div>
@@ -34,6 +34,13 @@
 <h1>ページが見つかりません</h1>
   <p>お探しのページは移動したか、削除された可能性があります。</p>
   <a class="back" href="/">雀トレ トップへ</a>
+  <p class="nf-lead">こちらから探せます</p>
+  <nav class="nf-links" aria-label="雀トレの主なページ">
+    <a href="/articles/"><b>麻雀の記事</b><span>役・点数・牌効率のガイド</span></a>
+    <a href="/drill.html"><b>何切るドリル</b><span>1打ずつ採点する練習</span></a>
+    <a href="/about.html"><b>雀トレとは</b><span>このサイトについて</span></a>
+    <a href="/contact.html"><b>お問い合わせ</b><span>ご意見・ご連絡</span></a>
+  </nav>
 </div>
 </body>
 </html>
