@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>麻雀のリーチ一発は何%？リーチ1回あたり9.1%、4枚待ちの一発ツモは約4.5% | 雀トレ</title>
+<meta name="description" content="リーチ一発の確率を分母ごとに数え直しました。天鳳鳳凰卓2023年はリーチ1回あたり9.1%、リーチ和了の19.1%、全和了の8.0%。一発の窓を式にして、待ち牌k枚と見えていない牌Uから一発ツモを計算し、鳴きなしの効率打ち4人でも確かめました。">
+<link rel="canonical" href="https://mahjong.mainichi-lab.com/articles/mahjong-ippatsu-kakuritsu">
+<meta property="og:title" content="麻雀のリーチ一発は何%？リーチ1回あたり9.1%、4枚待ちの一発ツモは約4.5%">
+<meta property="og:site_name" content="雀トレ">
+<meta property="og:image" content="https://mahjong.mainichi-lab.com/og_mahjong_ippatsu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://mahjong.mainichi-lab.com/og_mahjong_ippatsu.jpg">
+<meta property="og:description" content="リーチ一発の確率を分母ごとに数え直しました。天鳳鳳凰卓2023年はリーチ1回あたり9.1%、リーチ和了の19.1%、全和了の8.0%。一発の窓を式にして、待ち牌k枚と見えていない牌Uから一発ツモを計算し、鳴きなしの効率打ち4人でも確かめました。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mahjong.mainichi-lab.com/articles/mahjong-ippatsu-kakuritsu">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/_legal_style.css">
+<link rel="stylesheet" href="/_article_style.css">
+<!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
+<script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀のリーチ一発は何%？リーチ1回あたり9.1%、4枚待ちの一発ツモは約4.5%","datePublished":"2026-12-03","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-ippatsu-kakuritsu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-03"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"リーチ一発の確率","item":"https://mahjong.mainichi-lab.com/articles/mahjong-ippatsu-kakuritsu"}]}</script>
+<script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
+<style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(52,229,255,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#141238;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}table.fit th,table.fit td,table.fit td.num{white-space:normal;min-width:0}table.fit th[scope=row]{min-width:0}.fitwrap::before{display:none!important}table.fit th,table.fit td{padding:7px 4px}table.cmp td.txt{text-align:left;white-space:normal}table.fit.txtw th[scope=row]{width:6.6em}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
+.book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:12px 12px 14px;margin:12px 0 0}
+.book.j18 .t{font-size:16px;font-weight:700;line-height:1.6;color:var(--text);word-break:auto-phrase;text-wrap:pretty}
+.book.j18 .by{font-size:14px;color:var(--sub);margin-top:2px}
+.book.j18 p{margin-top:8px;font-size:15px;line-height:1.8}
+.cta .book.j18{border:0;background:none;padding:10px 0 0;margin:6px 0 0}
+/*J1139 K95：表紙は左に浮かせて文字を回り込ませる（表紙の下に空白を作らない）。表紙104×146＝1:1.4・手本7件の中央値＝design_guidelines §5-2-e*/
+.j18-row{display:contents}.book.j18{display:flow-root}.book.j18 .buy,.book.j18 .alt{clear:both}
+.j18-cover{float:left;width:104px;height:146px;margin:0 12px 6px 0;display:flex;align-items:center;justify-content:center;border-radius:6px;background:rgba(255,255,255,.06);overflow:hidden}
+.j18-cover img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.j18-main{min-width:0}
+.j18-main .t{margin-top:0}
+.j18-rate{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--sub)}
+.j18-rate b{color:var(--text);white-space:nowrap}
+.j18-chip{display:inline-block;font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;color:var(--sub);border:1px solid var(--bd);border-radius:4px;padding:0 6px;margin-left:8px;vertical-align:middle}
+.book.j18 .buy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:14px;padding:8px 14px;border-radius:12px;background:linear-gradient(180deg,#c9223a,#a4172c);border:1px solid #d94459;color:#fff;font-size:15px;font-weight:700;text-decoration:none;width:100%;box-sizing:border-box;text-align:center;text-wrap:balance;word-break:auto-phrase}
+.book.j18 .buy:hover{filter:brightness(1.12)}
+.book.j18 .alt{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;margin-top:2px}
+.j18-why{margin-top:8px;font-size:15px;line-height:1.8}
+@media(min-width:700px){.j18-cover{width:120px;height:168px;margin-right:16px}}
+.cta .j18-main{display:flow-root}
+.cta p .j18-chip{margin:0 8px 0 0}
+</style>
+</head>
+<body><div class="wrap">
+<a class="home" href="/">← 雀トレに戻る</a>
+<h1>麻雀のリーチ一発は何%？リーチ1回あたり9.1%、4枚待ちの一発ツモは約4.5%</h1>
+
+<div class="card">
+<p class="lead">先に結論です。天鳳鳳凰卓2023年では、リーチを宣言した1回あたり、一発が付いて和了した割合は<b>9.1%</b>でした。リーチで和了した回数に対しては19.1%、全和了に対しては8.0%で、同じ一発の120,275回を、3つの分母で割った数字です。一発ツモだけなら、見えていない待ち牌k枚を、見えていない牌U枚で割ります。4枚待ちで約9巡目（U＝88）なら4.5%です。</p>
+
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin:14px 0">
+<div class="rulebox" style="flex:1 1 130px;margin:0;text-align:center"><p style="margin:0;font-size:14px" class="muted">リーチ1回あたりの一発（天鳳2023年）</p><p style="margin:2px 0 0;font-size:26px;font-weight:700;line-height:1.3">9.1%</p></div>
+<div class="rulebox" style="flex:1 1 130px;margin:0;text-align:center"><p style="margin:0;font-size:14px" class="muted">4枚待ち・9巡目の一発ツモ</p><p style="margin:2px 0 0;font-size:26px;font-weight:700;line-height:1.3">4.5%</p></div>
+<div class="rulebox" style="flex:1 1 130px;margin:0;text-align:center"><p style="margin:0;font-size:14px" class="muted">半荘1回（4人合計）の一発</p><p style="margin:2px 0 0;font-size:26px;font-weight:700;line-height:1.3">0.71回</p></div>
+</div>
+
+<div class="rulebox">
+<p>2026年12月3日の数字の出どころ：実戦の数字は、koba::blogが公開している天鳳鳳凰卓の集計（2016年・2023年）の割り算です。式は、乱数9.6億回と全列挙で確かめました。鳴きなし・降りなしの効率打ち4人が120万局を打ったときの一発も数え、別の書き方（Python）で15,000局を再生して、判定の一致を確かめています。</p>
+</div>
+
+<p>一発の確率は、「約9%」「リーチの2割」のように、分母を書かずに並んでいるページが多く見られました（検索で見た範囲で、網羅的な調査ではありません）。この記事は、分母を分け、一発が起きる窓を式にして、待ち牌の枚数と巡目から自分で計算できる形にしました。待ち牌の数え方は<a href="/articles/mahjong-machi-maisuu">待ち牌の枚数</a>、リーチのもう1つの上乗せは<a href="/articles/mahjong-uradora-kakuritsu">裏ドラが乗る確率</a>の続きです。</p>
+
+<nav class="toc" aria-label="目次">
+<p class="t">目次</p>
+<ol>
+<li><a href="#bunbo">「一発の確率」は分母で3通りある</a></li>
+<li><a href="#mado">一発の窓：宣言牌から自分の次のツモまで</a></li>
+<li><a href="#shiki">窓の4回を式にする</a></li>
+<li><a href="#tsumo">一発ツモだけなら k÷U：2÷34との違い</a></li>
+<li><a href="#kensan">式の検算</a></li>
+<li><a href="#bot">鳴きなし・降りなしの効率打ち4人に打たせると</a></li>
+<li><a href="#real">天鳳の9.1%との差は何か</a></li>
+<li><a href="#junme">宣言が遅いほど一発は出やすい</a></li>
+<li><a href="#tensu">一発1翻の値打ちと、一発消し</a></li>
+<li><a href="#zentei">前提と限界</a></li>
+<li><a href="#shiryo">参考にした資料</a></li>
+<li><a href="#matome">まとめ</a></li>
+<li><a href="#faq">よくある質問</a></li>
+</ol>
+</nav>
+
+<h2 id="bunbo">「一発の確率」は分母で3通りある</h2>
+<p><b>結論：同じ一発でも、リーチの宣言で割ると9.1%、リーチの和了で割ると19.1%、全和了で割ると8.0%です。</b>（天鳳鳳凰卓2023年）</p>
+<p>koba::blogの集計では、2023年は、リーチの宣言が1,319,641回、一発が付いた和了が120,275回でした。2016年も、同じ形の集計から割り直しています。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">分母</th><th scope="col">2023年</th><th scope="col">2016年</th></tr></thead><tbody><tr><th scope="row">リーチの宣言<br><span style="font-size:14px;font-weight:400">一発が付く割合<br>（1回あたり）</span></th><td class="num hi">9.11%</td><td class="num">9.05%</td></tr><tr><th scope="row">リーチの和了（立直）<br><span style="font-size:14px;font-weight:400">一発が付く割合</span></th><td class="num hi">19.2%</td><td class="num">18.8%</td></tr><tr><th scope="row">リーチの和了（立直＋両立直）<br><span style="font-size:14px;font-weight:400">一発が付く割合</span></th><td class="num hi">19.1%</td><td class="num">18.7%</td></tr><tr><th scope="row">全和了<br><span style="font-size:14px;font-weight:400">一発が付く割合</span></th><td class="num hi">8.0%</td><td class="num">7.3%</td></tr><tr><th scope="row">リーチ後に和了した割合<br><span style="font-size:14px;font-weight:400">（立直＋両立直）÷リーチの宣言</span></th><td class="num hi">47.8%</td><td class="num">48.4%</td></tr><tr><th scope="row">一発の回数</th><td class="num hi">120,275</td><td class="num">105,560</td></tr><tr><th scope="row">半荘1回（4人合計）の一発</th><td class="num hi">0.71回</td><td class="num">0.66回</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hfl" viewBox="0 0 290 244" width="100%" style="display:block;max-width:440px" xmlns="http://www.w3.org/2000/svg"><title id="hfl">天鳳鳳凰卓2023年。リーチの宣言1,319,641回、リーチ和了630,197回、一発120,275回</title><g font-family="sans-serif"><rect x="5" y="4" width="280" height="46" rx="8" fill="#16203a" stroke="#2e3d63"/><text x="145.0" y="25" text-anchor="middle" font-size="14" fill="#eef2ff">リーチを宣言した回数</text><text x="145.0" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">1,319,641回</text><rect x="5" y="78" width="280" height="66" rx="8" fill="#16203a" stroke="#2e3d63"/><text x="145.0" y="99" text-anchor="middle" font-size="14" fill="#eef2ff">リーチをかけて和了した回数</text><text x="145.0" y="119" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">630,197回</text><text x="145.0" y="137" text-anchor="middle" font-size="14" fill="#eef2ff">（宣言の47.8%）</text><rect x="5" y="172" width="280" height="66" rx="8" fill="#4a1d3a" stroke="#2e3d63"/><text x="145.0" y="193" text-anchor="middle" font-size="14" fill="#eef2ff">そのうち一発が付いた回数</text><text x="145.0" y="213" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">120,275回</text><text x="145.0" y="231" text-anchor="middle" font-size="14" fill="#eef2ff">（和了の19.1%・宣言の9.1%）</text><path d="M145 50 L145 78 M145 144 L145 172" stroke="#9aa5c9" stroke-width="1.5" fill="none"/></g></svg></div>
+<figcaption>図1：天鳳鳳凰卓2023年（東南戦・赤あり）で、リーチの宣言から一発までの回数です。和了の回数は、立直627,241回と両立直2,956回の合計です。出典＝天鳳の公開集計（koba::blog）からの割り算。</figcaption></figure>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hdn" viewBox="0 0 290 107" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hdn">同じ一発120,275回を割った割合。リーチの宣言あたり9.1%、全和了あたり8.0%、リーチの和了あたり19.1%</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">リーチの宣言</text><rect x="100" y="8" width="59" height="18" rx="4" fill="#ff7ad9"/><text x="167" y="22">9.1%</text><text x="4" y="55">全和了</text><rect x="100" y="41" width="52" height="18" rx="4" fill="#34e5ff"/><text x="160" y="55">8.0%</text><text x="4" y="88">リーチの和了</text><rect x="100" y="74" width="124" height="18" rx="4" fill="#9aa5c9"/><text x="232" y="88">19.1%</text></g></svg></div>
+<figcaption>図2：天鳳鳳凰卓2023年の一発120,275回を、3つの分母で割った割合（％）です。分母が違うので、棒の長さは同じ土俵の比較ではありません。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝koba::blog「天鳳鳳凰卓統計(2023年)」「天鳳統計(1)」の公開値からの割り算（2026年12月3日）。対象は鳳凰卓・東南戦・赤あり。立直数は「リーチの宣言の回数」で、宣言牌で放銃した立直を数えるかは、原文に明記がありません。</p>
+<ul>
+<li>「リーチの2割」という数字は、リーチ和了が分母です。「8〜10%」という数字は、全和了が分母の値と近い範囲です。</li>
+<li>リーチを宣言した1回あたりの9.1%は、この記事で割り直すまで、見かけませんでした（検索で見た範囲）。</li>
+<li>リーチをかけた手のうち、和了まで届くのは約48%で、そのうち5回に1回が一発です。</li>
+<li>Mリーグ4年のリーチ和了4,004回のうち一発は804回（20.1%）と、麻雀ニュースの記事が書いています（原典は未確認）。天鳳の19.1%と近い値です。</li>
+<li>裏ドラの記事の「リーチ和了のうち一発19.2%」は、立直だけを分母にした値です。両立直を足すと19.1%で、どちらも約19%です。</li>
+</ul>
+
+<h2 id="mado">一発の窓：宣言牌から自分の次のツモまで</h2>
+<p><b>結論：一発の窓は、リーチの宣言牌を切ってから、自分の次のツモが来るまでです。他の3人の打牌3回と、自分のツモ1回の、合計4回が和了のチャンスです。</b></p>
+<p>一発が成立する条件は、3つです。</p>
+<ul>
+<li>リーチ（またはダブルリーチ）をかけている。</li>
+<li>宣言牌のあと、自分の次のツモが来るまでに和了する。</li>
+<li>その間に、誰も鳴いていない（チー・ポン・大明槓・加槓）。</li>
+</ul>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hwd" viewBox="0 0 290 166" width="100%" style="display:block;max-width:440px" xmlns="http://www.w3.org/2000/svg"><title id="hwd">一発の窓。リーチ宣言牌のあと、下家・対面・上家の打牌と自分のツモの、4回のうちに和了すれば一発</title><g font-family="sans-serif"><rect x="6" y="30" width="52" height="64" rx="8" fill="#3a2a00" stroke="#ffb347" stroke-width="2"/><text x="32" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">宣言牌</text><text x="32" y="80" text-anchor="middle" font-size="14" fill="#eef2ff">を切る</text><path d="M59 62 L64 62" stroke="#9aa5c9" stroke-width="1.5"/><rect x="62" y="30" width="52" height="64" rx="8" fill="#16203a" stroke="#9aa5c9" stroke-width="1"/><text x="88" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">下家</text><text x="88" y="80" text-anchor="middle" font-size="14" fill="#eef2ff">の打牌</text><path d="M115 62 L120 62" stroke="#9aa5c9" stroke-width="1.5"/><rect x="118" y="30" width="52" height="64" rx="8" fill="#16203a" stroke="#9aa5c9" stroke-width="1"/><text x="144" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">対面</text><text x="144" y="80" text-anchor="middle" font-size="14" fill="#eef2ff">の打牌</text><path d="M171 62 L176 62" stroke="#9aa5c9" stroke-width="1.5"/><rect x="174" y="30" width="52" height="64" rx="8" fill="#16203a" stroke="#9aa5c9" stroke-width="1"/><text x="200" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">上家</text><text x="200" y="80" text-anchor="middle" font-size="14" fill="#eef2ff">の打牌</text><path d="M227 62 L232 62" stroke="#9aa5c9" stroke-width="1.5"/><rect x="230" y="30" width="52" height="64" rx="8" fill="#4a1d3a" stroke="#ff7ad9" stroke-width="2"/><text x="256" y="58" text-anchor="middle" font-size="14" font-weight="700" fill="#eef2ff">自分</text><text x="256" y="80" text-anchor="middle" font-size="14" fill="#eef2ff">のツモ</text><path d="M62 106 L62 112 L262 112 L262 106" stroke="#ffb347" stroke-width="1.5" fill="none"/><text x="162" y="134" text-anchor="middle" font-size="14" fill="#ffb347">この4回のうちに和了すれば一発</text><text x="145" y="14" text-anchor="middle" font-size="14" fill="#9aa5c9">宣言牌のあと、自分のツモが来るまで</text><text x="145" y="156" text-anchor="middle" font-size="14" fill="#9aa5c9">途中で鳴きが入ると窓は閉じる</text></g></svg></div>
+<figcaption>図3：一発の窓です。宣言牌を切ったあと、他の3人が1枚ずつ切り、自分の次のツモが来るまでが窓です（席によらず同じです）。出典＝この記事の式・計算機（検算あり）。</figcaption></figure>
+<p>天鳳のルール説明に書かれていることだけを、次の表にまとめました。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit txtw" style="min-width:0"><thead><tr><th scope="col">項目</th><th scope="col">天鳳 段位戦（4人打ち）の記載</th></tr></thead><tbody><tr><th scope="row">一発と<br>嶺上開花</th><td class="txt">複合しない</td></tr><tr><th scope="row">一発と槍槓</th><td class="txt">連続槓の1回目なら複合する</td></tr><tr><th scope="row">加槓と一発</th><td class="txt">加槓による一発の消滅は、発声と和了の打診（槍槓）のあと、嶺上ツモの前。連続する加槓の2回目には一発は付かない</td></tr><tr><th scope="row">リーチ宣言<br>牌で放銃</th><td class="txt">供託料（リーチ棒）は発生しない</td></tr><tr><th scope="row">リーチ<br>後の暗槓</th><td class="txt">待ちが変わらない場合のみ（送り槓は不可）</td></tr><tr><th scope="row">暗槓で一発は消えるか</th><td class="txt">記載から確認できず。Janten・麻雀道場は「消える」、てりやき麻雀は「ルールによる」と書く</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝天鳳 麻雀の基本「ルール / 段位戦4人打ち」（tenhou.net/man/、2026年12月3日に開いて確認）。暗槓の行は、記載がないことの記録です。</p>
+
+<h2 id="shiki">窓の4回を式にする</h2>
+<p><b>結論：見えていない牌がU枚、その中の当たり牌がk枚のとき、窓の4回のどこかで当たる確率は、1−C(U−k,4)÷C(U,4)です。</b>（鳴きなし・降りなし・他家は手の14枚から無作為に切る前提）</p>
+<p>3人が切る牌と、自分の次のツモの4枚は、見えていない牌U枚から、重なりなく無作為に引いた4枚と同じ分布になります。4枚のどれも当たり牌でない確率が、C(U−k,4)÷C(U,4)です。</p>
+<div class="rulebox">
+<p>確率＝1−(U−k)(U−k−1)(U−k−2)(U−k−3)÷{U(U−1)(U−2)(U−3)}<br>U＝122−（宣言牌を含む河の枚数）。136枚から、自分の手牌13枚・河・ドラ表示牌1枚を引いた数です。</p>
+</div>
+<p>約9巡目の宣言なら、河は約36枚で、U＝88前後です。待ち牌の枚数ごとの確率は、次のとおりです。「2枚見え」は、両面の8枚のうち2枚が、すでに見えている形です。表の見出しの6巡目などは、そのUの目安です。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">見えていない<br>待ち牌</th><th scope="col"><span style="white-space:nowrap">U＝100</span><br><span style="font-size:14px;font-weight:400;white-space:nowrap">6巡目</span></th><th scope="col"><span style="white-space:nowrap">U＝88</span><br><span style="font-size:14px;font-weight:400;white-space:nowrap">9巡目</span></th><th scope="col"><span style="white-space:nowrap">U＝76</span><br><span style="font-size:14px;font-weight:400;white-space:nowrap">12巡目</span></th></tr></thead><tbody><tr><th scope="row">1枚<br><span style="font-size:14px;font-weight:400">単騎（手に3枚）</span></th><td class="num">4.0%</td><td class="num hi">4.5%</td><td class="num">5.3%</td></tr><tr><th scope="row">2枚<br><span style="font-size:14px;font-weight:400">シャボなど</span></th><td class="num">7.9%</td><td class="num hi">8.9%</td><td class="num">10.3%</td></tr><tr><th scope="row">3枚<br><span style="font-size:14px;font-weight:400">単騎（手に1枚）</span></th><td class="num">11.6%</td><td class="num hi">13.2%</td><td class="num">15.2%</td></tr><tr><th scope="row">4枚<br><span style="font-size:14px;font-weight:400">嵌張・辺張</span></th><td class="num">15.3%</td><td class="num hi">17.3%</td><td class="num">19.8%</td></tr><tr><th scope="row">6枚<br><span style="font-size:14px;font-weight:400">両面（2枚見え）</span></th><td class="num">22.2%</td><td class="num hi">25.0%</td><td class="num">28.5%</td></tr><tr><th scope="row">8枚<br><span style="font-size:14px;font-weight:400">両面（見えず）</span></th><td class="num">28.7%</td><td class="num hi">32.2%</td><td class="num">36.5%</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hku" viewBox="0 0 290 140" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hku">窓の4回で当たる確率（U＝88）。待ち牌2枚で8.9%、4枚で17.3%、6枚で25.0%、8枚で32.2%</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">2枚</text><rect x="56" y="8" width="49" height="18" rx="4" fill="#34e5ff"/><text x="113" y="22">8.9%</text><text x="4" y="55">4枚</text><rect x="56" y="41" width="95" height="18" rx="4" fill="#ff7ad9"/><text x="159" y="55">17.3%</text><text x="4" y="88">6枚</text><rect x="56" y="74" width="137" height="18" rx="4" fill="#34e5ff"/><text x="201" y="88">25.0%</text><text x="4" y="121">8枚</text><rect x="56" y="107" width="177" height="18" rx="4" fill="#34e5ff"/><text x="241" y="121">32.2%</text></g></svg></div>
+<figcaption>図4：見えていない牌が88枚（約9巡目）のとき、見えていない待ち牌k枚の手が、窓の4回のどこかで当たる確率（％）です。鳴きなし・降りなし・無作為な打牌の場合です。出典＝この記事の式・計算機（検算あり）。</figcaption></figure>
+<p>窓の4回のうち、どの回で最初に当たるかを分けると、次のとおりです。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hfh" viewBox="0 0 290 140" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hfh">窓の4回のうち、最初に当たる回（4枚待ち・U＝88）。宣言牌の次の下家4.5%、対面4.4%、上家4.2%、自分のツモ4.1%</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">下家の打牌</text><rect x="92" y="8" width="136" height="18" rx="4" fill="#34e5ff"/><text x="236" y="22">4.5%</text><text x="4" y="55">対面の打牌</text><rect x="92" y="41" width="132" height="18" rx="4" fill="#34e5ff"/><text x="232" y="55">4.4%</text><text x="4" y="88">上家の打牌</text><rect x="92" y="74" width="127" height="18" rx="4" fill="#34e5ff"/><text x="227" y="88">4.2%</text><text x="4" y="121">自分のツモ</text><rect x="92" y="107" width="123" height="18" rx="4" fill="#ff7ad9"/><text x="223" y="121">4.1%</text></g></svg></div>
+<figcaption>図5：4枚待ち・U＝88のとき、窓の4回のうち、最初に当たる回ごとの確率（％）です。4つを足すと窓全体の当たり（17.3%）になります。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の式（2026年12月3日）。Uは、約6・9・12巡目の宣言で、河が約23・35・47枚のときの目安です（123.5−4×巡目）。</p>
+<ul>
+<li>手計算：k＝4、U＝88なら、1−(84×83×82×81)÷(88×87×86×85)＝1−0.827＝17.3%。</li>
+<li>窓で当たる場合のうち、自分のツモで当たるのは約24%（k＝4、U＝88）です。残りは、他家が切った牌でのロンです。</li>
+<li>kが小さいうちは、確率はおよそ「4×k÷U」です。1枚増えるごとに、約4.5%ずつ（U＝88）増えます。</li>
+</ul>
+
+<h2 id="tsumo">一発ツモだけなら k÷U：2÷34との違い</h2>
+<p><b>結論：一発ツモの確率は、見えていない待ち牌k枚を、見えていない牌U枚で割ったk÷Uです。4枚待ち・U＝88なら4.5%、両面で8枚が全部見えていなければ9.1%です。</b></p>
+<p>他の3人が何を切っても、自分の次のツモは、見えていない牌から1枚を引くことになるので、確率はk÷Uです。ロンは含みません。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">見えていない<br>待ち牌</th><th scope="col">÷136</th><th scope="col"><span style="white-space:nowrap">U＝88</span></th><th scope="col"><span style="white-space:nowrap">U＝76</span></th></tr></thead><tbody><tr><th scope="row">8枚<br><span style="font-size:14px;font-weight:400">両面（見えず）</span></th><td class="num">5.9%</td><td class="num hi">9.1%</td><td class="num">10.5%</td></tr><tr><th scope="row">6枚<br><span style="font-size:14px;font-weight:400">両面（2枚見え）</span></th><td class="num">4.4%</td><td class="num hi">6.8%</td><td class="num">7.9%</td></tr><tr><th scope="row">4枚<br><span style="font-size:14px;font-weight:400">嵌張・辺張</span></th><td class="num">2.9%</td><td class="num hi">4.5%</td><td class="num">5.3%</td></tr><tr><th scope="row">3枚<br><span style="font-size:14px;font-weight:400">単騎</span></th><td class="num">2.2%</td><td class="num hi">3.4%</td><td class="num">3.9%</td></tr><tr><th scope="row">2枚<br><span style="font-size:14px;font-weight:400"></span></th><td class="num">1.5%</td><td class="num hi">2.3%</td><td class="num">2.6%</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hts" viewBox="0 0 290 140" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hts">一発ツモの確率（U＝88）。待ち牌2枚で2.3%、4枚で4.5%、6枚で6.8%、8枚で9.1%</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">2枚</text><rect x="56" y="8" width="43" height="18" rx="4" fill="#34e5ff"/><text x="107" y="22">2.3%</text><text x="4" y="55">4枚</text><rect x="56" y="41" width="86" height="18" rx="4" fill="#ff7ad9"/><text x="150" y="55">4.5%</text><text x="4" y="88">6枚</text><rect x="56" y="74" width="130" height="18" rx="4" fill="#34e5ff"/><text x="194" y="88">6.8%</text><text x="4" y="121">8枚</text><rect x="56" y="107" width="173" height="18" rx="4" fill="#34e5ff"/><text x="237" y="121">9.1%</text></g></svg></div>
+<figcaption>図6：見えていない牌が88枚（約9巡目）のとき、自分の次のツモが当たり牌である確率（％）です。他家の打牌でのロンは含みません。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の式k÷U（2026年12月3日）。左の列は、136枚を分母にした単純計算です。</p>
+<ul>
+<li>麻雀ニュースの記事にある「リャンメンは2÷34＝約5.9%」は、8÷136と同じで、136枚が全部見えていない状態の数字です。</li>
+<li>実際は、手牌・河・ドラ表示牌でUが減るので、同じ待ちでも、U＝88なら9.1%まで上がります。</li>
+<li>一方で、待ち牌の一部が見えていると、kも減ります。botでは、待ち1種類あたり平均2.9枚が見えていませんでした。</li>
+<li>待ち牌が残り何ツモで出るかは、<a href="/articles/mahjong-tsumo-agari-kakuritsu">ツモあがり確率表</a>で見られます。</li>
+</ul>
+
+<h2 id="kensan">式の検算</h2>
+<p><b>結論：窓の4回の式は、全列挙・乱数・別の書き方で確かめ、すべて一致しました。向聴数と待ちの判定は、雀トレの別の実装と18,000手で一致しています。</b>（2026年12月3日）</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit txtw" style="min-width:0"><thead><tr><th scope="col">方法</th><th scope="col">回数と結果</th></tr></thead><tbody><tr><th scope="row">全列挙<br><span style="font-size:14px;font-weight:400">Python</span></th><td class="txt">分数で計算。見えていない牌8枚・9枚の小さな山で2通り、式と完全一致</td></tr><tr><th scope="row">乱数<br><span style="font-size:14px;font-weight:400">C言語</span></th><td class="txt">9.6億回（山の部分シャッフル）。48通りの表の値とのずれは、最大でz＝1.93</td></tr><tr><th scope="row">乱数<br><span style="font-size:14px;font-weight:400">Python</span></th><td class="txt">240万回（山を全部並べ直す別の書き方）。24通りの表の値とのずれは、最大でz＝2.01</td></tr><tr><th scope="row">向聴数と待ちの突合</th><td class="txt">C言語と雀トレのengine.jsで18,000手。不一致0（聴牌5,660手）</td></tr><tr><th scope="row">ルール判定の再生</th><td class="txt">Pythonで書き直し、botの棋譜15,000局（リーチ26,314回）を再生。不一致0</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の計算機（2026年12月3日）。乱数は、見えていない牌U＝100・88・76枚、待ち牌k＝1〜8枚の24通りで、3人の手13枚・山の先頭4枚に配り、3人が14枚から無作為に1枚を切る形です。zは、観測値と式の差を標準誤差で割った値です。</p>
+<ul>
+<li>全列挙は、見えていない牌が8枚・9枚、各人の手が1枚の小さな山で、すべての並びと打牌の選び方を数えました（8枚・k＝3なら13÷14、9枚なら37÷42）。</li>
+<li>確かめたのは、式と計算機が一致することと、判定のコードに食い違いがないことです。実戦の牌譜での一発の判定は、していません。</li>
+</ul>
+
+<h2 id="bot">鳴きなし・降りなしの効率打ち4人に打たせると</h2>
+<p><b>結論：効率打ちの4人が120万局を打つと、リーチ210万回のうち一発は15.6%でした。式の予測は19.8%で、実測は式の約79%です。</b>（標準誤差は±0.03ポイント）</p>
+<p>実際に牌136枚を配り、1手ずつ打たせました。打ち方のルールは、次のとおりです。</p>
+<ul>
+<li>鳴き（チー・ポン・カン）はしません。誰も降りません。</li>
+<li>向聴数が最小になる牌を切り、同じなら受け入れ枚数が多い牌を切ります（同点は乱数）。</li>
+<li>聴牌して、待ちが1枚以上見えていなければ、リーチをかけます（山が4枚以上残るとき）。</li>
+<li>リーチ後はツモ切りです。ロンはリーチをかけた人だけで、河に待ち牌がある人（振聴）はロンできません。</li>
+</ul>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hkd" viewBox="0 0 290 239" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hkd">botのリーチの宣言時の、見えていない待ち牌の枚数の分布</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">1〜2枚</text><rect x="84" y="8" width="19" height="18" rx="4" fill="#34e5ff"/><text x="111" y="22">8%</text><text x="4" y="55">3枚</text><rect x="84" y="41" width="66" height="18" rx="4" fill="#34e5ff"/><text x="158" y="55">27%</text><text x="4" y="88">4枚</text><rect x="84" y="74" width="69" height="18" rx="4" fill="#ff7ad9"/><text x="161" y="88">29%</text><text x="4" y="121">5枚</text><rect x="84" y="107" width="15" height="18" rx="4" fill="#34e5ff"/><text x="107" y="121">6%</text><text x="4" y="154">6枚</text><rect x="84" y="140" width="23" height="18" rx="4" fill="#34e5ff"/><text x="115" y="154">10%</text><text x="4" y="187">7〜8枚</text><rect x="84" y="173" width="44" height="18" rx="4" fill="#34e5ff"/><text x="136" y="187">19%</text><text x="4" y="220">9枚以上</text><rect x="84" y="206" width="4" height="18" rx="4" fill="#34e5ff"/><text x="96" y="220">2%</text></g></svg></div>
+<figcaption>図7：効率打ちbotが宣言したリーチ2,102,891回の、見えていない待ち牌の枚数の分布（％）です。平均は4.54枚です。出典＝この記事の式・計算機（検算あり）。</figcaption></figure>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">リーチ宣言時の見えていない待ち牌</th><th scope="col">リーチ数</th><th scope="col">一発（実測）</th><th scope="col">式の予測</th></tr></thead><tbody><tr><th scope="row">1〜2枚</th><td class="num">166,797</td><td class="num hi">9.4%</td><td class="num">9.1%</td></tr><tr><th scope="row">3枚</th><td class="num">574,053</td><td class="num hi">11.5%</td><td class="num">14.2%</td></tr><tr><th scope="row">4枚</th><td class="num">605,175</td><td class="num hi">12.7%</td><td class="num">17.7%</td></tr><tr><th scope="row">5枚</th><td class="num">130,314</td><td class="num hi">19.6%</td><td class="num">22.9%</td></tr><tr><th scope="row">6枚</th><td class="num">203,511</td><td class="num hi">21.6%</td><td class="num">26.2%</td></tr><tr><th scope="row">7〜8枚</th><td class="num">389,315</td><td class="num hi">23.1%</td><td class="num">30.2%</td></tr><tr><th scope="row">9枚以上</th><td class="num">33,726</td><td class="num hi">30.2%</td><td class="num">37.0%</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hbk" viewBox="0 0 290 294" width="100%" style="display:block;max-width:440px" xmlns="http://www.w3.org/2000/svg"><title id="hbk">効率打ちbotの一発。見えていない待ち牌の枚数ごとの、式の予測と実測</title><g font-family="sans-serif"><rect x="4" y="4" width="12" height="12" rx="3" fill="#9aa5c9"/><text x="22" y="15" font-size="14" fill="#eef2ff">式の予測</text><rect x="151.0" y="4" width="12" height="12" rx="3" fill="#ff7ad9"/><text x="169.0" y="15" font-size="14" fill="#eef2ff">実測</text><text x="4" y="50" font-size="14" fill="#eef2ff">1–2枚</text><rect x="58" y="28" width="54" height="18" rx="4" fill="#9aa5c9"/><text x="118" y="42" font-size="14" fill="#eef2ff">9.1%</text><rect x="58" y="48" width="56" height="18" rx="4" fill="#ff7ad9"/><text x="120" y="62" font-size="14" fill="#eef2ff">9.4%</text><text x="4" y="94" font-size="14" fill="#eef2ff">3枚</text><rect x="58" y="72" width="85" height="18" rx="4" fill="#9aa5c9"/><text x="149" y="86" font-size="14" fill="#eef2ff">14.2%</text><rect x="58" y="92" width="68" height="18" rx="4" fill="#ff7ad9"/><text x="132" y="106" font-size="14" fill="#eef2ff">11.5%</text><text x="4" y="138" font-size="14" fill="#eef2ff">4枚</text><rect x="58" y="116" width="106" height="18" rx="4" fill="#9aa5c9"/><text x="170" y="130" font-size="14" fill="#eef2ff">17.7%</text><rect x="58" y="136" width="76" height="18" rx="4" fill="#ff7ad9"/><text x="140" y="150" font-size="14" fill="#eef2ff">12.7%</text><text x="4" y="182" font-size="14" fill="#eef2ff">5枚</text><rect x="58" y="160" width="137" height="18" rx="4" fill="#9aa5c9"/><text x="201" y="174" font-size="14" fill="#eef2ff">22.9%</text><rect x="58" y="180" width="117" height="18" rx="4" fill="#ff7ad9"/><text x="181" y="194" font-size="14" fill="#eef2ff">19.6%</text><text x="4" y="226" font-size="14" fill="#eef2ff">6枚</text><rect x="58" y="204" width="157" height="18" rx="4" fill="#9aa5c9"/><text x="221" y="218" font-size="14" fill="#eef2ff">26.2%</text><rect x="58" y="224" width="129" height="18" rx="4" fill="#ff7ad9"/><text x="193" y="238" font-size="14" fill="#eef2ff">21.6%</text><text x="4" y="270" font-size="14" fill="#eef2ff">7–8枚</text><rect x="58" y="248" width="180" height="18" rx="4" fill="#9aa5c9"/><text x="244" y="262" font-size="14" fill="#eef2ff">30.2%</text><rect x="58" y="268" width="138" height="18" rx="4" fill="#ff7ad9"/><text x="202" y="282" font-size="14" fill="#eef2ff">23.1%</text></g></svg></div>
+<figcaption>図8：鳴きなし・降りなしの効率打ち4人で、リーチの宣言時に見えていなかった待ち牌の枚数ごとの、一発の割合です。灰が式の予測、色が実測です（％）。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の計算機（calc/bot.c、2026年12月3日）。1,200,000局、リーチ2,102,891回、一発328,162回（ツモ81,725回・ロン246,437回）。式の予測は、リーチ1回ごとのkとUに式を当てはめて平均したものです。赤ドラ・槓・ダブルリーチはなく、ドラ表示牌は王牌の1枚が見えている扱いです。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hsp" viewBox="0 0 290 118" width="100%" style="display:block;max-width:440px" xmlns="http://www.w3.org/2000/svg"><title id="hsp">一発のうち、自分のツモと他家の打牌でのロンの割合。式と効率打ちbot</title><g font-family="sans-serif"><rect x="4" y="4" width="12" height="12" rx="3" fill="#9aa5c9"/><text x="22" y="15" font-size="14" fill="#eef2ff">式</text><rect x="151.0" y="4" width="12" height="12" rx="3" fill="#ff7ad9"/><text x="169.0" y="15" font-size="14" fill="#eef2ff">bot</text><text x="4" y="50" font-size="14" fill="#eef2ff">自分のツモ</text><rect x="80" y="28" width="37" height="18" rx="4" fill="#9aa5c9"/><text x="123" y="42" font-size="14" fill="#eef2ff">23.7%</text><rect x="80" y="48" width="39" height="18" rx="4" fill="#ff7ad9"/><text x="125" y="62" font-size="14" fill="#eef2ff">24.9%</text><text x="4" y="94" font-size="14" fill="#eef2ff">他家のロン</text><rect x="80" y="72" width="121" height="18" rx="4" fill="#9aa5c9"/><text x="207" y="86" font-size="14" fill="#eef2ff">76.3%</text><rect x="80" y="92" width="119" height="18" rx="4" fill="#ff7ad9"/><text x="205" y="106" font-size="14" fill="#eef2ff">75.1%</text></g></svg></div>
+<figcaption>図9：一発が出たうち、自分のツモで和了した割合と、他家の打牌でロンした割合（％）です。灰が式（4枚待ち・U＝88）、色が効率打ちbotの実測です。出典＝この記事の式・計算機（検算あり）。</figcaption></figure>
+<ul>
+<li>待ちが多いほど、一発の割合は上がります。実測は、待ち1〜2枚の組だけ式をわずかに上回り、3枚以上の組では式より低くなりました。1〜2枚の組が高い理由は確かめていません（孤立した字牌や端の牌を先に切る打ち方が関係するかもしれませんが、推測です）。</li>
+<li>一発のうち、自分のツモが25%、他家の打牌でのロンが75%でした。式の予測（約24%がツモ）に近い値です。</li>
+<li>リーチ後に和了した割合は52%、リーチ和了のうち一発は30%です。誰も降りないので、天鳳より一発の割合が高く出ます。</li>
+</ul>
+
+<h2 id="real">天鳳の9.1%との差は何か</h2>
+<p><b>結論：天鳳のリーチ1回あたり9.1%は、botの15.6%の約58%、式の予測の約46%です。差の内訳は、公開された集計からは分けられません。</b></p>
+<p>botの世界と天鳳を、同じ項目で並べました。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">項目</th><th scope="col">天鳳鳳凰卓</th><th scope="col">効率打ちbot</th></tr></thead><tbody><tr><th scope="row">リーチを宣言する割合<br><span style="font-size:14px;font-weight:400">1人・1局あたり</span></th><td class="num hi">18.4%<br>（2023年）</td><td class="num hi">43.8%</td></tr><tr><th scope="row">宣言の平均巡目</th><td class="num hi">8.8巡<br>（2016年）</td><td class="num hi">9.8巡</td></tr><tr><th scope="row">待ちの種類<br>の平均</th><td class="num hi">1.82種類<br>（2016年）</td><td class="num hi">1.54種類</td></tr><tr><th scope="row">リーチ後に和了する割合</th><td class="num hi">47.8%<br>（2023年）</td><td class="num hi">52.3%</td></tr><tr><th scope="row">リーチ和了の<br>うち一発</th><td class="num hi">19.1%<br>（2023年）</td><td class="num hi">29.8%</td></tr><tr><th scope="row">リーチ1回<br>あたりの一発</th><td class="num hi">9.1%<br>（2023年）</td><td class="num hi">15.6%</td></tr></tbody></table></div>
+<p class="muted" style="margin:0 0 10px">出典＝天鳳は koba::blog の集計（リーチを宣言する割合・和了・一発は2023年、宣言の平均巡目と待ちの種類は2016年）。待ちの種類の平均は、待ち牌の種類ごとの件数の合計2,121,731÷リーチ1,166,027件で、振聴を含みます。botはこの記事の計算機です。</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hld" viewBox="0 0 290 107" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hld">リーチ1回あたりの一発。式の予測19.8%、効率打ちbotの実測15.6%、天鳳鳳凰卓2023年の実測9.1%</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">式の予測</text><rect x="100" y="8" width="129" height="18" rx="4" fill="#9aa5c9"/><text x="237" y="22">19.8%</text><text x="4" y="55">botの実測</text><rect x="100" y="41" width="101" height="18" rx="4" fill="#ff7ad9"/><text x="209" y="55">15.6%</text><text x="4" y="88">天鳳2023年</text><rect x="100" y="74" width="59" height="18" rx="4" fill="#34e5ff"/><text x="167" y="88">9.1%</text></g></svg></div>
+<figcaption>図10：リーチ1回あたりの一発の割合（％）です。式とbotは、鳴きなし・降りなしの世界の値で、天鳳は実戦の値です。待ちの枚数や巡目の分布は同じではありません。出典＝天鳳の公開集計（koba::blog）からの割り算。</figcaption></figure>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hnm" viewBox="0 0 290 305" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hnm">天鳳鳳凰卓2016年で、リーチ100回のうち、各数字の牌（萬・筒・索のどれか）を待っていた回数。1が12.8回、5が25.3回、9が12.9回</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">1の牌</text><rect x="56" y="8" width="90" height="18" rx="4" fill="#34e5ff"/><text x="154" y="22">12.8%</text><text x="4" y="55">2の牌</text><rect x="56" y="41" width="116" height="18" rx="4" fill="#34e5ff"/><text x="180" y="55">16.6%</text><text x="4" y="88">3の牌</text><rect x="56" y="74" width="140" height="18" rx="4" fill="#34e5ff"/><text x="204" y="88">19.9%</text><text x="4" y="121">4の牌</text><rect x="56" y="107" width="174" height="18" rx="4" fill="#34e5ff"/><text x="238" y="121">24.8%</text><text x="4" y="154">5の牌</text><rect x="56" y="140" width="177" height="18" rx="4" fill="#ff7ad9"/><text x="241" y="154">25.3%</text><text x="4" y="187">6の牌</text><rect x="56" y="173" width="175" height="18" rx="4" fill="#34e5ff"/><text x="239" y="187">25.0%</text><text x="4" y="220">7の牌</text><rect x="56" y="206" width="140" height="18" rx="4" fill="#34e5ff"/><text x="204" y="220">20.1%</text><text x="4" y="253">8の牌</text><rect x="56" y="239" width="118" height="18" rx="4" fill="#34e5ff"/><text x="182" y="253">16.8%</text><text x="4" y="286">9の牌</text><rect x="56" y="272" width="91" height="18" rx="4" fill="#34e5ff"/><text x="155" y="286">13.0%</text></g></svg></div>
+<figcaption>図11：天鳳鳳凰卓2016年（東南戦・赤あり）で、リーチ1,166,027件のうち、数字ごとの牌（萬・筒・索の合計）を待っていた件の割合（％）です。複数の牌を待つ手は、それぞれに数えています。出典＝天鳳の公開集計（koba::blog）からの割り算。</figcaption></figure>
+<p>式より実測が低い理由は、botの世界の中で数えられます。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">窓の<br>中の打牌</th><th scope="col">当たり牌が切られた割合（実測）</th><th scope="col">無作為に切った場合（k÷U）</th></tr></thead><tbody><tr><th scope="row">宣言牌の次（下家）</th><td class="num">4.51%</td><td class="num">5.43%</td></tr><tr><th scope="row">その次（対面）</th><td class="num">4.46%</td><td class="num">5.38%</td></tr><tr><th scope="row">その次（上家）</th><td class="num">4.42%</td><td class="num">5.34%</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hps" viewBox="0 0 290 162" width="100%" style="display:block;max-width:440px" xmlns="http://www.w3.org/2000/svg"><title id="hps">窓の中の打牌が、当たり牌だった割合。無作為に切る場合と、効率打ちbotの実測</title><g font-family="sans-serif"><rect x="4" y="4" width="12" height="12" rx="3" fill="#9aa5c9"/><text x="22" y="15" font-size="14" fill="#eef2ff">無作為</text><rect x="151.0" y="4" width="12" height="12" rx="3" fill="#ff7ad9"/><text x="169.0" y="15" font-size="14" fill="#eef2ff">bot</text><text x="4" y="50" font-size="14" fill="#eef2ff">下家</text><rect x="40" y="28" width="154" height="18" rx="4" fill="#9aa5c9"/><text x="200" y="42" font-size="14" fill="#eef2ff">5.4%</text><rect x="40" y="48" width="128" height="18" rx="4" fill="#ff7ad9"/><text x="174" y="62" font-size="14" fill="#eef2ff">4.5%</text><text x="4" y="94" font-size="14" fill="#eef2ff">対面</text><rect x="40" y="72" width="152" height="18" rx="4" fill="#9aa5c9"/><text x="198" y="86" font-size="14" fill="#eef2ff">5.4%</text><rect x="40" y="92" width="126" height="18" rx="4" fill="#ff7ad9"/><text x="172" y="106" font-size="14" fill="#eef2ff">4.5%</text><text x="4" y="138" font-size="14" fill="#eef2ff">上家</text><rect x="40" y="116" width="151" height="18" rx="4" fill="#9aa5c9"/><text x="197" y="130" font-size="14" fill="#eef2ff">5.3%</text><rect x="40" y="136" width="125" height="18" rx="4" fill="#ff7ad9"/><text x="171" y="150" font-size="14" fill="#eef2ff">4.4%</text></g></svg></div>
+<figcaption>図12：宣言牌のあと、下家・対面・上家が切った牌が、リーチした人の当たり牌だった割合（％）です。灰が無作為に切る場合（k÷U）、色が効率打ちbotの実測です。出典＝この記事の式・計算機（検算あり）。</figcaption></figure>
+<ul>
+<li>botは、当たり牌を、無作為に切る場合より切りにくい打ち方です（上の表）。</li>
+<li>窓の途中で、他の誰かが和了して局が終わったのは、リーチ全体の7.7%です。</li>
+<li>リーチをかけた時点で振聴の人は、1.7%です。</li>
+<li>天鳳との差には、botにない鳴き・降り・押し引きと、待ちの良し悪しが入ります。どれがどれだけかは、集計から分けられません。</li>
+</ul>
+
+<h2 id="junme">宣言が遅いほど一発は出やすい</h2>
+<p><b>結論：宣言が遅いほど、見えていない牌Uが減るので、一発の割合は上がります。botでは、6巡目までの宣言が14.7%、13〜14巡目が15.8%でした。</b></p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="htn" viewBox="0 0 290 338" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="htn">天鳳鳳凰卓2016年のリーチの宣言の巡目。8巡目が最多で146,031回、9巡目142,519回、7巡目135,673回</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">5巡目</text><rect x="62" y="8" width="81" height="18" rx="4" fill="#34e5ff"/><text x="151" y="22">81千</text><text x="4" y="55">6巡目</text><rect x="62" y="41" width="111" height="18" rx="4" fill="#34e5ff"/><text x="181" y="55">111千</text><text x="4" y="88">7巡目</text><rect x="62" y="74" width="136" height="18" rx="4" fill="#34e5ff"/><text x="206" y="88">136千</text><text x="4" y="121">8巡目</text><rect x="62" y="107" width="146" height="18" rx="4" fill="#ff7ad9"/><text x="216" y="121">146千</text><text x="4" y="154">9巡目</text><rect x="62" y="140" width="143" height="18" rx="4" fill="#34e5ff"/><text x="213" y="154">143千</text><text x="4" y="187">10巡目</text><rect x="62" y="173" width="128" height="18" rx="4" fill="#34e5ff"/><text x="198" y="187">128千</text><text x="4" y="220">11巡目</text><rect x="62" y="206" width="106" height="18" rx="4" fill="#34e5ff"/><text x="176" y="220">106千</text><text x="4" y="253">12巡目</text><rect x="62" y="239" width="82" height="18" rx="4" fill="#34e5ff"/><text x="152" y="253">82千</text><text x="4" y="286">13巡目</text><rect x="62" y="272" width="60" height="18" rx="4" fill="#34e5ff"/><text x="130" y="286">60千</text><text x="4" y="319">14巡目</text><rect x="62" y="305" width="41" height="18" rx="4" fill="#34e5ff"/><text x="111" y="319">41千</text></g></svg></div>
+<figcaption>図13：天鳳鳳凰卓2016年（東南戦・赤あり）で、リーチを宣言した巡目ごとの回数（千回）です。巡目は、自分の打牌の回数（宣言牌を含む）です。出典＝天鳳の公開集計（koba::blog）からの割り算。</figcaption></figure>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">宣言の巡目</th><th scope="col">リーチ数</th><th scope="col">一発（実測）</th><th scope="col">式の予測</th></tr></thead><tbody><tr><th scope="row">6巡目まで</th><td class="num">371,416</td><td class="num hi">14.7%</td><td class="num">17.8%</td></tr><tr><th scope="row">7〜8巡目</th><td class="num">410,762</td><td class="num hi">15.7%</td><td class="num">18.9%</td></tr><tr><th scope="row">9〜10巡目</th><td class="num">456,531</td><td class="num hi">15.9%</td><td class="num">19.7%</td></tr><tr><th scope="row">11〜12巡目</th><td class="num">393,603</td><td class="num hi">15.9%</td><td class="num">20.5%</td></tr><tr><th scope="row">13〜14巡目</th><td class="num">277,034</td><td class="num hi">15.8%</td><td class="num">21.4%</td></tr><tr><th scope="row">15巡以降</th><td class="num">193,545</td><td class="num hi">15.6%</td><td class="num">22.6%</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hbj" viewBox="0 0 290 294" width="100%" style="display:block;max-width:440px" xmlns="http://www.w3.org/2000/svg"><title id="hbj">効率打ちbotの一発。リーチを宣言した巡目ごとの、式の予測と実測</title><g font-family="sans-serif"><rect x="4" y="4" width="12" height="12" rx="3" fill="#9aa5c9"/><text x="22" y="15" font-size="14" fill="#eef2ff">式の予測</text><rect x="151.0" y="4" width="12" height="12" rx="3" fill="#ff7ad9"/><text x="169.0" y="15" font-size="14" fill="#eef2ff">実測</text><text x="4" y="50" font-size="14" fill="#eef2ff">6巡目</text><rect x="100" y="28" width="109" height="18" rx="4" fill="#9aa5c9"/><text x="215" y="42" font-size="14" fill="#eef2ff">17.8%</text><rect x="100" y="48" width="90" height="18" rx="4" fill="#ff7ad9"/><text x="196" y="62" font-size="14" fill="#eef2ff">14.7%</text><text x="4" y="94" font-size="14" fill="#eef2ff">7〜8巡目</text><rect x="100" y="72" width="116" height="18" rx="4" fill="#9aa5c9"/><text x="222" y="86" font-size="14" fill="#eef2ff">18.9%</text><rect x="100" y="92" width="96" height="18" rx="4" fill="#ff7ad9"/><text x="202" y="106" font-size="14" fill="#eef2ff">15.7%</text><text x="4" y="138" font-size="14" fill="#eef2ff">9〜10巡目</text><rect x="100" y="116" width="121" height="18" rx="4" fill="#9aa5c9"/><text x="227" y="130" font-size="14" fill="#eef2ff">19.7%</text><rect x="100" y="136" width="97" height="18" rx="4" fill="#ff7ad9"/><text x="203" y="150" font-size="14" fill="#eef2ff">15.9%</text><text x="4" y="182" font-size="14" fill="#eef2ff">11〜12巡目</text><rect x="100" y="160" width="125" height="18" rx="4" fill="#9aa5c9"/><text x="231" y="174" font-size="14" fill="#eef2ff">20.5%</text><rect x="100" y="180" width="97" height="18" rx="4" fill="#ff7ad9"/><text x="203" y="194" font-size="14" fill="#eef2ff">15.9%</text><text x="4" y="226" font-size="14" fill="#eef2ff">13〜14巡目</text><rect x="100" y="204" width="131" height="18" rx="4" fill="#9aa5c9"/><text x="237" y="218" font-size="14" fill="#eef2ff">21.4%</text><rect x="100" y="224" width="97" height="18" rx="4" fill="#ff7ad9"/><text x="203" y="238" font-size="14" fill="#eef2ff">15.8%</text><text x="4" y="270" font-size="14" fill="#eef2ff">15巡目〜</text><rect x="100" y="248" width="138" height="18" rx="4" fill="#9aa5c9"/><text x="244" y="262" font-size="14" fill="#eef2ff">22.6%</text><rect x="100" y="268" width="96" height="18" rx="4" fill="#ff7ad9"/><text x="202" y="282" font-size="14" fill="#eef2ff">15.6%</text></g></svg></div>
+<figcaption>図14：宣言した巡目ごとの、一発の割合です。灰が式の予測、色が実測です（％）。遅く宣言するほど、見えていない牌が減るので、一発の割合は上がります。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の計算機（2026年12月3日）。巡目は、自分の打牌の回数で、宣言牌を含みます。</p>
+<ul>
+<li>天鳳鳳凰卓（2016年）のリーチの宣言は、8巡目が最多（146,031回）で、平均は8.8巡目です。U＝88前後にあたります。</li>
+<li>遅い宣言は、一発の割合が高い一方で、そこから和了まで届く割合は下がるはずです。巡目ごとの和了率は、この記事では数えていません。</li>
+<li>待ち牌が同じ枚数なら、巡目が3つ進むごとに、U＝88で約4ポイント（k＝4）、一発の割合が上がります。</li>
+</ul>
+
+<h2 id="tensu">一発1翻の値打ちと、一発消し</h2>
+<p><b>結論：一発の差は、リーチ1回あたりの期待値にして、約91〜364点です。一発なしが3翻（3,900点）のときは、7,700点に跳ね上がり、差は約346点です。</b>（子30符のロン）</p>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hpt" viewBox="0 0 290 206" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hpt">子30符のロンの点数。1翻1,000点、2翻2,000点、3翻3,900点、4翻7,700点、5翻8,000点、6翻12,000点</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">1翻</text><rect x="48" y="8" width="14" height="18" rx="4" fill="#34e5ff"/><text x="70" y="22">1.0千点</text><text x="4" y="55">2翻</text><rect x="48" y="41" width="28" height="18" rx="4" fill="#34e5ff"/><text x="84" y="55">2.0千点</text><text x="4" y="88">3翻</text><rect x="48" y="74" width="55" height="18" rx="4" fill="#ff7ad9"/><text x="111" y="88">3.9千点</text><text x="4" y="121">4翻</text><rect x="48" y="107" width="108" height="18" rx="4" fill="#34e5ff"/><text x="164" y="121">7.7千点</text><text x="4" y="154">5翻</text><rect x="48" y="140" width="112" height="18" rx="4" fill="#34e5ff"/><text x="168" y="154">8.0千点</text><text x="4" y="187">6翻</text><rect x="48" y="173" width="168" height="18" rx="4" fill="#34e5ff"/><text x="224" y="187">12.0千点</text></g></svg></div>
+<figcaption>図15：子30符のロンの点数（千点）です。一発の1翻は、この表の1段ぶんです。出典＝この記事の式・計算機（検算あり）。</figcaption></figure>
+<p>子30符のロンで、一発がないときとあるときの点数を並べました。単位はどの列も点です。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">翻数</th><th scope="col">一発なし</th><th scope="col">一発あり</th><th scope="col">差</th><th scope="col">差×9.1%</th></tr></thead><tbody><tr><th scope="row">1翻</th><td class="num">1,000</td><td class="num">2,000</td><td class="num">+1,000</td><td class="num hi">約91</td></tr><tr><th scope="row">2翻</th><td class="num">2,000</td><td class="num">3,900</td><td class="num">+1,900</td><td class="num hi">約173</td></tr><tr><th scope="row">3翻</th><td class="num">3,900</td><td class="num">7,700</td><td class="num">+3,800</td><td class="num hi">約346</td></tr><tr><th scope="row">4翻</th><td class="num">7,700</td><td class="num">8,000</td><td class="num">+300</td><td class="num hi">約27</td></tr><tr><th scope="row">5翻</th><td class="num">8,000</td><td class="num">12,000</td><td class="num">+4,000</td><td class="num hi">約364</td></tr></tbody></table></div>
+<figure class="hf"><div style="overflow-x:auto"><svg role="img" aria-labelledby="hev" viewBox="0 0 290 173" width="100%" style="display:block;max-width:440px;min-width:0" xmlns="http://www.w3.org/2000/svg"><title id="hev">リーチ1回あたりの一発の期待点。1翻で約91点、2翻で約173点、3翻で約346点、4翻で約27点、5翻で約364点</title>
+<g font-family="sans-serif" font-size="14" fill="#eef2ff"><text x="4" y="22">1翻</text><rect x="48" y="8" width="39" height="18" rx="4" fill="#34e5ff"/><text x="95" y="22">91点</text><text x="4" y="55">2翻</text><rect x="48" y="41" width="74" height="18" rx="4" fill="#34e5ff"/><text x="130" y="55">173点</text><text x="4" y="88">3翻</text><rect x="48" y="74" width="149" height="18" rx="4" fill="#ff7ad9"/><text x="205" y="88">346点</text><text x="4" y="121">4翻</text><rect x="48" y="107" width="12" height="18" rx="4" fill="#34e5ff"/><text x="68" y="121">27点</text><text x="4" y="154">5翻</text><rect x="48" y="140" width="157" height="18" rx="4" fill="#ff7ad9"/><text x="213" y="154">364点</text></g></svg></div>
+<figcaption>図16：一発の差（1翻ぶんの点の差）に、リーチ1回あたりの一発の割合9.1%をかけた、期待点の目安（点）です。子30符のロン、一発なしの翻数ごとです。</figcaption></figure>
+<p class="muted" style="margin:0 0 10px">出典＝この記事の計算（子30符のロン。点数のいろはと同じ計算）。差は、一発1翻ぶんの点の差で、9.1%は天鳳2023年のリーチ1回あたりの一発の割合です。40符以上では、4翻で満貫（8,000点）になるなど、差が変わります。</p>
+<ul>
+<li>一発の1翻ぶんの差は、一発なしの翻数で大きく違います。3翻→4翻（3,900→7,700点）と、満貫から跳満になる5翻→6翻（8,000→12,000点）が大きく、4翻→5翻（7,700→8,000点）は300点です。</li>
+<li>一発消し（鳴いて、リーチした人の一発を消すこと）で消えるのは、この期待値の分です。鳴く側が、自分の手を進める機会を捨てるコストは、数えていません。</li>
+<li>麻雀ニュースの記事は、原則として自分が損してまで消すことはなく、終盤で確実に降りられる場面やオーラスの逆転阻止は例外と整理しています。</li>
+<li>鳴かれた側の話は、<a href="/articles/mahjong-riichi-naki">リーチと鳴きの記事</a>にあります。</li>
+</ul>
+
+<h2 id="zentei">前提と限界</h2>
+<ol>
+<li>式は、鳴きなし・降りなし・他家が手の14枚から無作為に切る前提です。実戦は、鳴きも降りもあり、打牌は無作為ではありません。</li>
+<li>botは、牌効率だけで打つ単純な打ち手です。リーチは聴牌で即かけ、ダマテンも押し引きもありません。実戦の人間の打ち方の代わりではありません。</li>
+<li>天鳳の数字は、koba::blogの個人集計（鳳凰卓・東南戦・赤あり）です。他の卓・ルール・雀魂では、数字が変わります。</li>
+<li>リーチ1回あたりの割合は、立直数が「宣言の回数」であることを前提にしています。宣言牌で放銃した立直が含まれるかは、原文に明記がありません。</li>
+<li>実戦の待ち牌の枚数と、巡目ごとの一発は、公開された集計が見つからず、数えていません（取得できていません）。待ちの種類の平均と宣言の巡目は、2016年の集計から出しました。</li>
+<li>暗槓で一発が消えるかは、天鳳のルール説明に記載がなく、確認できていません。</li>
+<li>計算コードは公開していません。</li>
+</ol>
+<p>これは、麻雀の仕組みを数字で確かめる記事で、賭けを勧めるものではありません。</p>
+
+<h2 id="shiryo">参考にした資料</h2>
+<p>2026年12月3日に、次の資料を開いて読みました。</p>
+<ul><li><a href="https://blog.kobalab.net/entry/2024/11/04/215201" style="display:inline-flex;align-items:center;min-height:48px">koba::blog「天鳳鳳凰卓統計(2023年)」</a><br>2023年の鳳凰卓・東南戦・赤あり（168,778戦・1,791,086局）。立直数1,319,641、立直の和了627,241回、両立直2,956回、一発120,275回。この記事の確率の元です。</li><li><a href="https://blog.kobalab.net/entry/20180113/1515776231" style="display:inline-flex;align-items:center;min-height:48px">koba::blog「天鳳統計(1) 基礎情報と和了役・流局理由」</a><br>2016年の同じ集計（159,798戦・1,710,645局）。立直数1,166,027、立直の和了561,156回、両立直2,826回、一発105,560回。</li><li><a href="https://blog.kobalab.net/entry/20180118/1516202840" style="display:inline-flex;align-items:center;min-height:48px">koba::blog「天鳳統計(2) 巡目ごとの向聴数・立直率・和了率」</a><br>2016年のリーチの宣言の巡目別の表。宣言の平均巡目の計算に使いました。一発の集計はありません。</li><li><a href="https://blog.kobalab.net/entry/20180120/1516417938" style="display:inline-flex;align-items:center;min-height:48px">koba::blog「天鳳統計(4) 待ち牌の分布」</a><br>2016年のリーチ1,166,027件の、待ち牌の種類ごとの件数（振聴を含む）。待ちの種類の平均の計算に使いました。待ち枚数の記載はありません。</li><li><a href="https://tenhou.net/man/" style="display:inline-flex;align-items:center;min-height:48px">天鳳 麻雀の基本 ルール説明</a><br>段位戦（4人打ち）のルール。一発と嶺上・槍槓の複合、加槓の巡消しの時点、宣言牌で放銃したときの供託。暗槓の扱いは記載から確認できませんでした。</li><li><a href="https://mj-news.net/mj-course/mj-tips/20220519183755" style="display:inline-flex;align-items:center;min-height:48px">麻雀ニュース「一発に対する考え方と『一発消し』の判断」</a><br>Mリーグ4年のリーチ和了4,004回のうち一発804回と書く記事（元は非公式の速報とされ、原典は未確認）。リャンメンの一発ツモを2÷34＝約5.9%とする単純計算あり。</li><li><a href="https://mahjong-item.jp/ippatu/" style="display:inline-flex;align-items:center;min-height:48px">麻雀グッズ研究所「麻雀役・一発の確率は？」</a><br>出現率9%程度、リーチを含む和了の22%（雀魂の調査と記載、年月なし）。式や分母の説明はありません。</li><li><a href="https://teriyaki-mahjong.com/ippatsu/" style="display:inline-flex;align-items:center;min-height:48px">てりやき麻雀「麻雀の一発とは？」</a><br>リーチのうち一発が付く割合を18〜22%、全和了の8〜10%前後と記載。分母・年月・計算式なし。暗槓は「ルールによる」。</li><li><a href="https://janten.net/guide/ippatsu" style="display:inline-flex;align-items:center;min-height:48px">Janten「一発とは？」</a><br>成立条件と、暗槓でも一発が消えるという説明。確率の数字はありません。</li><li><a href="https://note.com/zeromaxbet/n/n895894550b9a" style="display:inline-flex;align-items:center;min-height:48px">沖中祐也・zeRo「一発は消すべきか」（note）</a><br>鳳南（2020年9月）の一発7.8%・リーチ率41.3%・比18.9%（分母の明記なし）。有料部分は未読。</li></ul>
+<p>先行ページとの違いは、次の4つです（開いて読んだ範囲での比較で、網羅的な調査ではありません）。</p>
+<div class="scroll-x fitwrap"><table class="cmp wrapth fit txtw" style="min-width:0"><thead><tr><th scope="col">項目</th><th scope="col">先行ページ</th><th scope="col">この記事</th></tr></thead><tbody><tr><th scope="row">確率の数字</th><td class="txt">「約9%」「リーチの18〜22%」を、分母を書かずに並べるものが中心</td><td class="txt">天鳳の集計から3つの分母で割り直し、2016年と2023年を並べた</td></tr><tr><th scope="row">一発ツモ<br>の計算</th><td class="txt">2÷34（136枚で割る単純計算）</td><td class="txt">見えていない牌Uで割る式k÷Uと、巡目ごとの表</td></tr><tr><th scope="row">窓の式</th><td class="txt">宣言牌のあとの3人の打牌と自分のツモを数える式は、見つからなかった</td><td class="txt">4回の当たりを式にし、乱数と全列挙で検算</td></tr><tr><th scope="row">実戦との差</th><td class="txt">実戦の9%前後に、理由をつけていない</td><td class="txt">効率打ちbotと並べ、式・bot・天鳳の3段で数字を分けた</td></tr></tbody></table></div>
+
+<h2 id="matome">まとめ</h2>
+<ul>
+<li>天鳳鳳凰卓2023年の一発は、リーチ1回あたり9.1%、リーチ和了の19.1%、全和了の8.0%です。</li>
+<li>一発の窓は、宣言牌から自分の次のツモまでの4回（他家の打牌3回と自分のツモ）です。</li>
+<li>一発ツモの確率は、見えていない待ち牌k枚÷見えていない牌U枚で、4枚待ち・9巡目で4.5%です。</li>
+<li>窓の4回の式は、鳴きなし・降りなしで、4枚待ち・9巡目なら17.3%です。</li>
+<li>鳴き・降りのない効率打ちbotでは15.6%、天鳳の実戦は9.1%でした。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<ul><li>Q. 麻雀のリーチ一発は、何%の確率で出ますか？<br>A. 天鳳鳳凰卓2023年（東南戦・赤あり）では、リーチを宣言した1回あたり9.1%です。リーチで和了した回数に対しては19.1%（5回に1回）、全和了に対しては8.0%で、どれも同じ一発の回数120,275回を、別の分母で割った数字です。</li><li>Q. 一発ツモの確率はどう計算しますか？<br>A. 見えていない待ち牌の枚数kを、見えていない牌の数Uで割ります。見えていない牌は、自分の手牌・河・ドラ表示牌を除いた牌で、宣言直後は「122−河の枚数」です。4枚待ちでU＝88（約9巡目）なら4÷88＝4.5%です。2÷34（5.9%）のような、136枚を基準にした単純計算より、少し高く出ます。</li><li>Q. リーチをかけたら、一発はどのくらい期待できますか？<br>A. 待ち牌が8枚（両面で全部見えていない）、U＝88で、他の3人が無作為に打つ前提なら、一発が出る確率は32%です。ただし実戦は、鳴き・降り・打牌の偏りがあるので、天鳳の平均は9.1%です。</li><li>Q. 暗槓をすると、一発は消えますか？<br>A. 天鳳のルール説明の記載からは、確認できませんでした。Jantenと麻雀道場は「消える」、てりやき麻雀は「ルールによる」と書いています。打つ卓のルールを確認してください。</li><li>Q. 一発消しは得ですか？<br>A. 一発の差は、リーチ1回あたり約91〜364点の期待値でした（子30符のロン）。ただし、鳴く側が手を進める機会を捨てるコストは、この記事では数えていません。麻雀ニュースの記事は、原則として自分が損してまで消すことはなく、終盤で確実に降りられる場面やオーラスの逆転阻止は例外としています。</li><li>Q. リーチ宣言牌でロンされたら、どうなりますか？<br>A. 天鳳では、リーチ宣言牌で放銃した場合、供託料（リーチ棒）は発生しません。</li><li>Q. 一発は嶺上開花や槍槓と一緒に付きますか？<br>A. 天鳳では、一発と嶺上開花は複合しません。一発と槍槓は、連続槓の1回目なら複合します。</li></ul>
+
+<div class="cta">
+<p style="margin:0 0 6px">次の1アクション：自分の待ち牌が何枚見えていないかを数える。</p>
+<p style="margin:0">・待ち牌が残り何枚かを数える → <a href="/articles/mahjong-machi-maisuu">待ち牌の枚数</a><br>
+・一発と裏ドラの点数を調べる → <a href="/score/">点数のいろは</a><br>
+・1問ずつ答え合わせ → <a href="/drill">何切るドリル</a></p>
+</div>
+
+<h2>次に読む</h2>
+<ul style="list-style:none;padding:0;margin:0">
+<li><a class="next" href="/articles/mahjong-uradora-kakuritsu"><b>麻雀の裏ドラが乗る確率</b>リーチのあがり形を全部数えて、裏ドラの枚数と一発を合わせた上乗せを出した記事。</a></li>
+<li><a class="next" href="/articles/mahjong-riichi-naki"><b>麻雀のリーチと鳴き</b>鳴くと、リーチ・一発・裏ドラをまとめて失うことの意味。</a></li>
+<li><a class="next" href="/articles/mahjong-haitei-dare"><b>麻雀の海底は誰が引く？</b>ツモ山の最後の1枚を引く席と、天鳳の海底・河底の割合。</a></li>
+</ul>
+
+</div>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-12-03">2026年12月3日</time></p>
+<footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
