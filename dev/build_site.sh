@@ -17,7 +17,7 @@ sed 's|href="game.html"|href="/"|g' "$DIR/index.html" > "$OUT/drill.html"
 # ---- MUST_KEEP 照合（1つでも欠けたら異常終了）----
 fail=0
 for f in "$OUT/index.html" "$OUT/drill.html" "$OUT/rules/index.html"; do
-  for keep in 'G-XRJ40EFR6C' '/oc.js'; do
+  for keep in 'G-XRJ40EFR6C' '/oc.js' '/ja-phrase.js'; do
     if ! grep -q -- "$keep" "$f"; then
       echo "MUST_KEEP 欠落: $f に $keep がありません（ソース側に足してから再ビルドしてください）" >&2
       fail=1
