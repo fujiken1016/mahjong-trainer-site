@@ -5,5 +5,6 @@
   --cta-deal-bg:#2a1608;--cta-deal-fg:#FFB38A;--cta-deal-line:#FF7A45;
   --cta-g:#F2B50D;--cta-s:#D5D8DE;--cta-b:#E0A878;--cta-rank-fg:#1c1b29;--cta-star:#FFD54A}
 
-/* 雀トレ：サイトの既存トークンへ写像（WP-4） */
+/* 雀トレ：サイトの既存トークンへ写像（WP-4）。向く人の段落は表紙の下から始める（表紙の横で折れて左端がガタつくのを防ぐ） */
 :root{--cta-muted:var(--sub,#9aa5c9)}
+.cta-card .cta-card__why{clear:both}
