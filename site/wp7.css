@@ -1,0 +1,18 @@
+/* wp7.css v1（WP-7・J1259・2026-12-04）＝共有CSS保留の解禁分。既存CSSは書き換えず、このファイルを後から重ねる（戻し方＝HTML の <!-- wp7:v1 --> の link を外す＝tools/cta/wp7_wire.py --unwire）。
+   凍結面（J1118/J1133 の A/B・各波の判定面）には配線していない＝12/17 以降に --allow-frozen で配る。 */
+/* J1153①（K86・G）：本文16px・行間1.8・見出しは本文比 2.0/1.5/1.2 を満たす値・h2は本文色（アクセントはリンクとCTAだけ） */
+p,li{font-size:16px;line-height:1.8}
+h1{font-size:32px}
+@media(max-width:340px){h1{font-size:32px}}
+h2{font-size:24px;color:var(--text)}
+h3{font-size:1.2rem}
+.lead,.rulebox p,.note p{font-size:16px;line-height:1.8}
+/* J1153③ フッターのリンクは2列（1語だけ3行目に孤立しない） */
+@media(max-width:560px){footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}}
+/* J1237 T1/T3b：三線表（縦罫線は透明に＝幅は残すので列幅は変わらない）・数字は等幅 */
+table.cmp th,table.cmp td{border-left-color:transparent;border-right-color:transparent;font-variant-numeric:tabular-nums}
+table.cmp thead th{border-bottom:2px solid rgba(255,255,255,.28)}
+/* J848：リンク標的の幅（目次・関連リンクの並び）と二重 padding の解消 */
+.cta a{min-width:48px;justify-content:center}
+nav.toc a{min-width:48px}
+nav.toc li>a{padding:0}
