@@ -167,6 +167,58 @@ footer{font-size:14px}
 @keyframes fx-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
 @media (prefers-reduced-motion:reduce){.fx-skel{animation:none!important}}
 </style>
+<link rel="stylesheet" href="/mj-theme.css?v=20261212">
+<style id="j1398">
+/* ===== J1398（2026-12-12）いろは・実戦・点数と同じフェルト緑×象牙×朱へ。主ボタンは朱1色（青→朱）・面は平ら・今日の1問を1/2の高さにして問題を先に見せる（Lichess＝盤が最初の画面） ===== */
+:root{--bg:var(--mj-bg);--panel:var(--mj-card);--panel2:var(--mj-card2);--text:var(--mj-ink);--sub:var(--mj-soft);--accent:var(--mj-gold);--good:var(--mj-ok);--ok:#e8c473;--bad:var(--mj-ng)}
+body{background:var(--mj-bg)}
+h1{font-size:20px}
+.navlink{border-color:var(--mj-line-hi);color:var(--mj-gold);border-radius:12px;font-size:15px}
+select{background:var(--mj-card);border-color:var(--mj-line-hi);border-radius:12px;color:var(--mj-ink)}
+.chip,.dchip{background:var(--mj-card);border-radius:10px}
+.board{background:#1d5a3b;box-shadow:none;border-radius:14px}
+.prompt{color:#e9f3ea;font-size:15px}
+.prompt .shanten-tag{background:rgba(0,0,0,.28);font-size:14px}
+.tile{box-shadow:0 3px 0 #0c1f16,0 4px 6px rgba(0,0,0,.3)}
+.tile.sel{outline-color:var(--mj-gold)}
+.tile.picked{outline-color:var(--mj-gold)}
+.confirm{background:#0f3a26;color:#cfe8d6;border-radius:12px;min-height:56px}
+.confirm:disabled,.confirm[aria-disabled="true"]{box-shadow:none;transform:none}
+.confirm:not(:disabled):not([aria-disabled="true"]){background:var(--mj-red);color:#fff7ea;box-shadow:0 4px 0 var(--mj-red-edge)}
+.confirm:not(:disabled):not([aria-disabled="true"]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--mj-red-edge)}
+button{background:var(--mj-red);color:#fff7ea;border-radius:12px;font-size:16px;box-shadow:0 4px 0 var(--mj-red-edge)}
+button:hover{filter:none}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mj-red-edge)}
+button:disabled{box-shadow:none;transform:none}
+.btnrow button{min-height:52px}
+.btnrow .sub-btn,.chip-btn{background:var(--mj-card2);color:var(--mj-ink);border:1px solid var(--mj-line-hi);box-shadow:none}
+.btnrow .sub-btn:active{transform:none}
+.chip-btn{color:var(--mj-gold);border-color:var(--mj-line-hi)}
+.result{background:var(--mj-card);border-radius:14px}
+.explain{color:var(--mj-ink)}
+th{border-bottom-color:var(--mj-line-hi)} td{border-bottom-color:var(--mj-line)}
+tr.hl-mine td{background:rgba(224,189,116,.12)}
+.tag.mine{background:rgba(224,189,116,.18);color:var(--mj-gold)}
+.g-sub,.daily-note .g-sub{color:#f0a46a}
+.guide{border-top-color:var(--mj-line)}
+.guide p,.guide ol li,.guide dd{color:var(--mj-ink);opacity:.92}
+.guide .rel a{border-color:var(--mj-line-hi);color:var(--mj-gold);border-radius:12px}
+footer a{color:var(--mj-gold)}
+/* 今日の1問：題・連続日数を1行、説明は1〜2行、ボタンは主ボタン。2段に畳んで高さを約半分に */
+.daily{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;background:var(--mj-card);border:1px solid var(--mj-line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.daily-head{display:contents}
+.daily-title{grid-column:1;grid-row:1;font-size:17px}
+.daily-no{grid-column:1/-1;grid-row:2;font-size:14px;color:var(--mj-soft);margin-top:0}
+.daily-streak{grid-column:2;grid-row:1;margin:0;gap:6px;flex-wrap:nowrap}
+.dchip{padding:4px 10px;font-size:14px;background:var(--mj-card2)}
+.dchip b{font-size:15px}
+.daily-note{grid-column:1/-1;grid-row:3;margin:4px 0 0;font-size:14px;line-height:1.7;color:var(--mj-soft)}
+.daily-btn{grid-column:1/-1;grid-row:4;min-height:52px;margin-top:8px}
+.daily-btn[disabled]{background:var(--mj-card2);color:var(--mj-soft);box-shadow:none}
+.board.is-daily{outline-color:var(--mj-gold)}
+.board.is-review{outline-color:var(--mj-ok)}
+.stats{margin-bottom:10px}
+</style>
 </head>
 <body>
 <div class="wrap">

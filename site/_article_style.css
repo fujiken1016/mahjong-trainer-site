@@ -1,13 +1,13 @@
 /* 記事ページ共通スタイル（/_legal_style.css を読み込んだ後に使う） */
-h3{font-size:18px;margin:18px 0 4px;font-weight:700;line-height:1.4;color:var(--text)}
-.lead{font-size:14.5px;color:#dbe4ff}
-.muted{font-size:14px;line-height:1.6;color:var(--sub)}
-.rulebox{border:1px solid rgba(52,229,255,.28);background:rgba(52,229,255,.06);border-radius:12px;padding:12px 14px;margin:14px 0}
-.rulebox p{font-size:14px;color:#c6d2f0;line-height:1.85}
+h3{font-size:20px;margin:22px 0 6px;font-weight:700;line-height:1.4;color:var(--text)}
+.lead{font-size:16px;color:#e6dfc9}
+.muted{font-size:15px;line-height:1.6;color:var(--sub)}
+.rulebox{border:1px solid rgba(224,189,116,.28);background:rgba(224,189,116,.06);border-radius:12px;padding:12px 14px;margin:14px 0}
+.rulebox p{font-size:15px;color:#d9d3bd;line-height:1.85}
 .rulebox b{color:var(--cyan)}
 .note{border-left:3px solid var(--cyan);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0}
-.note p{font-size:14px}
-.cta{border:1px solid rgba(52,229,255,.3);background:rgba(52,229,255,.07);border-radius:12px;padding:14px 16px;margin:18px 0}
+.note p{font-size:15px}
+.cta{border:1px solid rgba(224,189,116,.3);background:rgba(224,189,116,.07);border-radius:12px;padding:14px 16px;margin:18px 0}
 .cta a{font-weight:700;display:inline-flex;align-items:center;min-height:48px}
 .hand{display:inline-block;font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;letter-spacing:.02em;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;margin:2px 0;word-break:break-all;max-width:100%}
 td .hand{white-space:nowrap;word-break:normal}

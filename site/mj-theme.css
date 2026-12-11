@@ -1,0 +1,31 @@
+/* 雀トレ共通テーマ（J1398・2026-12-12）— フェルト緑 × 象牙 × 朱。
+   いろは(/rules/)・何切る(/drill)・実戦(/)・点数(/score/) の4面で同じ色・同じボタンにそろえる。
+   手本の採寸（375px・2026-12-11/12）：Duolingo＝主ボタン1色＋下辺4pxの立体縁・角丸12・高さ50／Lichess＝盤は画面端いっぱい・面は平ら・主色1つ／
+   Monkeytype＝背景・補助・文字・主色の4トークンだけ／Wise＝入力欄72px・角丸12・ラベルは上・発光や影なし。
+   ＝色は「地の緑・象牙の文字・朱の主ボタン・金の見出し」の4つ。発光・グラデ・文字影は使わない。 */
+:root{
+  --mj-bg:#0c1f16;        /* フェルトの地 */
+  --mj-bg-deep:#091811;   /* 下部ナビ・入力欄の地 */
+  --mj-card:#143024;      /* カード面（地より一段明るい） */
+  --mj-card2:#1a3b2c;     /* 押せる面・選択肢 */
+  --mj-line:#27503b;      /* 罫線 */
+  --mj-line-hi:#3d6b53;   /* 強い罫線・枠 */
+  --mj-ink:#f0e8d4;       /* 象牙＝本文 */
+  --mj-soft:#a9c2b3;      /* 補助文字（地との比 7.4:1） */
+  --mj-gold:#e0bd74;      /* 見出し・リンク・ラベル（地との比 9.6:1） */
+  --mj-red:#b8402c;       /* 朱＝主ボタン（象牙文字との比 5.1:1） */
+  --mj-red-edge:#7d2618;  /* 主ボタンの下辺 */
+  --mj-ok:#8fe0a8;        /* 正解 */
+  --mj-ng:#ff9d8a;        /* 不正解（地との比 7.8:1） */
+  --mj-tap:48px;          /* タップ標的の下限 */
+  --mj-choice:60px;       /* クイズ選択肢の下限（K86） */
+}
+@media (prefers-reduced-motion:no-preference){
+  .mj-press{transition:transform .08s ease-out,box-shadow .08s ease-out}
+}
+/* 主ボタン（ボタンプレス＝押した瞬間に 3px 沈む・0.08秒） */
+.mj-primary{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;border:0;border-radius:12px;
+  background:var(--mj-red);color:#fff7ea;font:inherit;font-weight:700;font-size:17px;letter-spacing:.04em;cursor:pointer;
+  box-shadow:0 4px 0 var(--mj-red-edge);text-decoration:none}
+.mj-primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mj-red-edge)}
+.mj-primary:focus-visible{outline:2px solid var(--mj-gold);outline-offset:3px}

@@ -618,9 +618,9 @@ function renderTable() {
       const tsuTxt = t ? (tblOya ? fmt(t.all) + "∀" : fmt(t.ko) + "/" + fmt(t.oya)) : "";
       let inner;
       if (okRon) {
-        inner = `<span class="ron">${fmt(ron(han, fu, tblOya))}</span><br><span class="tsu">${tsuTxt || "　"}</span>`;
+        inner = `<span class="ron">${fmt(ron(han, fu, tblOya))}</span><br><small class="tsu">${tsuTxt || "　"}</small>`;
       } else {
-        inner = `<span class="only">ツモのみ</span><span class="ron" style="font-size:12px">${tsuTxt}</span>`;
+        inner = `<small class="only">ツモのみ</small><small class="ron tzo">${tsuTxt}</small>`;
       }
       return `<td${lim ? ' class="mangan"' : ""} data-han="${han}" data-fu="${fu}"><button class="cell">${inner}</button></td>`;
     }).join("");
@@ -832,7 +832,7 @@ function renderFu() {
       }
       if (!okT) return "<td><span class='dash'>—</span></td>";
       const t = tsumo(h, r.fin, oya);
-      return `<td style="font-size:10.5px">${oya ? fmt(t.all) + "∀" : fmt(t.ko) + "/" + fmt(t.oya)}</td>`;
+      return `<td class="tz">${oya ? fmt(t.all) + "∀" : fmt(t.ko) + "/<br>" + fmt(t.oya)}</td>`;
     }).join("");
     return `<tr><th scope="row" class="rh">${heads[key]}</th>${tds}</tr>`;
   }).join("");
@@ -919,5 +919,68 @@ button[style*="font-size:12px"]{font-size:13px!important}
   window.fx = { toast: toast, shake: shake };
 })();
 </script>
+<style id="j1398">
+/* ===== J1398（2026-12-12）文字は 14px 未満を無くす（表の副数値・注記だけ <small> で 13px）・標的 48px・標的の間隔 8px・表の数字が割れる不具合を直す ===== */
+.kiriage{font-size:14px;min-height:48px;padding:6px 4px;gap:8px}
+.kiriage .sw{width:48px;height:28px;border-radius:14px}
+.kiriage .sw::after{top:3px;left:3px;width:20px;height:20px}
+.kiriage.on .sw::after{transform:translateX(20px)}
+thead th{font-size:14px}
+th.fu{width:46px;font-size:14px}
+th.fu small{font-size:13px;line-height:1.25}
+td button.cell{padding:5px 0}
+.ron{font-size:15px;font-weight:700;letter-spacing:-.01em}
+small.tsu{font-size:13px;color:#a9c2b3;letter-spacing:-.02em}
+small.only{font-size:13px;color:#a9c2b3;line-height:1.2;display:block}
+small.tzo{font-size:13px;display:block;font-weight:500;letter-spacing:-.03em}
+nav button{font-size:14px}
+header h1 .dot{color:#ff9d8a}
+.note span[style]{color:#ff9d8a!important}
+.aff h2{font-size:24px;margin-top:14px}
+.step button{min-height:48px;width:48px}
+.seg button[style*="font-size"]{font-size:14px!important;min-height:48px}
+#fuWait button{font-size:14px!important;letter-spacing:0;min-height:48px}
+#fuWait{gap:8px}
+.mrow{gap:4px;margin-top:8px}
+.mrow .mno{font-size:14px;width:14px}
+.mrow .seg{gap:0}
+.mrow .seg button{min-width:48px;padding:0 2px;font-size:14px}
+.mrow .yao{min-width:48px;min-height:48px;padding:0 4px}
+.aff .links a{text-wrap:balance}
+
+.dash{color:#7c9a89;font-size:14px}
+.mangan .ron{color:#ff9d8a}
+.limits .han{font-size:14px;width:56px;color:#a9c2b3}
+.limits .pts{text-align:right;line-height:1.35}
+.limits .pts small{display:block;margin:0;font-size:13px;color:#a9c2b3}
+.detail .t{font-size:14px}
+.detail .v .s{font-size:14px;color:#a9c2b3}
+.note{font-size:14px;color:#a9c2b3;line-height:1.75}
+.lbl{font-size:14px;letter-spacing:.02em;color:#a9c2b3}
+.chips{gap:8px}
+.chips button,.chips.small button{min-height:48px}
+.chips.small button{font-size:14px}
+.step .val{font-size:14px}
+.step .val small{font-size:13px;color:#a9c2b3}
+.result .head{font-size:14px;letter-spacing:.06em}
+.result .name{font-size:14px}
+.result .pay{font-size:14px;color:#a9c2b3}
+.mrow .mno{font-size:14px;width:18px;color:#a9c2b3}
+.mrow .seg button{font-size:14px;min-height:48px}
+.mrow .yao{font-size:14px;min-height:48px}
+.mrow{gap:8px}
+.fuout .sum .raw{font-size:14px;color:#a9c2b3}
+.fuout .items{font-size:14px;color:#a9c2b3}
+.fuout th,.fuout td{font-size:14px}
+.fuout thead th{font-size:14px;color:#a9c2b3}
+.fuout th.rh{font-size:14px;width:56px}
+.fuout td.tz{font-size:14px;line-height:1.35;white-space:nowrap;padding:4px 0}
+.aff .pr{font-size:14px;color:#a9c2b3;letter-spacing:0}
+.aff .item .tx b{font-size:15px}
+.aff .item .tx small{font-size:13px;color:#a9c2b3}
+.aff .item a{font-size:15px;min-height:48px;padding:0 14px;border-radius:12px;background:#b8402c;box-shadow:0 3px 0 #7d2618}
+.aff .item a:active{transform:translateY(2px);box-shadow:0 1px 0 #7d2618}
+.aff .links a{font-size:15px;display:flex;align-items:center;min-height:48px}
+</style>
 </body>
 </html>

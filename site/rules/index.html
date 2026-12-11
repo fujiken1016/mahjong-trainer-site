@@ -260,6 +260,135 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
 })();
 </script>
 
+<link rel="stylesheet" href="/mj-theme.css?v=20261212">
+<style id="j1398">
+/* ===== J1398（2026-12-12）フェルト緑×象牙×朱にそろえる。発光・グラデ・文字影を全部やめ、主ボタンは朱1色（Duolingo/Wise/Monkeytypeは主色1つ・発光0） ===== */
+:root{
+  --bg:var(--mj-bg); --bg2:var(--mj-bg); --surface:var(--mj-card); --surface2:var(--mj-card2);
+  --ink:var(--mj-ink); --ink-soft:var(--mj-soft); --line:var(--mj-line); --line-hi:var(--mj-line-hi);
+  --cyan:var(--mj-gold); --magenta:var(--mj-gold); --green:var(--mj-ok); --red:var(--mj-ng); --amber:#e8c473;
+  --grad:linear-gradient(var(--mj-red),var(--mj-red));
+  --glow-cyan:0 0 0 0 transparent; --glow-mag:0 0 0 0 transparent; --glow-green:0 0 0 0 transparent;
+  --tile-face:#1a3b2c; --tile-edge:var(--mj-line-hi);
+  --accent:var(--mj-gold); --good:var(--mj-ok); --bad:var(--mj-ng);
+}
+*{text-shadow:none!important}
+body{background:var(--mj-bg)!important;background-attachment:scroll!important;font-size:16px;line-height:1.8}
+::selection{background:rgba(224,189,116,.35)}
+/* ヘッダーは題字だけ（固定しない）。操作は画面下の固定ナビ1本に集約＝親指の届く位置（K86） */
+header.app{position:static;background:none;border:0;box-shadow:none}
+.head-in{padding:16px 16px 0}
+.brand h1{font-size:22px;letter-spacing:.06em;color:var(--mj-ink)}
+.brand .sub{font-size:14px;letter-spacing:0;color:var(--mj-soft)}
+.wrap{padding-bottom:104px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;
+  background:var(--mj-bg-deep);border-top:1px solid var(--mj-line);padding:0 0 env(safe-area-inset-bottom)}
+nav.tabs button{min-height:56px;padding:8px 2px;font-size:14px;font-weight:700;letter-spacing:0;line-height:1.3;white-space:normal;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mj-soft)}
+nav.tabs button::after{left:22%;right:22%;top:0;bottom:auto;height:3px;border-radius:0 0 3px 3px;background:var(--mj-red);box-shadow:none}
+nav.tabs button[aria-selected="true"]{color:var(--mj-ink)}
+nav.tabs button[aria-selected="true"]::after{box-shadow:none}
+section.screen{padding-top:12px}
+/* 面は平ら：影・グラデなし、罫線1本で区切る */
+.card,.lesson-list button,.mode-grid button,details,.shop-card{background:var(--mj-card)!important;box-shadow:none!important;border-color:var(--mj-line)}
+.card{border-radius:12px;padding:14px 18px 18px;margin:14px 0}
+.card h3{font-size:19px;line-height:1.45;color:var(--mj-gold);letter-spacing:.02em}
+.card h3.ct{font-size:21px;color:var(--mj-ink);margin:6px 0 6px}
+.eyebrow{font-size:14px;letter-spacing:.04em;color:var(--mj-gold);font-weight:700}
+.note,.explain{background:rgba(224,189,116,.08);border-color:rgba(224,189,116,.22);border-left-color:var(--mj-gold);color:var(--mj-ink);font-size:15px}
+.warn{background:rgba(255,157,138,.08);border-color:rgba(255,157,138,.28);border-left-color:var(--mj-ng)}
+.muted,.stat,.hint-list,.tbl,details .body,.shop-why{font-size:15px}
+.lnum,.ldone,.pill{text-shadow:none}
+.lnum{color:var(--mj-gold)}
+.ldone{color:var(--mj-ok)}
+.ltitle{font-size:16px}
+.tile{box-shadow:0 3px 0 #0c1f16,0 4px 8px rgba(0,0,0,.35)}
+.tile.hi{border-color:var(--mj-gold);box-shadow:0 0 0 2px var(--mj-gold),0 3px 0 rgba(0,0,0,.45)}
+.tile-btn:hover{transform:none}
+.tile-btn:active{transform:translateY(-4px)}
+/* ボタン：押せる面は朱1色（主）／面＋罫線（副）。48px以上・主は52px */
+.btn{min-height:48px;padding:10px 20px;font-size:16px;border-radius:12px;background:var(--mj-card2);border:1px solid var(--mj-line-hi);box-shadow:none}
+.btn:hover{border-color:var(--mj-gold);box-shadow:none}
+.btn.primary{min-height:52px;background:var(--mj-red);border:0;color:#fff7ea;letter-spacing:.04em;box-shadow:0 4px 0 var(--mj-red-edge)}
+.btn.primary:hover{transform:none;box-shadow:0 4px 0 var(--mj-red-edge)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mj-red-edge)}
+.btn.ghost{background:none;border-color:var(--mj-line-hi)}
+.btn:disabled{opacity:.4;box-shadow:none}
+.btn.primary:disabled{box-shadow:none;transform:none}
+.btn-row{gap:12px}
+.pill{font-size:14px;border-color:var(--mj-gold);color:var(--mj-gold);background:none;box-shadow:none}
+.pill.hot{border-color:var(--mj-red);color:#ffb7a8;background:rgba(184,64,44,.18);box-shadow:none}
+/* クイズの選択肢は60px以上（K86） */
+.choices{gap:10px}
+.choices button{min-height:var(--mj-choice);padding:14px 16px;font-size:16px;border-radius:12px;background:var(--mj-card2);border-color:var(--mj-line-hi);box-shadow:none!important;display:flex;align-items:center}
+.choices button:hover:not(:disabled){border-color:var(--mj-gold);box-shadow:none}
+.choices button.correct{border-color:var(--mj-ok);background:rgba(143,224,168,.12);box-shadow:none}
+.choices button.wrong{border-color:var(--mj-ng);background:rgba(255,157,138,.08);opacity:.8}
+.result-ok{color:var(--mj-ok)} .result-ng{color:var(--mj-ng)}
+.score-big{color:var(--mj-gold)}
+.lesson-list{gap:10px}
+.lesson-list button{min-height:var(--mj-choice);padding:12px 16px;border-radius:12px}
+.lesson-list button:hover,.mode-grid button:hover,.shop-article:hover{transform:none;box-shadow:none;border-color:var(--mj-gold)}
+.progressbar{height:10px;border-radius:5px;background:#0a1912}
+.progressbar>div{background:var(--mj-gold);box-shadow:none}
+.overlay-win{background:var(--mj-card);border:2px solid var(--mj-gold);box-shadow:none;border-radius:12px}
+.yaku-line{font-size:16px;border-bottom-color:var(--mj-line-hi)}
+.tbl th{color:var(--mj-gold)}
+details summary{font-size:16px;min-height:48px;display:flex;align-items:center}
+details summary::before{color:var(--mj-gold)}
+details .body{color:var(--mj-soft)}
+.check{font-size:16px;position:relative;align-items:center;min-height:56px;padding:8px 0}
+.check input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:1;cursor:pointer}
+.check span{position:relative;padding-left:38px}
+.check span::before{content:"";position:absolute;left:0;top:.12em;width:24px;height:24px;border:2px solid var(--mj-line-hi);border-radius:7px;background:var(--mj-bg-deep)}
+.check input:checked+span::before{background:var(--mj-red);border-color:var(--mj-red)}
+.check input:checked+span::after{content:"";position:absolute;left:8px;top:calc(.12em + 3px);width:7px;height:13px;border:solid #fff7ea;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.check input:focus-visible+span::before{outline:2px solid var(--mj-gold);outline-offset:2px}
+.check span,details summary,details .body,.ltitle,.muted{text-wrap:pretty}
+.shop-btn{min-height:48px}
+.shop-btn.rakuten{background:var(--mj-red);box-shadow:0 3px 0 var(--mj-red-edge);color:#fff7ea}
+.shop-btn.amazon{background:#e8c473;box-shadow:0 3px 0 #9b7a2c;color:#1a1206}
+.shop-btn.rakuten:hover,.shop-btn.amazon:hover{box-shadow:0 3px 0 var(--mj-red-edge)}
+.shop-btn:active{transform:translateY(2px)}
+.shop-inline{background:rgba(224,189,116,.06);border-color:var(--mj-line-hi)}
+.shop-inline a.si-go{border-color:var(--mj-gold);color:var(--mj-gold)}
+.shop-inline a.si-go:hover,.shop-article:hover{box-shadow:none}
+.shop-article{border-color:var(--mj-line-hi);font-size:15px;line-height:1.7}
+.shop-article b{color:var(--mj-gold)}
+.shop-for{color:var(--mj-gold);border-left-color:var(--mj-gold)}
+/* ホーム：最初の画面に主ボタン（Duolingoの「スタート」と同じ位置づけ） */
+.home-hero{padding:20px 0 6px}
+.home-hero h2{font-size:28px;line-height:1.35;margin:14px 0 8px}
+section.screen h2[style]{font-size:24px!important;line-height:1.4;margin:10px 0 6px}
+section.screen h2[style]+.card{margin-top:8px}
+.card p{margin:1em 0}
+.home-cta{display:flex;margin:16px 0 4px}
+.home-cta .btn.primary{width:100%;font-size:18px}
+.mode-grid{gap:10px}
+.mode-grid button{border-radius:12px;padding:14px 16px}
+.mode-grid .mt{font-size:16px}
+.mode-grid .md{font-size:14px;line-height:1.6}
+/* 更新日は2つの塊で折る（「最終更新：」だけ行末に取り残さない） */
+.page-updated span{display:inline-block;white-space:nowrap;margin:0 8px}
+footer a{color:var(--mj-soft)!important}
+footer{opacity:1!important;color:var(--mj-soft);border-top-color:var(--mj-line)!important}
+.ltitle b{display:block;font-size:17px;line-height:1.5}
+.ldesc{display:block;font-size:14px;color:var(--mj-soft);line-height:1.6;margin-top:2px}
+#lesson-nav .btn,#demo-next,#demo-prev{flex:1 1 140px}
+@media (max-width:430px){ .mode-grid{grid-template-columns:1fr} }
+@media (min-width:760px){
+  .home-cta .btn.primary{width:auto;min-width:320px}
+  nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--mj-line);max-width:720px;margin:0 auto;grid-template-columns:repeat(5,auto);justify-content:start;background:var(--mj-bg)}
+  nav.tabs button{padding:8px 18px;min-height:52px}
+  nav.tabs button::after{top:auto;bottom:0;border-radius:3px 3px 0 0}
+  .wrap{padding-bottom:60px}
+}
+
+section.screen h2[style]+*{margin-top:8px}
+.card h3:not(.ct){font-size:19px;margin:22px 0 8px}
+.card h3:not(.ct):first-child{margin-top:0}
+.shop-for{text-wrap:balance}
+</style>
+
 <header class="app"><div class="head-in">
   <div class="brand"><h1>麻雀のいろは</h1><span class="sub">ゼロから対人デビューまで</span></div>
   <nav class="tabs" role="tablist">
@@ -267,7 +396,7 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
     <button role="tab" data-tab="learn" aria-selected="false">まなぶ</button>
     <button role="tab" data-tab="demo" aria-selected="false">みる</button>
     <button role="tab" data-tab="practice" aria-selected="false">れんしゅう</button>
-    <button role="tab" data-tab="debut" aria-selected="false">デビュー準備</button>
+    <button role="tab" data-tab="debut" aria-selected="false" aria-label="デビュー準備">デビュー</button>
   </nav>
 </div></header>
 
@@ -279,9 +408,10 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
     <div class="eyebrow">はじめてでも、だいじょうぶ</div>
     <h2>麻雀を、いちばんやさしい順番で。</h2>
     <p class="muted">ルールを覚えて、動きを見て、ひとりで練習して、友だちと卓を囲む。その順番をこのページひとつでご案内します。</p>
+    <div class="home-cta"><button class="btn primary" id="home-cta" type="button">第1課をはじめる</button></div>
   </div>
   <div class="card">
-    <h2>あなたの進み具合</h2>
+    <h3 class="ct">あなたの進み具合</h3>
     <div class="progressbar"><div id="home-progress"></div></div>
     <p class="muted" id="home-progress-text"></p>
   </div>
@@ -293,7 +423,7 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
   </div>
   <div class="note">おすすめの進み方：「まなぶ」を1〜5課 → 「みる」でデモ → 残りの課 → 「れんしゅう」→ チェックリストが全部つけば対人デビュー！</div>
   <div class="card">
-    <h2>読んで補う（記事）</h2>
+    <h3 class="ct">読んで補う（記事）</h3>
     <p class="muted">レッスンで足りない部分は、テーマごとの記事にまとめています。</p>
     <a class="shop-article" href="/articles/mahjong-yaku-beginner"><b>▶ 最初に覚える5役</b><br>約40種類の役のうち、実戦で使うのはごく一部。成立条件と覚える順番つき。</a>
     <a class="shop-article" href="/articles/mahjong-what-to-discard"><b>▶ 何を切るか迷ったときの基本方針</b><br>孤立牌の切り順・5ブロック・受け入れ枚数。練習問題3問つき。</a>
@@ -348,13 +478,13 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
     <div class="eyebrow">れんしゅう</div>
     <h2 style="font-size:20px">手を動かして覚える</h2>
     <div class="lesson-list">
-      <button data-practice="solo"><span class="lnum">実 戦</span><span class="ltitle"><b>一人麻雀</b>　ツモって切ってアガリを目指す。シャンテン表示＆ヒントつき</span></button>
-      <button data-practice="qtile"><span class="lnum">クイズ</span><span class="ltitle"><b>牌フラッシュ</b>　この牌の名前は？（全10問）</span><span class="ldone" id="best-qtile"></span></button>
-      <button data-practice="qwait"><span class="lnum">クイズ</span><span class="ltitle"><b>何待ちクイズ</b>　テンパイ形の待ちを当てる（全8問）</span><span class="ldone" id="best-qwait"></span></button>
-      <button data-practice="qcut"><span class="lnum">クイズ</span><span class="ltitle"><b>何切るクイズ</b>　いらない牌はどれ？（全6問）</span><span class="ldone" id="best-qcut"></span></button>
-      <button data-practice="qyaku"><span class="lnum">クイズ</span><span class="ltitle"><b>役当てクイズ</b>　このアガリの役は？（全6問）</span><span class="ldone" id="best-qyaku"></span></button>
+      <button data-practice="solo"><span class="lnum">実 戦</span><span class="ltitle"><b>一人麻雀</b><span class="ldesc">ツモって切ってアガリを目指す。シャンテン表示＆ヒントつき</span></span></button>
+      <button data-practice="qtile"><span class="lnum">クイズ</span><span class="ltitle"><b>牌フラッシュ</b><span class="ldesc">この牌の名前は？（全10問）</span></span><span class="ldone" id="best-qtile"></span></button>
+      <button data-practice="qwait"><span class="lnum">クイズ</span><span class="ltitle"><b>何待ちクイズ</b><span class="ldesc">テンパイ形の待ちを当てる（全8問）</span></span><span class="ldone" id="best-qwait"></span></button>
+      <button data-practice="qcut"><span class="lnum">クイズ</span><span class="ltitle"><b>何切るクイズ</b><span class="ldesc">いらない牌はどれ？（全6問）</span></span><span class="ldone" id="best-qcut"></span></button>
+      <button data-practice="qyaku"><span class="lnum">クイズ</span><span class="ltitle"><b>役当てクイズ</b><span class="ldesc">このアガリの役は？（全6問）</span></span><span class="ldone" id="best-qyaku"></span></button>
     </div>
-    <h3 style="font-size:16px;margin:22px 0 4px">何待ちクイズの遊び方（51秒）</h3>
+    <h3 style="font-size:19px;margin:22px 0 8px">何待ちクイズの遊び方（51秒）</h3>
     <video controls preload="none" playsinline poster="video/mj-nanimachi/poster.jpg" width="360" height="640" style="display:block;width:100%;max-width:360px;height:auto;margin:8px auto 8px;border-radius:12px" aria-label="何待ちクイズを4問解く実画面の録画（51秒・BGMつき）"><source src="video/mj-nanimachi/mj-nanimachi.mp4" type="video/mp4"></video>
     <p style="font-size:15px">4問を実際に解いた画面です。2問目はわざと外して、解説が出るところまで映しています。音声はありません。</p>
   </div>
@@ -370,14 +500,14 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
   <h2 style="font-size:20px">卓を囲む日のために</h2>
 
   <div class="card">
-    <h2>デビュー前チェックリスト</h2>
+    <h3 class="ct">デビュー前チェックリスト</h3>
     <p class="muted">全部にチェックがつけば、もう打てます。あやしい項目はレッスンへ戻ってOK。</p>
     <div id="checklist"></div>
     <p class="muted" id="checklist-status"></p>
   </div>
 
   <div class="card">
-    <h2>声に出すことば（発声）</h2>
+    <h3 class="ct">声に出すことば（発声）</h3>
     <p>対人麻雀では、次の6つは<b>必ず声に出して</b>宣言します。黙ってやるとトラブルのもと。</p>
     <div class="scroll-x"><table class="tbl">
       <tr><th scope="col">ことば</th><th scope="col">いつ言う？</th></tr>
@@ -391,7 +521,7 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
   </div>
 
   <div class="card">
-    <h2>当日の流れとマナー</h2>
+    <h3 class="ct">当日の流れとマナー</h3>
     <h3>ゲーム前</h3>
     <p>席と親はサイコロなどで決めます（お店や自動卓なら案内どおりでOK）。「半荘（ハンチャン）＝東場4局＋南場4局」が一般的な1ゲームです。</p>
     <h3>打っている間のマナー</h3>
@@ -407,23 +537,23 @@ footer nav>span[aria-hidden]{display:none}footer nav{gap:0 10px!important}
   </div>
 
   <div class="card">
-    <h2>おすすめ入門グッズ</h2>
+    <h3 class="ct">おすすめ入門グッズ</h3>
     <p class="muted">このサイトを一周した人が「次に買うと役に立つもの」だけを選びました。全部そろえる必要はありません。</p>
     <div id="shop-debut"></div>
     <a class="shop-article" href="/articles/mahjong-beginner-books"><b>▶ 本の選び方をもっと詳しく</b><br>初心者におすすめの本の選び方【2026年版】— 段階別に、何を何冊買えばいいかを解説しています。</a>
   </div>
 
   <div class="card">
-    <h2>用語集</h2>
+    <h3 class="ct">用語集</h3>
     <p class="muted">聞いたことのない言葉が出たら、ここで引いてください。</p>
     <div id="glossary"></div>
   </div>
 </section>
 
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-02">2026年8月2日</time>　最終更新：<time datetime="2026-08-13">2026年8月13日</time></p>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center"><span>公開：<time datetime="2026-08-02">2026年8月2日</time></span><span>最終更新：<time datetime="2026-08-13">2026年8月13日</time></span></p>
 <footer style="max-width:760px;margin:32px auto 24px;padding:16px 12px;border-top:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.85;text-align:center;opacity:.75">
   <p style="margin:0 0 8px">「麻雀のいろは」は<a href="/" style="color:inherit;text-decoration:underline;text-underline-offset:2px">雀トレ</a>（毎日ラボ）の初心者向け学習コンテンツです。麻雀のルールを学ぶための無料の学習ツールで、現金・賭け金は一切扱いません。</p>
-  <nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px"><a href="/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">🀄 雀トレ</a><a href="/drill" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">何切るドリル</a><a href="/articles/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">記事一覧</a><a href="/privacy" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">プライバシーポリシー</a><a href="/disclaimer" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">免責事項</a><a href="/about" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">運営者情報</a><a href="/contact" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">お問い合わせ</a></nav>
+  <nav style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 10px"><a href="/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">雀トレ</a><a href="/drill" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">何切るドリル</a><a href="/articles/" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">記事一覧</a><a href="/privacy" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">プライバシーポリシー</a><a href="/disclaimer" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">免責事項</a><a href="/about" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">運営者情報</a><a href="/contact" style="display:inline-flex;align-items:center;min-height:48px;padding:0 6px;color:inherit;text-decoration:underline;text-underline-offset:2px">お問い合わせ</a></nav>
 </footer>
 
 </div>
@@ -440,6 +570,7 @@ function tIdx(code){ // '5m' -> 4, '1z'..'7z'
   if(s==="m")return n-1; if(s==="p")return 8+n; if(s==="s")return 17+n; return 26+n;
 }
 function tCode(i){ if(i<9)return (i+1)+"m"; if(i<18)return (i-8)+"p"; if(i<27)return (i-17)+"s"; return (i-26)+"z"; }
+function tShort(i){ if(i<9)return (i+1)+"萬"; if(i<18)return (i-8)+"筒"; if(i<27)return (i-17)+"索"; return HONOR_NAME[i-27]; }
 function tName(i){ if(i<9)return "萬子（マンズ）の"+(i+1); if(i<18)return "筒子（ピンズ）の"+(i-8); if(i<27)return "索子（ソーズ）の"+(i-17); return HONOR_NAME[i-27]; }
 /* --- 牌面：標準の牌＝FluffyStuff/riichi-mahjong-tiles（CC0）。/img/tiles/ に同梱（雀トレ本体・記事と同じ1セット） --- */
 function tileSVG(i){
@@ -585,6 +716,7 @@ function showTab(name){
 }
 $all("nav.tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 $all("[data-goto]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.goto)));
+$("#home-cta").addEventListener("click",function(){ const id=+this.dataset.lesson; if(id){ showTab("learn"); openLesson(id); } else showTab("practice"); });
 
 /* ================= lessons data ================= */
 const LESSONS=[
@@ -737,6 +869,8 @@ function renderHome(){
   const done=Object.keys(lessonDone()).length;
   const pct=Math.round(done/LESSONS.length*100);
   $("#home-progress").style.width=pct+"%";
+  const nx=LESSONS.find(L=>!lessonDone()[L.id]), cta=$("#home-cta");
+  if(cta){ if(nx){ cta.textContent=done===0?"第1課をはじめる":"続きから：第"+nx.id+"課"; cta.dataset.lesson=nx.id; } else { cta.textContent="れんしゅうに進む"; cta.dataset.lesson=""; } }
   $("#home-progress-text").textContent= done===0?"レッスン未着手。まずは「まなぶ」の第1課からどうぞ。":"レッスン "+done+" / "+LESSONS.length+" 課クリア"+(done===LESSONS.length?" — 全課修了！れんしゅうとデビュー準備へ！":"");
 }
 function renderLessonIndex(){
@@ -750,8 +884,8 @@ function openLesson(id){
   const L=LESSONS.find(x=>x.id===id);
   $("#learn-index").style.display="none"; $("#lesson-view").style.display="";
   let html='<div class="eyebrow">第'+L.id+'課</div><h2 style="font-size:20px">'+L.title+'</h2>';
-  L.cards.forEach(c=>{ html+='<div class="card"><h2>'+c.h+'</h2>'+c.b+'</div>'; });
-  html+='<div class="card"><h2>小テスト</h2><p>'+L.quiz.q+'</p><div class="choices" id="lq"></div><div class="explain" id="lq-ex"></div></div>';
+  L.cards.forEach(c=>{ html+='<div class="card"><h3 class="ct">'+c.h+'</h3>'+c.b+'</div>'; });
+  html+='<div class="card"><h3 class="ct">小テスト</h3><p>'+L.quiz.q+'</p><div class="choices" id="lq"></div><div class="explain" id="lq-ex"></div></div>';
   $("#lesson-body").innerHTML=html;
   const box=$("#lq");
   const order=L.quiz.choices.map((c,i)=>i);
@@ -1079,7 +1213,7 @@ function startQuiz(kind){
     }else if(kind==="qwait"){
       const hand=parseTiles(p);
       const ws=waitsOf(hand);
-      const ansText=ws.map(t=>tName(t)).join(" と ");
+      const ansText=ws.map(t=>tShort(t)).join(" と "), ansLong=ws.map(t=>tName(t)).join(" と ");
       qhtml='<p>このテンパイ、<b>何待ち</b>？</p><div class="tiles tiles-scroll">'+sortT(hand).map(t=>tileHTML(t)).join("")+"</div>";
       const cands=new Set([ansText]);
       choices=[ansText]; ansIdx=0;
@@ -1090,10 +1224,10 @@ function startQuiz(kind){
           if(t<27){ const s=Math.floor(t/9); f=Math.min(s*9+8,Math.max(s*9,f)); }else f=27+Math.floor(Math.random()*7);
           return f;
         });
-        const txt=[...new Set(fake)].map(t=>tName(t)).join(" と ");
+        const txt=[...new Set(fake)].map(t=>tShort(t)).join(" と ");
         if(!cands.has(txt)){cands.add(txt);choices.push(txt);}
       }
-      explain="正解は「"+ansText+"」待ち。完成に必要な牌を探すときは「あと1枚でどのグループが完成する？」と考えます。";
+      explain="正解は「"+ansLong+"」待ち。完成に必要な牌を探すときは「あと1枚でどのグループが完成する？」と考えます。";
     }else if(kind==="qcut"){
       const hand=parseTiles(p.hand);
       // engine best discard
@@ -1112,7 +1246,7 @@ function startQuiz(kind){
       choices=p.choices.slice(); ansIdx=p.a; explain=p.ex;
     }
     const order=choices.map((c,i)=>i); shuffle(order);
-    $("#practice-body").innerHTML='<div class="eyebrow">'+titles[kind]+'</div><h2 style="font-size:20px">第'+(state.i+1)+'問 <span class="muted" style="font-size:13px">/ 全'+total+'問　正解 '+state.score+'</span></h2><div class="card">'+qhtml+'<div class="choices" id="qz"></div><div class="explain" id="qz-ex"></div><div class="btn-row" id="qz-nav"></div></div>';
+    $("#practice-body").innerHTML='<div class="eyebrow">'+titles[kind]+'</div><h2 style="font-size:20px">第'+(state.i+1)+'問 <span class="muted" style="font-size:14px">/ 全'+total+'問　正解 '+state.score+'</span></h2><div class="card">'+qhtml+'<div class="choices" id="qz"></div><div class="explain" id="qz-ex"></div><div class="btn-row" id="qz-nav"></div></div>';
     const box=$("#qz");
     order.forEach(i=>{
       const b=document.createElement("button"); b.textContent=choices[i];
@@ -1136,7 +1270,7 @@ function startQuiz(kind){
     store.patch(d=>{ d.best=d.best||{}; if(!(d.best[kind]>=state.score))d.best[kind]=state.score; });
     const rate=state.score/total;
     const msg=rate===1?"全問正解！おみごと！":rate>=0.7?"いい調子！まちがえた所だけ復習しましょう。":"レッスンに戻って復習してから、もう一度どうぞ。";
-    $("#practice-body").innerHTML='<div class="card" style="text-align:center"><h2>'+titles[kind]+' 結果</h2><p class="score-big"><b>'+state.score+'</b> / '+total+'</p><p>'+msg+'</p><div class="btn-row" style="justify-content:center"><button class="btn primary" id="qz-retry">もう一度</button><button class="btn" id="qz-back">れんしゅう一覧へ</button></div></div>';
+    $("#practice-body").innerHTML='<div class="card" style="text-align:center"><h3 class="ct">'+titles[kind]+' 結果</h3><p class="score-big"><b>'+state.score+'</b> / '+total+'</p><p>'+msg+'</p><div class="btn-row" style="justify-content:center"><button class="btn primary" id="qz-retry">もう一度</button><button class="btn" id="qz-back">れんしゅう一覧へ</button></div></div>';
     $("#qz-retry").addEventListener("click",()=>startQuiz(kind));
     $("#qz-back").addEventListener("click",renderPracticeIndex);
   }

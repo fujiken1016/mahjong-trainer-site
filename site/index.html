@@ -90,7 +90,7 @@ time{white-space:nowrap}
     border-radius:16px;border:4px solid #5a4a2e;
     box-shadow:inset 0 0 90px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,213,74,.18), 0 14px 40px rgba(0,0,0,.5)}
   .centerbox{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:196px;height:172px;
-    background:#12172b;border-radius:16px;border:2px solid rgba(255,205,90,.45);
+    background:#0e2418;border-radius:16px;border:2px solid rgba(255,205,90,.45);
     box-shadow:0 6px 24px rgba(0,0,0,.55), 0 0 18px rgba(255,205,90,.12);
     display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 6px;gap:1px}
   .cb-kyoku{font-size:17px;font-weight:700;font-style:italic;line-height:1.2;
@@ -116,7 +116,7 @@ time{white-space:nowrap}
   .meldrow{display:flex;gap:6px}
   .meld{display:flex;gap:1px}
 
-  .pchip{position:absolute;display:flex;align-items:center;gap:7px;background:rgba(8,12,38,.78);
+  .pchip{position:absolute;display:flex;align-items:center;gap:7px;background:rgba(9,24,17,.78);
     border:1.5px solid var(--panel-bd);border-radius:12px;padding:5px 10px;z-index:5}
   .pchip.turn{border-color:var(--cyan);animation:glowPulse 1.4s ease-in-out infinite}
   @keyframes glowPulse{0%,100%{box-shadow:0 0 6px rgba(52,229,255,.25)}50%{box-shadow:0 0 18px rgba(52,229,255,.6)}}
@@ -172,7 +172,7 @@ time{white-space:nowrap}
 
   /* ===== フィードバック（卓上オーバーレイ） ===== */
   .fb{position:absolute;bottom:8px;left:10px;width:min(62%,540px);z-index:6;
-    background:rgba(8,12,38,.85);border:1px solid var(--panel-bd);border-radius:12px;padding:6px 10px;
+    background:rgba(9,24,17,.85);border:1px solid var(--panel-bd);border-radius:12px;padding:6px 10px;
     display:flex;flex-direction:column;gap:6px;max-height:126px;overflow-y:auto}
   .fb-item{display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.05);padding-bottom:4px}
   .fb-item:last-child{border-bottom:none;padding-bottom:0}
@@ -188,7 +188,7 @@ time{white-space:nowrap}
 
   /* ===== 判定トースト ===== */
   .grade-toast{position:fixed;left:50%;bottom:30%;transform:translateX(-50%);z-index:80;pointer-events:none;
-    display:flex;align-items:center;gap:12px;background:rgba(8,12,38,.92);border:1.5px solid var(--panel-bd);
+    display:flex;align-items:center;gap:12px;background:rgba(9,24,17,.92);border:1.5px solid var(--panel-bd);
     border-radius:18px;padding:12px 26px;box-shadow:0 12px 40px rgba(0,0,0,.55);
     animation:toastIn 1.6s ease forwards;white-space:nowrap}
   .grade-toast .tmark{font-size:46px;font-weight:700;line-height:1}
@@ -418,6 +418,44 @@ html{touch-action:manipulation}
   window.fx = { toast: toast, shake: shake };
 })();
 </script>
+<link rel="stylesheet" href="/mj-theme.css?v=20261212">
+<style id="j1398">
+/* ===== J1398（2026-12-12）藍紫ネオン→フェルト緑×象牙×朱（いろは・何切る・点数と同じ）。グラデ・発光・斜体ロゴをやめ、主ボタンは朱1色 ===== */
+:root{--bg1:var(--mj-bg);--bg2:var(--mj-bg);--panel:var(--mj-card);--panel-bd:var(--mj-line);--text:var(--mj-ink);--sub:var(--mj-soft);
+  --cyan:var(--mj-gold);--magenta:var(--mj-gold);--gold:var(--mj-gold);--good:var(--mj-ok);--ok:#e8c473;--warn:#f0a46a;--bad:var(--mj-ng)}
+body{background:var(--mj-bg)}
+a{color:var(--mj-gold)}
+.primary{background:var(--mj-red);color:#fff7ea;border-radius:12px;min-height:56px;padding:12px 32px;font-size:18px;box-shadow:0 4px 0 var(--mj-red-edge);letter-spacing:.06em}
+.primary:hover{transform:none;box-shadow:0 4px 0 var(--mj-red-edge)}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mj-red-edge)}
+.ghost{background:var(--mj-card2);color:var(--mj-ink);border-color:var(--mj-line-hi);min-height:48px;font-size:15px}
+.ghost:hover{background:var(--mj-card2);color:var(--mj-ink);border-color:var(--mj-gold)}
+#start{background:var(--mj-card);border-color:var(--mj-line);box-shadow:none;padding:24px 20px;margin:20px auto}
+.logo{font-style:normal;font-size:30px;letter-spacing:.08em;color:var(--mj-ink)}
+.logo-sub{letter-spacing:.14em;font-size:14px}
+#start p{font-size:15px;color:var(--mj-soft)}
+#start p.entry-lead{font-size:15px}
+.mode-btn{background:var(--mj-card2);border:2px solid var(--mj-line-hi);border-radius:12px;min-height:56px;color:var(--mj-ink)}
+.mode-btn.sel{border-color:var(--mj-gold);color:var(--mj-gold);box-shadow:none;transform:none;background:rgba(224,189,116,.1)}
+.entry a{background:var(--mj-card2);border-color:var(--mj-line-hi);border-radius:12px;min-height:84px}
+.entry a:hover{border-color:var(--mj-gold)}
+.entry small{font-size:14px;color:var(--mj-soft)}
+.rules-box summary{border-color:var(--mj-line-hi);color:var(--mj-ink);font-size:15px}
+.rule-row{border-bottom-color:var(--mj-line)}
+.rule-row .lbl{font-size:14px;color:var(--mj-soft)}
+.seg{gap:8px}
+.seg button{background:var(--mj-card2);border:1.5px solid var(--mj-line-hi);font-size:14px;min-height:48px;color:var(--mj-ink)}
+.seg button.sel{border-color:var(--mj-gold);color:var(--mj-gold);background:rgba(224,189,116,.12)}
+.roundbar,.userzone{background:var(--mj-card);border-color:var(--mj-line)}
+.userzone.turn,.pchip.turn{animation:none;border-color:var(--mj-gold);box-shadow:0 0 0 1px var(--mj-gold)}
+.tile:hover{box-shadow:0 4px 0 var(--tside),0 8px 12px rgba(0,0,0,.4)}
+#table{background:radial-gradient(circle at 50% 46%,#2e8a62 0%,var(--felt1) 44%,var(--felt2) 100%);box-shadow:none}
+.centerbox{background:#0e2418;border-color:rgba(224,189,116,.45);box-shadow:none}
+#riichi-btn{background:var(--mj-red);box-shadow:0 4px 0 var(--mj-red-edge);min-height:48px}
+#kan-btn{background:var(--mj-gold);box-shadow:0 4px 0 #9b7a2c;min-height:48px}
+.g-best,.g-bad{text-shadow:none}
+.fb,.grade-toast{background:rgba(9,24,17,.92)}
+</style>
 </head>
 <body>
 <div class="wrap">
