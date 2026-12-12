@@ -205,6 +205,13 @@ nav.tabs button{font-size:15px;min-height:48px;padding:10px 14px 12px}
 .shop-btn{font-size:15px;min-height:48px;display:inline-flex;align-items:center}
 .shop-inline a.si-go{min-height:48px;display:inline-flex;align-items:center}
 footer a{display:inline-flex;align-items:center;min-height:48px}
+
+.rstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:560px){.rstats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:559px){.rstats>.rstat:last-child:nth-child(odd){grid-column:1/-1}}
+.rstat{background:var(--surface,#101826);border:1px solid var(--line,#1f2d42);border-radius:12px;padding:12px 14px;min-width:0}
+.rstat b{display:block;font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.3;font-weight:700;color:var(--cyan,#2ee6ff);font-variant-numeric:tabular-nums;text-wrap:balance}
+.rstat span{display:block;font-size:15px;line-height:1.6;color:var(--ink-soft,#8b9bb0);margin-top:2px;text-wrap:balance;word-break:auto-phrase}
 </style>
 <style id="k83-fx">
 /* J818(K83) トースト通知＋シェイク。トースト＝0.25秒で上から降りて2.2秒（長文は5秒＋×で閉じる）／シェイク＝0.4秒・左右に4往復。prefers-reduced-motion では動かさず静止表示 */
@@ -413,6 +420,7 @@ section.screen h2[style]+*{margin-top:8px}
     <h2>麻雀を、いちばんやさしい順番で。</h2>
     <p class="muted">雀トレの「麻雀のいろは」は、麻雀を全く知らない人のための無料の入門コースです。牌の種類・役・リーチ・点数までを10課で学び、1局デモと一人麻雀・クイズで練習して、対人デビューまで進めます。登録不要・スマホ対応。</p>
     <div class="home-cta"><button class="btn primary" id="home-cta" type="button">第1課をはじめる</button></div>
+    <div class="rstats"><div class="rstat"><b>10課</b><span>牌の種類・役・リーチ・点数まで</span></div><div class="rstat"><b>5分</b><span>1課の目安</span></div><div class="rstat"><b>約40種類</b><span>役の数。最初に覚えるのは5役</span></div></div>
   </div>
   <div class="card">
     <h3 class="ct">あなたの進み具合</h3>
@@ -501,6 +509,14 @@ section.screen h2[style]+*{margin-top:8px}
       <button data-practice="qcut"><span class="lnum">クイズ</span><span class="ltitle"><b>何切るクイズ</b><span class="ldesc">いらない牌はどれ？（全6問）</span></span><span class="ldone" id="best-qcut"></span></button>
       <button data-practice="qyaku"><span class="lnum">クイズ</span><span class="ltitle"><b>役当てクイズ</b><span class="ldesc">このアガリの役は？（全6問）</span></span><span class="ldone" id="best-qyaku"></span></button>
     </div>
+    <table class="tbl">
+      <caption class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">クイズ4種類の問題数</caption>
+      <tr><th scope="col">クイズ</th><th scope="col">内容</th><th scope="col">問題数</th></tr>
+      <tr><td>牌フラッシュ</td><td>この牌の名前は？</td><td>全10問</td></tr>
+      <tr><td>何待ちクイズ</td><td>テンパイ形の待ちを当てる</td><td>全8問</td></tr>
+      <tr><td>何切るクイズ</td><td>いらない牌はどれ？</td><td>全6問</td></tr>
+      <tr><td>役当てクイズ</td><td>このアガリの役は？</td><td>全6問</td></tr>
+    </table>
     <h3 style="font-size:19px;margin:22px 0 8px">何待ちクイズの遊び方（47秒）</h3>
     <video controls preload="none" playsinline poster="video/mj-nanimachi/poster.jpg" width="360" height="640" style="display:block;width:100%;max-width:360px;height:auto;margin:8px auto 8px;border-radius:12px" aria-label="何待ちクイズを4問解く実画面の録画（47秒・BGMつき）"><source src="video/mj-nanimachi/mj-nanimachi.mp4" type="video/mp4"></video>
     <p style="font-size:15px">4問を実際に解いた画面です。2問目はわざと外して、解説が出るところまで映しています。音声はありません。</p>
@@ -551,6 +567,7 @@ section.screen h2[style]+*{margin-top:8px}
     <p>手牌を倒して役を言います。点数計算は最初はできなくて大丈夫。「リーチ、タンヤオ、ドラ1です」と役だけ言えば、まわりが点数を教えてくれます。</p>
     <h3>点棒のはなし</h3>
     <p>持ち点は25000点スタートが一般的。点棒は1万点・5千点・千点・百点の4種類。支払いは手渡しでOK。</p>
+    <div class="rstats"><div class="rstat"><b>25000点</b><span>持ち点のスタート（一般的）</span></div><div class="rstat"><b>4種類</b><span>点棒（1万点・5千点・千点・百点）</span></div></div>
   </div>
 
   <div class="card">

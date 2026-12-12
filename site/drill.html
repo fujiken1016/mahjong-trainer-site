@@ -136,6 +136,21 @@ time{white-space:nowrap}
   .btnrow button{min-height:48px}
   .btnrow .sub-btn{background:var(--panel2);color:var(--text);border:1px solid #33465f;font-weight:600}
   .btnrow .sub-btn[hidden]{display:none}
+
+.rstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+@media(min-width:560px){.rstats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(max-width:559px){.rstats>.rstat:last-child:nth-child(odd){grid-column:1/-1}}
+.rstat{background:var(--surface,#101826);border:1px solid var(--line,#1f2d42);border-radius:12px;padding:12px 14px;min-width:0}
+.rstat b{display:block;font-size:clamp(1.25rem,6vw,1.5rem);line-height:1.3;font-weight:700;color:var(--cyan,#2ee6ff);font-variant-numeric:tabular-nums;text-wrap:balance}
+.rstat span{display:block;font-size:15px;line-height:1.6;color:var(--ink-soft,#8b9bb0);margin-top:2px;text-wrap:balance;word-break:auto-phrase}
+.guide .tblw{overflow-x:auto;margin:0 0 16px}
+.guide table.jd{width:100%;border-collapse:collapse;font-size:15px}
+.guide table.jd th,.guide table.jd td{border-bottom:1px solid #334155;padding:8px 9px;text-align:left;vertical-align:top;line-height:1.7;color:#cbd5e1}
+.guide table.jd th{font-weight:700}
+.guide table.jd td{text-wrap:balance}
+.guide .rstat{background:var(--panel);border-color:#334155}
+.guide .rstat b{color:var(--accent)}
+.guide .rstat span{color:#cbd5e1}
 </style>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
@@ -301,7 +316,16 @@ footer a{color:var(--mj-gold)}
     <h3>採点の根拠</h3>
     <p>向聴数と有効牌は、このサイトの自前エンジンが計算しています。一般手（4面子1雀頭）・七対子・国士無双の3通りで向聴数を出し、いちばん小さいものをその手の向聴数として扱います。</p>
     <p>判定はこうです。向聴数が戻る打牌は✕。受け入れ枚数が最善とぴったり同じなら◎。最善の85%以上あれば○。それ未満は△です。最善が複数ある局面もあるので、最善手と違う牌を切っても枚数が同じなら◎になります。</p>
-    <p>逆に、このドリルが見ていないものもはっきりしています。点数状況・役・ドラ・捨て牌・リーチ・他家の気配は一切考慮していません。牌効率だけを切り出して反復するための道具です。それらを含めた判断は「実戦モード」で練習してください。</p>
+    <div class="tblw"><table class="jd">
+<caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">採点の4段階</caption>
+<tr><th scope="col">判定</th><th scope="col">条件</th></tr>
+<tr><th scope="row">◎ 最善</th><td>受け入れ枚数が最善とぴったり同じ</td></tr>
+<tr><th scope="row">○ ほぼ最善</th><td>受け入れ枚数が最善の85%以上</td></tr>
+<tr><th scope="row">△ ロスあり</th><td>85%未満</td></tr>
+<tr><th scope="row">✕ 向聴戻し</th><td>向聴数が戻る打牌</td></tr>
+</table></div>
+<div class="rstats"><div class="rstat"><b>3段階</b><span>難易度（1向聴・2向聴・聴牌形）</span></div><div class="rstat"><b>30問</b><span>復習箱に入れられる上限</span></div><div class="rstat"><b>2回</b><span>続けて◎か○なら復習箱から卒業</span></div></div>
+<p>逆に、このドリルが見ていないものもはっきりしています。点数状況・役・ドラ・捨て牌・リーチ・他家の気配は一切考慮していません。牌効率だけを切り出して反復するための道具です。それらを含めた判断は「実戦モード」で練習してください。</p>
 
     <h3>上達の目安</h3>
     <p>画面上部の「最善率」は◎だけを数えた割合です。○は入りません。ですので数字は辛めに出ます。「連続正解」のほうは◎と○を正解として数えるので、受け入れの読みが安定してくると先に伸びます。</p>
