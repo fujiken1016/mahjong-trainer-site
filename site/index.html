@@ -132,6 +132,7 @@ time{white-space:nowrap}
   @keyframes riichiBlink{0%,100%{opacity:1}50%{opacity:.55}}
 
   /* ===== 手牌ゾーン（画面最下部・雀魂風の大きい牌） ===== */
+  .hand-ov{display:none}
   .userzone{background:var(--panel);border:1.5px solid var(--panel-bd);border-radius:14px;padding:6px 12px;flex:none}
   .userzone.turn{border-color:var(--cyan);animation:glowPulse 1.4s ease-in-out infinite}
   .user-head{display:flex;align-items:center;gap:10px;font-size:12px;flex-wrap:wrap}
@@ -491,19 +492,30 @@ a{color:var(--mj-gold)}
   .cb-score.turnp .w{color:var(--mj-gold);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
   .cb-score .ri{font-size:15px;margin-left:3px}
   .cb-kyoku{font-size:30px}
-  .cb-sub{font-size:24px}
+  .cb-sub{font-size:26px}
   .cb-sub .wl{display:none}
   .cb-dora .mini{width:34px;height:45px}.cb-dora .mini svg{width:28px}
   .cb-mid{gap:0}
-  /* 手牌＝7枚×2段 */
+  /* 手牌（J1517）＝実在の縦画面の麻雀アプリ（MJ・麻雀闘龍）と同じ構造：全14枚を1段に並べた全体表示（.hand-ov）＋拡大した操作列（.hand＝横スクロール）。2段に折り返さない */
   .user-head{font-size:14px;gap:10px;flex-wrap:nowrap}
-  .pname{font-size:16px}.pwind{font-size:14px}.pscore{font-size:16px}
-  .status-note{font-size:14px;line-height:1.4;text-align:right}
-  .handrow{flex-wrap:wrap;gap:6px}
+  .pname{font-size:16px}.pwind{font-size:14px;white-space:nowrap}.pscore{font-size:16px}
+  .status-note{font-size:14px;line-height:1.4;text-align:right;white-space:nowrap}
+  .handrow{flex-wrap:wrap;gap:4px}
   .user-melds:not(:empty){order:-1;width:100%;justify-content:flex-start}
-  .hand{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px 4px;margin-top:6px;flex:1 1 100%;justify-items:stretch}
-  .hand .tile,.hand .tile.tsumo{width:auto;min-width:0;margin-left:0;flex:none}
-  .hand .tile.tsumo{outline:2px solid var(--mj-gold);outline-offset:2px}
+  .hand-ov{display:flex;gap:2px;justify-content:center;align-items:center;width:100%;min-height:48px;margin-top:2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .hand-ov .ovt{flex:1 1 0;min-width:0;max-width:27px;aspect-ratio:3/4;background:linear-gradient(#faf7f2,#ebe5da);border-radius:3px;border:1px solid #d7cfc2;
+    box-shadow:0 2px 0 var(--tside);display:flex;align-items:center;justify-content:center;pointer-events:none;box-sizing:border-box}
+  .hand-ov .ovt svg{width:88%;height:auto;display:block}
+  .hand-ov .ovt.in{box-shadow:0 3px 0 var(--mj-gold)}
+  .hand-ov .ovt.tsumo{margin-left:6px;outline:2px solid var(--mj-gold);outline-offset:1px}
+  .hand-ov .ovt:not(.in){filter:brightness(.6)}
+  .hand-ov .ovt.dim{opacity:.3}
+  .hand{position:relative;display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:flex-end;gap:6px;flex:1 1 100%;margin-top:0;
+    overflow-x:auto;overflow-y:hidden;padding:6px 4px 10px;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .hand::-webkit-scrollbar{display:none}
+  .hand .tile,.hand .tile.tsumo{width:46px;height:62px;aspect-ratio:auto;min-width:46px;margin-left:0;flex:none;scroll-snap-align:center}
+  .hand .tile:hover{transform:none}
+  .hand .tile.tsumo{margin-left:10px;outline:2px solid var(--mj-gold);outline-offset:2px}
   .tile{border-radius:5px}
   .controls button,#riichi-btn,#kan-btn{font-size:15px;min-height:48px}
   #undo-btn{font-size:14px;padding:9px 14px}
@@ -519,6 +531,22 @@ a{color:var(--mj-gold)}
   .score-table{font-size:15px}
   .rev-table{font-size:13px}
   .rev-table th,.rev-table td{padding:7px 6px}
+}
+</style>
+<style id="j1517">
+/* ===== J1517 横画面（スマホを横にした 高さ470px以下）：上の帯をやめて卓を大きく／ログは卓の右に置く。手牌は大きい牌を1段（14枚）のまま。
+   手本＝MJ・昇龍神の横画面（手牌1段・卓は画面の高さいっぱい・操作ボタンは右下） */
+@media (max-height:470px) and (orientation:landscape){
+  .roundbar{position:absolute;top:4px;right:4px;z-index:7;padding:2px 4px;min-height:0;background:rgba(9,24,17,.85);border-radius:10px;gap:6px;flex-wrap:nowrap}
+  .roundbar .item{display:inline;font-size:13px}
+  #rb-rules{display:none}
+  #table-wrap{overflow:visible;margin-right:36%;margin-left:6%}
+  .fb{left:calc(100% + 8px);right:auto;width:calc(36% * 1.0);max-width:none;top:44px;bottom:0;max-height:none}
+  .user-head{flex-wrap:nowrap;gap:8px}
+  .user-head .pname,.user-head .pscore{font-size:14px}
+  .user-head br{display:none}
+  .userzone{padding:4px 8px}
+  .hand{margin-top:2px}
 }
 </style>
 </head>
@@ -703,6 +731,7 @@ a{color:var(--mj-gold)}
         <span class="status-note" id="turn-note" style="margin-left:auto"></span>
       </div>
       <div class="handrow">
+        <div class="hand-ov" id="u-hand-ov" aria-hidden="true"></div>
         <div class="hand" id="u-hand"></div>
         <div class="user-melds" id="u-melds"></div>
       </div>
@@ -2564,7 +2593,9 @@ function renderAll(){
   $("u-melds").innerHTML = meldsHtml(u);
 
   const handDiv = $("u-hand");
+  const keepScroll = handDiv.scrollLeft;
   handDiv.innerHTML = "";
+  const ovItems = [];
   const list = [];
   u.c.forEach((n,i)=>{
     const reds = (u.aka && u.aka[i]) || 0;
@@ -2589,10 +2620,20 @@ function renderAll(){
     }
     else div.onclick = () => UI.awaiting.resolve(t, UI.riichiArmed);
     handDiv.appendChild(div);
+    ovItems.push({t, red, isTsumo, dim: div.classList.contains("dimmed")});
   };
   list.forEach((x,i) => addTile(x.t, x.red, false, i));
   if (u.drawn != null) addTile(u.drawn, u.drawnRed, true, list.length);
   G.dealAnim = false;
+  /* J1517 縦画面の手牌：全体表示（1段）＋拡大した操作列（横スクロール）。MJ・麻雀闘龍と同じ構造 */
+  const ov = $("u-hand-ov");
+  if (ov){
+    ov.innerHTML = ovItems.map(x => `<span class="ovt${x.isTsumo?" tsumo":""}${x.dim?" dim":""}">${faceSvg(x.t, x.red)}</span>`).join("");
+    const dk = G.junme + ":" + u.drawn + ":" + (u.drawnRed ? 1 : 0);
+    if (u.drawn != null && dk !== UI.ovKey){ UI.ovKey = dk; handDiv.scrollLeft = handDiv.scrollWidth; }
+    else handDiv.scrollLeft = keepScroll;
+    syncHandOv();
+  }
 
   const rBtn = $("riichi-btn");
   rBtn.style.display = (UI.awaiting && UI.canRiichi) ? "inline-block" : "none";
@@ -2600,9 +2641,33 @@ function renderAll(){
   $("kan-btn").style.display = (UI.awaiting && UI.kanOptions && UI.kanOptions.length) ? "inline-block" : "none";
   $("undo-btn").style.display = (UI.awaiting && G.undoStack.length >= 2) ? "inline-block" : "none";
   $("turn-note").textContent = UI.awaiting
-    ? (UI.riichiArmed ? "立直！宣言牌を選んでください" : "あなたの番です。切る牌をタップ")
+    ? (UI.riichiArmed ? "立直！宣言牌を選んでください" : "あなたの番：牌をタップ")
     : (u.riichi ? "リーチ中（自動ツモ切り）" : "");
 }
+/* 縦画面：全体表示のうち、いま操作列に見えている牌に金の下線。全体表示をタップすると、その牌が操作列の中央に来る */
+function syncHandOv(){
+  const hd = $("u-hand"), ov = $("u-hand-ov");
+  if (!hd || !ov || !ov.offsetParent) return;
+  const r = hd.getBoundingClientRect(), tiles = hd.children, os = ov.children;
+  for (let i = 0; i < os.length && i < tiles.length; i++){
+    const q = tiles[i].getBoundingClientRect(), c = (q.left + q.right) / 2;
+    os[i].classList.toggle("in", c >= r.left && c <= r.right);
+  }
+}
+(function(){
+  const hd = $("u-hand"), ov = $("u-hand-ov");
+  if (!hd || !ov) return;
+  let raf = 0;
+  hd.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; syncHandOv(); }); }, {passive:true});
+  ov.addEventListener("click", e => {
+    const os = [...ov.children]; if (!os.length) return;
+    let best = 0, bd = 1e9;
+    os.forEach((o, i) => { const q = o.getBoundingClientRect(), d = Math.abs((q.left + q.right) / 2 - e.clientX); if (d < bd){ bd = d; best = i; } });
+    const t = hd.children[best]; if (!t) return;
+    const calm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    hd.scrollTo({left: t.offsetLeft - (hd.clientWidth - t.offsetWidth) / 2, behavior: calm ? "auto" : "smooth"});
+  });
+})();
 function currentTurnIdx(){
   for (const p of G.players) if (p.drawn != null) return p.idx;
   if (UI.awaiting) return 0;
