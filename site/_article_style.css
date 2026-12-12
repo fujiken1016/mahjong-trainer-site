@@ -1,9 +1,13 @@
 /* 記事ページ共通スタイル（/_legal_style.css を読み込んだ後に使う） */
-h3{font-size:20px;margin:22px 0 6px;font-weight:700;line-height:1.4;color:var(--text)}
+h3{font-size:20px;margin:22px 0 6px;font-weight:700;line-height:1.45;color:var(--text)}
 .lead{font-size:16px;color:#e6dfc9}
+/* J1461 手本（マイベスト＝要点だけマーカー・東洋経済＝太字は見出しだけ）：結論の文全体が太字で3〜5行続くと本文との差が消える→太さは600・要点に金のマーカーを引く */
+.lead b{font-weight:600;background:linear-gradient(transparent 64%,rgba(224,189,116,.16) 64%)}
 .muted{font-size:15px;line-height:1.6;color:var(--sub)}
-.rulebox{border:1px solid rgba(224,189,116,.28);background:rgba(224,189,116,.06);border-radius:12px;padding:12px 14px;margin:14px 0}
-.rulebox p{font-size:15px;color:#d9d3bd;line-height:1.85}
+.rulebox{border:1px solid rgba(224,189,116,.28);background:rgba(224,189,116,.06);border-radius:12px;padding:12px 12px;margin:14px 0}
+/* J1461 カードの中のカード＝入れ子で本文の幅が263pxまで細っていた（手本は343〜347px）。内側をカードの余白ぶん外へ広げる */
+.card .rulebox,.card .note,.card .cta{margin-left:-6px;margin-right:-6px}
+.rulebox p{font-size:15px;color:#d9d3bd;line-height:1.75}
 .rulebox b{color:var(--cyan)}
 .note{border-left:3px solid var(--cyan);background:rgba(255,255,255,.04);border-radius:0 10px 10px 0;padding:10px 14px;margin:14px 0}
 .note p{font-size:15px}
@@ -12,7 +16,10 @@ h3{font-size:20px;margin:22px 0 6px;font-weight:700;line-height:1.4;color:var(--
 .hand{display:inline-block;font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:14px;letter-spacing:.02em;background:rgba(255,255,255,.06);border:1px solid var(--bd);border-radius:8px;padding:4px 8px;margin:2px 0;word-break:break-all;max-width:100%}
 td .hand{white-space:nowrap;word-break:normal}
 .next b,.next .tx{text-wrap:balance}
-.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;--sbg:var(--bg1);
+  /* J1461 横にはみ出す表の「まだ続きがある」手がかり（左右の端に影・端まで行くと消える）。手本＝マイベストの横長表 */
+  background:linear-gradient(to right,var(--sbg) 30%,rgba(0,0,0,0)) 0 0/40px 100% no-repeat local,linear-gradient(to left,var(--sbg) 30%,rgba(0,0,0,0)) 100% 0/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(0,0,0,.55),rgba(0,0,0,0)) 0 0/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(0,0,0,.55),rgba(0,0,0,0)) 100% 0/14px 100% no-repeat scroll}
+.card .scroll-x{--sbg:var(--panel)}
 .scroll-x::before{content:"← 表は横にスクロールできます →";display:none;position:sticky;left:0;font-size:14px;line-height:1.6;color:var(--sub);padding:0 0 4px}
 @media(max-width:700px){.scroll-x::before{display:block}}
 table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
@@ -20,7 +27,7 @@ table.cmp th,table.cmp td{border:1px solid var(--bd);padding:7px 9px;text-align:
 table.cmp th{color:var(--cyan);white-space:nowrap}
 table.cmp thead th{background:rgba(255,255,255,.05)}
 ol{padding-left:22px;margin:8px 0}
-.next{display:block;margin-top:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.7}
+.next{display:block;margin-top:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;text-decoration:none;color:var(--text);font-size:14px;line-height:1.65}
 .next:hover{border-color:var(--cyan)}
 .next b{color:var(--cyan);display:block;margin-bottom:2px}
 .answer{color:var(--cyan);font-weight:700}
@@ -28,3 +35,24 @@ ol{padding-left:22px;margin:8px 0}
 li>a{padding:14px 0}
 /* J938 書籍カードの題名・著者行の孤立文字を文節で均等に折る */
 .book .t,.book .by{text-wrap:balance;word-break:auto-phrase}
+/* J1461 K86 375px：比較表の多くが .hand/min-width のせいで 400〜840px に伸び、ほぼ全記事で横スクロールになっていた。
+   手牌の文字列は折り返し・セルの最小幅は外す。見出しと数字セルは折り返さない（折ると「1回」だけの孤立行ができる）＝はみ出す分は影つき横スクロール */
+@media(max-width:560px){
+  table.cmp{font-size:14px}
+  table.cmp th,table.cmp td{padding:7px 6px}
+  table.cmp td,table.cmp th[scope=row]{min-width:0!important}
+  td .hand{white-space:normal!important;word-break:break-all!important;font-size:13px;letter-spacing:0;padding:2px 5px}
+}
+/* J1461 説明文の長い表は、375px でカードに積む（JS が table.stk と data-label を付ける）。列見出しは各行のラベルとして出す */
+@media(max-width:560px){
+  .scroll-x.stacked::before{display:none!important}
+  .scroll-x.stacked{background:none}
+  table.cmp.stk{display:block;min-width:0!important;border:0;margin:6px 0}
+  table.cmp.stk thead{display:none}
+  table.cmp.stk tbody{display:block}
+  table.cmp.stk tr{display:block;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.03);padding:10px 12px;margin:0 0 10px}
+  table.cmp.stk th,table.cmp.stk td{display:block;border:0;padding:0;min-width:0!important;max-width:none!important;width:auto!important;position:static!important;background:none!important;box-shadow:none!important;text-align:left!important}
+  table.cmp.stk tbody th:first-child,table.cmp.stk tbody td:first-child{font-size:16px;font-weight:700;color:var(--cyan);margin:0 0 6px;white-space:normal!important}
+  table.cmp.stk tbody td[data-label]:not(:first-child){display:grid;grid-template-columns:6.5em 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--bd);font-size:14px;line-height:1.6}
+  table.cmp.stk tbody td[data-label]:not(:first-child)::before{content:attr(data-label);color:var(--sub);font-size:13px;line-height:1.7}
+}
