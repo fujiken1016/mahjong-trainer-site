@@ -426,8 +426,8 @@ time{white-space:nowrap}
   /* J516 2026-11-15: 解説が画面の端に貼り付いていた（左右の余白0）。main と同じ左右余白を持たせ、PC幅では読みやすい行長に収める */
   .guide{margin:26px 0 8px;padding:18px 16px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.95}
   @media (min-width:760px){body>header,body>main,body>.guide,body>aside,body>.aff{max-width:720px;margin-left:auto;margin-right:auto}}
-  /* 320px：早見表の「1,300/2,600」が右端で切れていた（実測 +12px）。符の列を詰め、数字の字間を少し詰める */
-  @media (max-width:340px){th.fu{width:36px}.ron,.tsu{letter-spacing:-.07em}}
+  /* 320px：早見表の「1,300/2,600」が右端で切れていた（実測 +12px）。符の列を詰める。数字の字間は詰めない（J1525 実測：負の字間は 375px で不要・340/320px でも折り返しの数が変わらないため外した。小さい文字ほど字間は広げる側＝design_study_log／Material 3） */
+  @media (max-width:340px){th.fu{width:36px}}
   .guide h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.04em;margin-bottom:10px;color:var(--ivory)}
   .guide h3{font-family:var(--serif);font-size:18px;font-weight:700;margin:20px 0 8px;color:var(--gold)}
   .guide p{margin-bottom:10px;color:var(--ivory)}
@@ -615,7 +615,7 @@ function renderTable() {
       if (!okRon && !okTsumo) return `<td><span class="dash">—</span></td>`;
       const lim = limitName(han, fu);
       const t = okTsumo ? tsumo(han, fu, tblOya) : null;
-      const tsuTxt = t ? (tblOya ? fmt(t.all) + "∀" : fmt(t.ko) + "/" + fmt(t.oya)) : "";
+      const tsuTxt = t ? (tblOya ? fmt(t.all) + "∀" : fmt(t.ko) + "/<wbr>" + fmt(t.oya)) : "";
       let inner;
       if (okRon) {
         inner = `<span class="ron">${fmt(ron(han, fu, tblOya))}</span><br><small class="tsu">${tsuTxt || "　"}</small>`;
@@ -929,10 +929,10 @@ thead th{font-size:14px}
 th.fu{width:46px;font-size:14px}
 th.fu small{font-size:13px;line-height:1.25}
 td button.cell{padding:5px 0}
-.ron{font-size:15px;font-weight:700;letter-spacing:-.01em}
-small.tsu{font-size:13px;color:#a9c2b3;letter-spacing:-.02em}
+.ron{font-size:15px;font-weight:700}
+small.tsu{font-size:13px;color:#a9c2b3}
 small.only{font-size:13px;color:#a9c2b3;line-height:1.2;display:block}
-small.tzo{font-size:13px;display:block;font-weight:500;letter-spacing:-.03em}
+small.tzo{font-size:13px;display:block;font-weight:500}
 nav button{font-size:14px}
 header h1 .dot{color:#ff9d8a}
 .note span[style]{color:#ff9d8a!important}
