@@ -42,5 +42,7 @@
     <a href="/contact.html"><b>お問い合わせ</b><span>ご意見・ご連絡</span></a>
   </nav>
 </div>
+<script>/*J1568：リンクの末尾に「)」「）」「.」などが付いて開けなかった時、付いた記号を外した先が実在すれば移動する（例：/articles/…q1)) → /articles/…q1）*/
+(function(){var p=decodeURIComponent(location.pathname),c=p.replace(/[)）\]」』、。,.;:!?]+$/,'');if(c&&c!==p&&c.charAt(0)==='/'){fetch(c,{method:'HEAD'}).then(function(r){if(r.ok)location.replace(c+location.search)}).catch(function(){})}})();</script>
 </body>
 </html>
