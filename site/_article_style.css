@@ -48,6 +48,7 @@ li>a{padding:14px 0}
   .scroll-x.stacked::before{display:none!important}
   .scroll-x.stacked{background:none}
   table.cmp.stk{display:block;min-width:0!important;border:0;margin:6px 0}
+  table.cmp.stk caption{display:block;width:auto;padding:0 0 8px}/*J1548 K95：カード積みの表の見出しが4字幅に潰れて縦に割れていた*/
   table.cmp.stk thead{display:none}
   table.cmp.stk tbody{display:block}
   table.cmp.stk tr{display:block;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.03);padding:10px 12px;margin:0 0 10px}
