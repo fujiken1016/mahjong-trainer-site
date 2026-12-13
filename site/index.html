@@ -460,6 +460,12 @@ a{color:var(--mj-gold)}
 
 /* J1559 利用者視点監査：初見の人が最初に押す「はじめて」を、他の2つより一段目立たせる（色だけでなく文言でも「ここ」と示す） */
 .entry a.e-first{border-color:var(--mj-gold,#e0b95a);border-width:2px;background:linear-gradient(rgba(224,185,90,.14),rgba(224,185,90,.04)),var(--mj-card2)}
+/* J1760 K103：初心者導線を最上段の全幅大ボタンに（手本：Duolingo 主CTA全幅・麻雀先生 ヒーロー主CTA。他2つは下段に並ぶ） */
+.entry{grid-template-columns:repeat(2,1fr)}
+.entry a.e-first{grid-column:1/-1;flex-direction:row;gap:12px;min-height:72px;padding:12px 14px;text-align:left}
+.entry a.e-first .e-ic{font-size:26px}
+.entry a.e-first b{font-size:17px}
+.entry a.e-first small{margin-top:2px}
 </style>
 <style id="j1461">
 /* ===== J1461（2026-12-12）実戦画面を「375px縦・親指片手」起点に（K86/K95/K96）。
@@ -568,11 +574,11 @@ a{color:var(--mj-gold)}
     <h1 class="logo">雀トレ 実戦</h1>
     <div class="logo-sub">MAHJONG TRAINER</div>
     <p>AI3人と対局しながら、一打ごとに「その牌を切ってよかったか」を数字で教えてくれる、麻雀の無料練習ツールです。<br>
-    <b>麻雀が初めての方は、下の「はじめて」から。</b></p>
+    <b>麻雀が初めての方は、下の大きなボタンから。</b></p>
     <!-- J516 2026-11-15: 初見の人が「ルール設定17項目の壁」から始まっていた。手本（ゲームエイト雀魂攻略の上部クイックナビ／
          麻雀ウザク式何切る？の「1日1回チャレンジ」）に倣い、最初の1画面に入口を3つ置く。設定は折りたたむ。 -->
     <nav class="entry" aria-label="はじめての方の入口">
-      <a href="rules/" class="e-first"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span><b>はじめて</b><small>10課で学ぶ・初心者はここ</small></span></a>
+      <a href="rules/" class="e-first"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span><b>麻雀が初めて？ はじめての10課へ</b><small>ルールを順に学べます（無料）</small></span></a>
       <a href="/drill"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span><span><b>今日の1問</b><small>毎日の何切る</small></span></a>
       <a href="/score/"><span class="e-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg></span><span><b>点数早見表</b><small>符と翻で引く</small></span></a>
     </nav>
