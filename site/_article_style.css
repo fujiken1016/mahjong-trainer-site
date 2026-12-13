@@ -44,6 +44,7 @@ li>a{padding:14px 0}
   table.cmp td,table.cmp th[scope=row]{min-width:0!important}
   table.cmp:not(.stk) thead th{white-space:normal;line-height:1.4}/*J1562：長い列見出しが nowrap のまま幅を決め、肝心の最後の列が右に隠れていた*/
   td .hand{white-space:normal!important;word-break:break-all!important;font-size:13px;letter-spacing:0;padding:2px 5px}
+  td .hand.sh{white-space:nowrap!important;word-break:normal!important}/*J1565：短い手牌（45s など6字以下）は途中で折らない。『45／s』と2行に割れていた*/
 }
 /* J1461 説明文の長い表は、375px でカードに積む（JS が table.stk と data-label を付ける）。列見出しは各行のラベルとして出す */
 @media(max-width:560px){
@@ -60,3 +61,5 @@ li>a{padding:14px 0}
   table.cmp.stk tbody td[data-label]:not(:first-child){display:block;padding:7px 0 6px;border-top:1px solid var(--bd);font-size:14px;line-height:1.7}/*J1562：display:grid だと <b>＋本文のように子が2つ以上あるセルが別々の格子になり、本文が6.5emの狭い列に落ちて1行8文字で縦に伸びていた。ラベルは上・本文は全幅（J1461 の手本どおり）*/
   table.cmp.stk tbody td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;color:var(--sub);font-size:12.5px;line-height:1.5;margin:0 0 1px}
 }
+
+nav.toc{margin:18px 0 8px}/*J1565 K95：直前が段落だと『目次』が文末の行に貼りついていた*/

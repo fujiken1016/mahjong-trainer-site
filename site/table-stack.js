@@ -5,6 +5,8 @@
 (function () {
   function clean(s) { return (s || '').replace(/[​⁠­]/g, '').replace(/\s+/g, ' ').trim(); }
   function run() {
+    /* J1565：短い手牌（6字以下）は途中で折らない（CSS の td .hand.sh） */
+    document.querySelectorAll('td .hand').forEach(function (h) { if (clean(h.textContent).length <= 6) h.classList.add('sh'); });
     document.querySelectorAll('table.cmp').forEach(function (t) {
       var head = t.tHead && t.tHead.rows[0];
       if (!head || t.tBodies.length === 0) return;
