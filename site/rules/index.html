@@ -189,6 +189,15 @@ details .body{padding:0 15px 11px;font-size:13.5px;color:var(--ink-soft)}
 .shop-article:hover{border-color:var(--cyan);box-shadow:var(--glow-cyan)}
 .shop-article b{color:var(--cyan)}
 @media (max-width:430px){ .tile{width:30px;height:40px} .tiles.tiles-scroll .tile{flex:1 1 0;min-width:0;max-width:30px;height:auto;aspect-ratio:3/4;padding:1px} .tiles.tiles-scroll{gap:0} .mode-grid{grid-template-columns:1fr} .brand h1{font-size:19px} }
+/* J1559（K103）：一人麻雀の手牌は横スクロールで14枚中9枚しか見えなかった → 実在アプリ（MJ・麻雀闘龍・昇龍神）と同じ「14枚を1段で全部見せる」に。2段に折り返さない／横にも隠さない */
+@media (max-width:430px){
+  #so-hand{overflow:visible;padding-bottom:6px}
+  #so-hand .tile-btn{flex:1 1 0;min-width:0;max-width:30px;display:block}
+  #so-hand .tile-btn .tile{width:100%;height:auto;aspect-ratio:3/4;margin:0;max-width:none;display:block}
+  #so-hand .gap{flex:0 0 8px;width:8px}
+}
+#so-hand .tile-btn.sel{transform:translateY(-8px)}
+#so-hand .tile-btn.sel .tile{outline:2px solid var(--mj-gold,#e0b95a);outline-offset:1px}
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;animation:none!important} }
 
 /* K86(J839) スマホ起点：14px未満の文字を14px以上・タップ標的48px以上 */
@@ -1066,14 +1075,15 @@ function startSolo(){
   $("#practice-body").innerHTML=`
   <div class="eyebrow">一人麻雀</div>
   <h2 style="font-size:20px">ツモ→切るをくり返してアガろう</h2>
-  <p class="muted">捨てたい牌をタップ。テンパイしたらリーチもできます。門前ツモなら必ず役が付くので、形さえ完成すればアガれます。</p>
+  <p class="muted">捨てたい牌をタップして選び、「切る」ボタンで決定します（同じ牌をもう一度タップしても切れます）。テンパイしたらリーチもできます。門前ツモなら必ず役が付くので、形さえ完成すればアガれます。</p>
   <div class="card">
     <div class="stat"><span>巡目 <b id="so-turn">1</b></span><span>残り山 <b id="so-wall"></b></span><span>ドラ表示牌 <span id="so-dora"></span></span></div>
     <div class="shanten-box"><span class="pill" id="so-shanten"></span><span id="so-waits"></span></div>
-    <h3>手牌（タップで捨てる）</h3>
+    <h3>手牌（右はしの離れた牌が、いま引いた牌）</h3>
     <div class="tiles tiles-scroll" id="so-hand"></div>
     <div id="so-win"></div>
     <div class="btn-row">
+      <button class="btn primary" id="so-cut" type="button" disabled>切る牌を選んでください</button>
       <button class="btn primary" id="so-riichi" style="display:none">リーチ！</button>
       <button class="btn" id="so-hint">ヒント（どれを切る？）</button>
       <button class="btn ghost" id="so-restart">はじめから</button>
@@ -1085,6 +1095,7 @@ function startSolo(){
   $("#so-restart").addEventListener("click",startSolo);
   $("#so-hint").addEventListener("click",soloHint);
   $("#so-riichi").addEventListener("click",soloRiichi);
+  $("#so-cut").addEventListener("click",()=>{ if(solo.sel!=null)soloDiscard(solo.sel); });
   soloDraw();
 }
 function riichiCandidates(){ // discards (from 14 tiles) that keep tenpai
@@ -1141,11 +1152,29 @@ function soloRender(){
   let html=solo.hand.map((t,i)=>'<button class="tile-btn" data-i="'+i+'" '+(solo.riichi?"disabled":"")+'>'+tileHTML(t)+'</button>').join("");
   if(solo.draw!=null){ html+='<span class="gap"></span><button class="tile-btn" data-i="draw" '+(solo.riichi?"disabled":"")+'>'+tileHTML(solo.draw)+'</button>'; }
   hd.innerHTML=html;
+  solo.sel=null; soloCutLabel();
   if(!solo.riichi){
-    $all("#so-hand .tile-btn").forEach(b=>b.addEventListener("click",()=>soloDiscard(b.dataset.i)));
+    $all("#so-hand .tile-btn").forEach(b=>b.addEventListener("click",()=>soloPick(b)));
   }
   $("#so-river").innerHTML=solo.river.length?solo.river.map((t,i)=>tileHTML(t,(solo.riichi&&i===solo.riichiAt)?"rot":"")).join(""):'<span class="muted">まだ捨て牌はありません</span>';
   $("#so-hintbox").innerHTML="";
+}
+/* J1559：14枚を1段に並べると牌が小さく誤タップしやすいので、「選ぶ→切る」の2段階にする（同じ牌をもう一度タップでも切れる）。/drill と同じ操作 */
+function soloCutLabel(){
+  const b=$("#so-cut"); if(!b)return;
+  if(solo.riichi||solo.over){ b.style.display="none"; return; }
+  b.style.display="";
+  if(solo.sel==null){ b.disabled=true; b.textContent="切る牌を選んでください"; return; }
+  const t=solo.sel==="draw"?solo.draw:solo.hand[+solo.sel];
+  b.disabled=false; b.textContent="「"+(t<27?"一二三四五六七八九"[t%9]+["萬","筒","索"][Math.floor(t/9)]:HONOR_NAME[t-27].replace(/.*（(.)）.*/,"$1"))+"」を切る";
+}
+function soloPick(btn){
+  if(solo.over||solo.draw==null)return;
+  const i=btn.dataset.i;
+  if(solo.sel===i){ soloDiscard(i); return; }
+  solo.sel=i;
+  $all("#so-hand .tile-btn").forEach(x=>x.classList.toggle("sel",x===btn));
+  soloCutLabel();
 }
 function soloDiscard(which){
   if(solo.draw==null)return;

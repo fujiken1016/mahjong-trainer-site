@@ -21,7 +21,7 @@
 <!-- GA4 host-guard J347: 本番ホスト以外(localhost/pages.dev/プレビュー)では計測を送らない -->
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"点数のいろは","url":"https://mahjong.mainichi-lab.com/score/","inLanguage":"ja","datePublished":"2026-08-22","dateModified":"2026-11-30"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"点数のいろは","url":"https://mahjong.mainichi-lab.com/score/","inLanguage":"ja","datePublished":"2026-08-22","dateModified":"2026-12-13"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "符を数えるのが苦手です。飛ばせませんか？", "acceptedAnswer": {"@type": "Answer", "text": "実戦ではかなり飛ばせます。門前ロンで愚形待ち・役牌の雀頭が無ければ、たいてい30符か40符のどちらかです。まず「30符と40符の列だけ覚える」で困る場面はほとんど無く、そこから外れたときだけ符計算タブを開けば足ります。"}}, {"@type": "Question", "name": "20符のロンが空欄なのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "20符になるのはピンフをツモったときだけだからです。ピンフを門前でロンすると門前ロンの10符が付いて30符になるので、20符のロンという組み合わせ自体が成立しません。"}}, {"@type": "Question", "name": "25符の1翻が空欄です。", "acceptedAnswer": {"@type": "Answer", "text": "25符は七対子だけで、七対子そのものが2翻あるためです。さらにツモは、七対子＋門前ツモで最低3翻になるので3翻から埋まります。"}}, {"@type": "Question", "name": "点数が友だちの計算と1段階ずれます。", "acceptedAnswer": {"@type": "Answer", "text": "切り上げ満貫の設定が違っている可能性が高いです。30符4翻と60符3翻だけは、採用するかどうかで7,700点と8,000点のように結果が変わります。表の上の切り替えを合わせてください。"}}, {"@type": "Question", "name": "数え方そのものを覚えたいです。", "acceptedAnswer": {"@type": "Answer", "text": "下のリンクから、点数計算のきほんを解説した無料の読みものに進めます。ルールから入りたい場合は「麻雀のいろは」の入門レッスンが先です。"}}]}</script>
 <style id="k83-fx">
 /* J818(K83) トースト通知＋シェイク。トースト＝0.25秒で上から降りて2.2秒（長文は5秒＋×で閉じる）／シェイク＝0.4秒・左右に4往復。prefers-reduced-motion では動かさず静止表示 */
@@ -40,6 +40,11 @@
   .chips button.is-dis{opacity:.32}
   .mrow .yao.is-dis{opacity:.32}
   .fusec.disabled-sec .seg,.fusec.disabled-sec .mrow{cursor:not-allowed}
+.fu-legend{margin:10px 0 0;font-size:14px;line-height:1.7;color:var(--muted,#93ac9c)}
+.fu-live{margin:0 0 10px;padding:10px 14px;background:var(--card2,#1b3a2c);border:1px solid var(--gold,#d9b45a);border-radius:12px;font-size:16px;line-height:1.6;color:var(--ivory,#f3ecdc)}
+.fu-live a{display:inline-block;padding:10px 6px;margin:-6px 0;color:var(--gold,#d9b45a);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.fu-live b{color:var(--gold,#d9b45a);font-size:20px;font-variant-numeric:tabular-nums}
+.fu-live small{margin-left:8px;font-size:14px;color:var(--muted,#93ac9c)}
 </style>
 </head>
 <body>
@@ -300,7 +305,7 @@ time{white-space:nowrap}
     </div>
     <div class="limits" id="limitList"></div>
     <p class="note">
-      上段＝ロン／下段＝ツモ（子は「他家/親」、親は「オール」）。
+      上段＝ロン／下段＝ツモ（子は「子が払う額/親が払う額」、親は「オール」＝3人とも同額。表では ∀ と書きます）。
       20符はピンフツモのみ・25符は七対子のみ。<span style="color:var(--red)">赤字</span>＝満貫扱い。
     </p>
     <style>
@@ -378,6 +383,7 @@ time{white-space:nowrap}
 
   <!-- ============ 符計算 ============ -->
   <section class="tab" id="tab-fu">
+    <div class="fu-live" id="fuLive" role="status" aria-live="polite"></div>
     <div class="fusec">
       <div class="segrow" style="margin-bottom:0">
         <div class="seg" id="fuAgari">
@@ -404,7 +410,7 @@ time{white-space:nowrap}
         <button data-v="0" class="on" style="font-size:12px;letter-spacing:0">両面・シャンポン</button>
         <button data-v="2" style="font-size:12px;letter-spacing:0">カンチャン・ペンチャン・単騎 +2</button>
       </div>
-      <p class="lbl">雀頭</p>
+      <p class="lbl">雀頭　オタ風＝自分の風でも場の風でもない風牌</p>
       <div class="seg" id="fuHead">
         <button data-v="0" class="on" style="font-size:12px;letter-spacing:0">数牌・オタ風</button>
         <button data-v="2" style="font-size:12px;letter-spacing:0">役牌 +2</button>
@@ -439,7 +445,7 @@ time{white-space:nowrap}
 </style>
 <section class="guide">
   <h2>点数のいろはについて</h2>
-  <p>麻雀の点数を、卓についたまま数秒で引くための3点セットです。<b>早見表</b>で符と翻から点数を引き、<b>計算機</b>で本場と供託まで足した実際の支払いを出し、<b>符計算</b>で自分の手が何符になるかを組み立てます。広告は出しません。登録も不要で、開いた瞬間に使えます。</p>
+  <p>麻雀の点数を、卓についたまま数秒で引くための3点セットです。<b>早見表</b>で符と翻から点数を引き、<b>計算機</b>で本場と供託まで足した実際の支払いを出し、<b>符計算</b>で自分の手が何符になるかを組み立てます。広告バナーは出しません（下の本の紹介だけ、「PR」と書いた楽天アフィリエイトのリンクです）。登録も不要で、開いた瞬間に使えます。</p>
   <p>数える順番が決まっているので、慣れていないうちは右下の「符計算」から入って、出てきた符を持って「早見表」に戻るのが早いです。</p>
 
   <h3>早見表の読み方</h3>
@@ -465,7 +471,7 @@ time{white-space:nowrap}
   <ul>
     <li>まず<b>基本符20</b>から始めます。門前でロンなら+10、ツモなら+2。</li>
     <li>待ちがカンチャン・ペンチャン・単騎なら+2。両面とシャンポンは加符なしです。</li>
-    <li>雀頭が役牌なら+2、連風牌なら+4。数牌とオタ風は0です。</li>
+    <li>雀頭が役牌なら+2、連風牌なら+4。数牌とオタ風（自分の風でも場の風でもない風牌）は0です。</li>
     <li>面子は4組ぶん、順子・刻子・槓子の別と、么九牌（1・9・字牌）かどうかで加符が変わります。</li>
     <li>最後に<b>10符単位で切り上げ</b>ます。22符なら30符です。</li>
     <li>ピンフと七対子は数えません。七対子は25符固定、ピンフはツモ20符・門前ロン30符で確定します。</li>
@@ -837,19 +843,22 @@ function renderFu() {
     return `<tr><th scope="row" class="rh">${heads[key]}</th>${tds}</tr>`;
   }).join("");
 
+  /* J1559：入力欄が縦に長く、結果（符）が2画面下にあって「押しても何も起きない」ように見えた → 画面の上に「いまの合計」と結果へのリンクを出す（固定はしない＝成功例3件を示せないため） */
+  document.getElementById("fuLive").innerHTML = `いまの合計 <b>${r.fin}符</b><small>（点数の表は下）</small> <a href="#fuResult">結果へ ↓</a>`;
   document.getElementById("fuResult").innerHTML =
     `<div class="sum"><span class="raw">合計 ${r.raw}符 → 切り上げ</span>
       <span class="fin">${r.fin}<small>符</small></span></div>
      <div class="items">${r.items.map(([k, v]) => v === "" ? k : `${k} +${v}`).join("　/　")}</div>
      <table><thead><tr><th scope="col" class="rh"></th><th scope="col">1翻</th><th scope="col">2翻</th><th scope="col">3翻</th><th scope="col">4翻</th></tr></thead>
-     <tbody>${cells}</tbody></table>`;
+     <tbody>${cells}</tbody></table>
+     <p class="fu-legend">500∀＝「500オール」（親のツモ。3人とも同額を払う）。子のツモ「300/500」は 子300・親500。</p>`;
 }
 
 /* ================= 初期描画 ================= */
 renderTable(); renderCalc(); renderFu();
 </script>
 
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-22">2026年8月22日</time>　最終更新：<time datetime="2026-11-30">2026年11月30日</time></p>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-22">2026年8月22日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></p>
 <style id="k86-mobile">
 /* K86(J839) スマホ起点：早見表の補助文字を 9〜10px → 11.5〜12px、それ以外の文字は13〜14px以上、タップ標的を48px以上へ。表の4列幅は維持（375pxで折れないことを実測） */
 .kiriage{font-size:14px;min-height:48px}

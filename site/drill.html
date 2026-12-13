@@ -79,7 +79,9 @@ time{white-space:nowrap}
     background:linear-gradient(#faf7f2,#ebe5da);border-radius:3px;border:1px solid #d7cfc2;vertical-align:middle}
   .mini svg{width:22px;height:auto;display:block}
   .uke{color:var(--sub)}
-  .uke span{margin-right:5px;white-space:nowrap;font-weight:600}
+  .tagcol{margin-top:4px}
+  .tagcol .tag{display:inline-block;margin:0 2px 2px 0}
+  .uke span{margin-right:5px;white-space:nowrap;font-weight:600;display:inline-block}  /* J1559：inline のままだと有効牌の列が1行に繋がり、表が939pxに伸びて右が切れていた */
   .tag{font-size:10.5px;border-radius:4px;padding:2px 5px;white-space:nowrap}
   .tag.best{background:rgba(74,222,128,.18);color:var(--good)}
   .tag.mine{background:rgba(56,189,248,.18);color:var(--accent)}
@@ -155,7 +157,7 @@ time{white-space:nowrap}
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
 <script src="/oc.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"麻雀 何切るトレーナー｜牌効率を1打ずつ採点する無料ドリル | 雀トレ","url":"https://mahjong.mainichi-lab.com/drill","inLanguage":"ja","datePublished":"2026-08-02","dateModified":"2026-12-12"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"麻雀 何切るトレーナー｜牌効率を1打ずつ採点する無料ドリル | 雀トレ","url":"https://mahjong.mainichi-lab.com/drill","inLanguage":"ja","datePublished":"2026-08-02","dateModified":"2026-12-13"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "最善手と違う牌を切ったのに◎が出ました。", "acceptedAnswer": {"@type": "Answer", "text": "受け入れ枚数が最善と同じだったからです。有効牌の枚数が並ぶ局面では、どちらを切っても◎になります。表の「最善」タグが付いた行を見ると、同じ枚数の打牌が複数あるのが分かります。"}}, {"@type": "Question", "name": "点数や役は考慮されますか。", "acceptedAnswer": {"@type": "Answer", "text": "されません。ドリルモードは向聴数と受け入れ枚数だけで採点します。点数状況や捨て牌を含んだ判断は実戦モードのほうで扱っています。"}}, {"@type": "Question", "name": "成績はどこに保存されますか。消せますか。", "acceptedAnswer": {"@type": "Answer", "text": "お使いの端末のブラウザ内だけに保存されます。手牌も成績もサーバーには送っていません。消すときは成績チップの右端にある「↺」を押してください。"}}, {"@type": "Question", "name": "間違えた問題だけ解き直せますか。", "acceptedAnswer": {"@type": "Answer", "text": "できます。△か✕を付けた問題は自動で「復習箱」に入り、上の「復習箱」ボタンから同じ手牌をもう一度解けます。2回続けて◎か○なら卒業して箱から出ます。復習の解き直しは「最善率」には数えません。箱はお使いの端末のブラウザ内にだけ保存され、最大30問、同じ手は1問として入ります。"}}, {"@type": "Question", "name": "「今日の1問」は毎日変わりますか。", "acceptedAnswer": {"@type": "Answer", "text": "日付ごとに1問が決まっていて、日付が変われば別の問題になります。同じ日なら誰が開いても同じ手牌なので、友だちと答え合わせができます。"}}, {"@type": "Question", "name": "麻雀のルールがまだ曖昧です。", "acceptedAnswer": {"@type": "Answer", "text": "先に「麻雀のいろは」で役と流れを押さえてから戻ってくると、受け入れの話が入ってきやすくなります。点数計算は「点数のいろは」に分けてあります。"}}]}</script>
 <style id="k86-mobile">
 /* K86(J839) スマホ起点：14px未満の文字を14px以上へ（手牌1列＝K70の設計は触らない） */
@@ -249,7 +251,7 @@ footer a{color:var(--mj-gold)}
       <a class="navlink" href="/">実戦モード →</a>
     </div>
   </header>
-  <p class="lead-note">雀トレの何切るトレーナーは、配られた手牌から切る1牌を選ぶと、受け入れ枚数で1打ずつ採点する無料の麻雀ドリルです。登録不要・スマホ対応。</p>
+  <p class="lead-note">雀トレの何切るトレーナーは、配られた手牌から切る1牌を選ぶと、受け入れ枚数で1打ずつ採点する無料の麻雀ドリルです。登録不要・スマホ対応。<br>用語：<b>向聴（シャンテン）</b>＝テンパイまであと何歩か（1向聴＝あと1歩）。<b>受け入れ</b>＝切ったあとに手が進む牌の残り枚数。</p>
 
   <section class="daily" id="daily">
     <div class="daily-head">
@@ -304,7 +306,7 @@ footer a{color:var(--mj-gold)}
     <h3>使い方</h3>
     <ol>
       <li><b>難易度を選ぶ</b>：上のプルダウンで「1向聴（テンパイ目前）」「2向聴（中盤）」「聴牌形（待ち選択）」から選びます。まずは1向聴が分かりやすいです。</li>
-      <li><b>1枚タップして切る</b>：手牌の牌をタップすると、それが打牌になります。いちばん右の離れた牌がツモ牌です。</li>
+      <li><b>1枚タップして切る</b>：手牌の牌をタップして選び、下の「決定」ボタン（または同じ牌をもう一度タップ）で切ります。選んだだけでは切れないので、押し間違えても大丈夫です。いちばん右の離れた牌がツモ牌です。</li>
       <li><b>採点と比較表を読む</b>：◎最善／○ほぼ最善／△ロスあり／✕向聴戻しの4段階が出ます。下の表に、切れる牌ごとの受け入れが全部並ぶので（同じ牌が2枚あっても行は1つです）、自分の打牌と最善の行を見比べてください。</li>
       <li><b>次の問題へ</b>：「次の問題 →」で新しい手牌が出ます。上の「今日の1問」からは、日替わりの1問だけを解けます。</li>
     </ol>
@@ -356,7 +358,7 @@ footer a{color:var(--mj-gold)}
     </div>
   </section>
 
-  <p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-02">2026年8月2日</time>　最終更新：<time datetime="2026-12-12">2026年12月12日</time></p>
+  <p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9a9be);text-align:center">公開：<time datetime="2026-08-02">2026年8月2日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></p>
   <footer>
     ※ ドリルモードは牌効率（向聴数・受け入れ枚数）のみで採点。点数状況・河を考慮した練習は「実戦モード」へ。<br>
     ※ 評価エンジンは自前実装（一般手・七対子・国士無双の向聴数＋有効牌枚数）。完全ローカル動作・通信なし。<br>
@@ -557,15 +559,15 @@ function answer(pick, el){
 function renderRanking(g){
   const shown = rows.slice(0,5);
   if (!shown.some(r => r.d === g.mine.d)) shown.push(g.mine);
-  let html = "<tr><th scope=\"col\">打牌</th><th scope=\"col\">向聴</th><th scope=\"col\">受け入れ</th><th scope=\"col\">有効牌</th><th scope=\"col\"></th></tr>";
+  let html = "<tr><th scope=\"col\">打牌</th><th scope=\"col\">向聴</th><th scope=\"col\">受け入れ</th><th scope=\"col\">有効牌</th></tr>";
   for (const r of shown){
     const tags = [];
     if (r.d === g.best.d) tags.push('<span class="tag best">最善</span>');
     if (r.d === g.mine.d) tags.push('<span class="tag mine">あなた</span>');
     const cls = r.d === g.mine.d ? "hl-mine" : (r.d === g.best.d ? "hl-best" : "");
     const uke = r.tiles.map(([k,n])=>`<span>${tileJp(k)}×${n}</span>`).join("");
-    html += `<tr class="${cls}"><td>${miniTile(r.d)}</td><td>${r.shanten===0?"聴牌":r.shanten}</td>` +
-      `<td><b>${r.kinds}種${r.count}枚</b></td><td class="uke">${uke}</td><td>${tags.join(" ")}</td></tr>`;
+    html += `<tr class="${cls}"><td>${miniTile(r.d)}<div class="tagcol">${tags.join(" ")}</div></td><td>${r.shanten===0?"聴牌":r.shanten}</td>` +
+      `<td><b>${r.kinds}種${r.count}枚</b></td><td class="uke">${uke}</td></tr>`;   /* J1559：タグ列を打牌の下へ（5列目が幅を取り、有効牌が1文字幅に潰れていた） */
   }
   $("ranking").innerHTML = html;
 }
