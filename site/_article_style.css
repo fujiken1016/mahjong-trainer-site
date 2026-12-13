@@ -22,6 +22,7 @@ td .hand{white-space:nowrap;word-break:normal}
 .card .scroll-x{--sbg:var(--panel)}
 .scroll-x::before{content:"← 表は横にスクロールできます →";display:none;position:sticky;left:0;font-size:14px;line-height:1.6;color:var(--sub);padding:0 0 4px}
 @media(max-width:700px){.scroll-x::before{display:block}}
+.scroll-x.fits::before{display:none!important}/*J1562*/
 table.cmp{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
 table.cmp th,table.cmp td{border:1px solid var(--bd);padding:7px 9px;text-align:left;vertical-align:top}
 table.cmp th{color:var(--cyan);white-space:nowrap}
@@ -41,6 +42,7 @@ li>a{padding:14px 0}
   table.cmp{font-size:14px}
   table.cmp th,table.cmp td{padding:7px 6px}
   table.cmp td,table.cmp th[scope=row]{min-width:0!important}
+  table.cmp:not(.stk) thead th{white-space:normal;line-height:1.4}/*J1562：長い列見出しが nowrap のまま幅を決め、肝心の最後の列が右に隠れていた*/
   td .hand{white-space:normal!important;word-break:break-all!important;font-size:13px;letter-spacing:0;padding:2px 5px}
 }
 /* J1461 説明文の長い表は、375px でカードに積む（JS が table.stk と data-label を付ける）。列見出しは各行のラベルとして出す */
@@ -49,11 +51,12 @@ li>a{padding:14px 0}
   .scroll-x.stacked{background:none}
   table.cmp.stk{display:block;min-width:0!important;border:0;margin:6px 0}
   table.cmp.stk caption{display:block;width:auto;padding:0 0 8px}/*J1548 K95：カード積みの表の見出しが4字幅に潰れて縦に割れていた*/
+  table.cmp.stk td{white-space:normal!important}/*J1562：セルが nowrap のまま積むと、長い説明が右に切れて読めない（q6 の5連形の行）*/
   table.cmp.stk thead{display:none}
   table.cmp.stk tbody{display:block}
   table.cmp.stk tr{display:block;border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.03);padding:10px 12px;margin:0 0 10px}
   table.cmp.stk th,table.cmp.stk td{display:block;border:0;padding:0;min-width:0!important;max-width:none!important;width:auto!important;position:static!important;background:none!important;box-shadow:none!important;text-align:left!important}
   table.cmp.stk tbody th:first-child,table.cmp.stk tbody td:first-child{font-size:16px;font-weight:700;color:var(--cyan);margin:0 0 6px;white-space:normal!important}
-  table.cmp.stk tbody td[data-label]:not(:first-child){display:grid;grid-template-columns:6.5em 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--bd);font-size:14px;line-height:1.6}
-  table.cmp.stk tbody td[data-label]:not(:first-child)::before{content:attr(data-label);color:var(--sub);font-size:13px;line-height:1.7}
+  table.cmp.stk tbody td[data-label]:not(:first-child){display:block;padding:7px 0 6px;border-top:1px solid var(--bd);font-size:14px;line-height:1.7}/*J1562：display:grid だと <b>＋本文のように子が2つ以上あるセルが別々の格子になり、本文が6.5emの狭い列に落ちて1行8文字で縦に伸びていた。ラベルは上・本文は全幅（J1461 の手本どおり）*/
+  table.cmp.stk tbody td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;color:var(--sub);font-size:12.5px;line-height:1.5;margin:0 0 1px}
 }
