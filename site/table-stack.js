@@ -12,6 +12,8 @@
   }
   function run() {
     var mobile = window.matchMedia('(max-width:560px)').matches;
+    /* J1565：短い手牌（6字以下）は途中で折らない（CSS の td .hand.sh） */
+    document.querySelectorAll('td .hand').forEach(function (h) { if (clean(h.textContent).length <= 6) h.classList.add('sh'); });
     document.querySelectorAll('table.cmp').forEach(function (t) {
       var box = t.closest('.scroll-x');
       t.classList.remove('stk'); if (box) box.classList.remove('stacked');
