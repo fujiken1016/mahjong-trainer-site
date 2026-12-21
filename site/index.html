@@ -2372,6 +2372,7 @@ async function gameLoop(sess){
 async function showFinal(){
   window.FINAL = { scores: G.players.map(p=>p.score), events: G.events.length };
   if (window.AUTOPILOT && window.FAST) return;
+  if (window.gtag && !window.AUTOPILOT) window.gtag("event", "play_complete", {play_type: "game"});
   const ranked = G.players.slice().sort((a,b)=>b.score-a.score);
   const UMA = { "none":[0,0,0,0], "5-10":[10,5,-5,-10], "10-20":[20,10,-10,-20], "10-30":[30,10,-10,-30] };
   const usePt = G.rules.uma !== "none" || G.rules.oka;
@@ -2771,6 +2772,7 @@ document.querySelectorAll(".seg button").forEach(b => {
 loadPrefs();
 
 function startGame(){
+  if (window.gtag && !window.AUTOPILOT) window.gtag("event", "play_start", {play_type: "game"});
   G.session++;
   $("start").style.display = "none";
   $("game").style.display = "flex";

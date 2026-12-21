@@ -520,6 +520,11 @@ function selectTile(id, el){
   cf.disabled = false; cf.removeAttribute("aria-disabled");
   cf.innerHTML = `打 <span aria-hidden="true">${miniTile(id)}</span> ${tileJp(id)} で決定`;
 }
+/* J1841：開始/完走の計測（種別だけ送る）。通常ドリルの完走は10問回答 */
+let playStarted = false, playCount = 0;
+function sendPlay(name, type){ if (window.gtag) window.gtag("event", name, {play_type: type}); }
+$("hand").addEventListener("click", () => { if (!playStarted){ playStarted = true; sendPlay("play_start", "drill"); } });
+
 function answer(pick, el){
   if (answered) return;
   answered = true;
@@ -551,7 +556,8 @@ function answer(pick, el){
     if (g.grade === "best") stats.best++;
     stats.streak = (g.grade === "best" || g.grade === "ok") ? stats.streak+1 : 0;
     saveStats();
-    if (dailyMode) recordDaily(g.grade);
+    if (dailyMode){ recordDaily(g.grade); sendPlay("play_complete", "daily"); }
+    else if (++playCount === 10) sendPlay("play_complete", "drill");
     boxAdd(g.grade);
   }
 }
