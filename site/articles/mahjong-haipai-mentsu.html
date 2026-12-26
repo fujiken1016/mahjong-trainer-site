@@ -18,7 +18,7 @@
 <script src="/consent.js" data-ga="G-XRJ40EFR6C" data-host="(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$"></script>
 <!-- Google AdSense -->
 <script type="text/plain" async data-sl-ads="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌に完成した面子はいくつ？0組が49.4%、2組以上は8.6%（12局に1回）","datePublished":"2026-12-14","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-mentsu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-14"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌に完成した面子はいくつ？0組が49.4%、2組以上は8.6%（12局に1回）","datePublished":"2026-12-14","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-mentsu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-26"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"麻雀の配牌の完成面子","item":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-mentsu"}]}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(224,189,116,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#0c1f16;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}table.cmp.s3 th,table.cmp.s3 td{border-left:0;border-right:0}table.cmp.s3 thead th{border-top:2px solid var(--bd);border-bottom:2px solid var(--bd)}table.cmp caption{caption-side:top;text-align:left;font-size:14px;line-height:1.6;color:var(--sub);padding:0 0 6px}table.cmp td.num,table.cmp td.txt{font-variant-numeric:tabular-nums}table.cmp td.txt{text-align:left;white-space:normal}table.fit.txtw th[scope=row]{width:6.2em}table.fit th,table.fit td,table.fit td.num{white-space:normal;min-width:0}table.fit th[scope=row]{min-width:0}.fitwrap::before{display:none!important}table.fit th,table.fit td{padding:7px 5px}table.fit.tight th,table.fit.tight td{padding:7px 4px}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
@@ -73,6 +73,8 @@
 <li><a href="#oya">親の14枚と、1半荘の回数</a></li>
 <li><a href="#susumu">打ち進めると、組数はどう増えるか</a></li>
 <li><a href="#kensan">数え方と検算</a></li>
+<li><a href="#yonkumi">完成面子が4組そろったら、和了ですか？</a></li>
+<li><a href="#mukumi">面子が0組・1組でも、何向聴になるか</a></li>
 <li><a href="#zentei">前提と限界</a></li>
 <li><a href="#shiryo">参考にした資料</a></li>
 <li><a href="#matome">まとめ</a></li>
@@ -135,6 +137,18 @@
 <p>厳密計算は、数牌1種類（9種類の牌が各0〜4枚）の全パターンと、字牌（7種類）の全パターンを数え、同じ組み合わせの数（各牌の4枚のうちどの枚数を持つか＝二項係数の積）で重みを付け、3種類の数牌と字牌を足し合わせています。各枚数の重みの合計が、136枚からn枚を選ぶ組み合わせの数と一致することも確かめました。乱数側は、136枚から13枚を無作為に選び、34種類の枚数ベクトルから面子の最大数を再帰で探しています。</p>
 <p>表5・6のシミュレーションは、5つの乱数の種で40,000局を打った1本の実装で、別実装の検算はありません。</p>
 
+<h2 id="yonkumi">完成面子が4組そろったら、和了ですか？</h2>
+<p><b>結論：子の13枚で4組そろっても、和了ではなく聴牌です。</b>4組で12枚、残る1枚は雀頭の片方なので、その1枚を待つ単騎待ちの形になります。子の13枚で4組になる配牌は0.0015%（64,943局に1回、表2）です。親の14枚は、4組（0.009%）のうち残る2枚が同じ牌なら和了形（天和）で、違う2枚なら、1枚を切って単騎待ちの聴牌です。天和の確率は<a href="/articles/mahjong-haipai-tenhou">天和の記事</a>にあります。</p>
+
+<h2 id="mukumi">面子が0組・1組でも、何向聴になるか</h2>
+<p><b>結論：面子が0組でも、塔子（あと1枚で面子になる2枚）と雀頭がそろえば、3向聴です。面子の数だけでは向聴数は決まりません。</b>通常形の向聴数は、8−2×面子−塔子−雀頭（雀頭があれば1、面子と塔子の合計は4まで）で数えます。七対子・国士無双は別に数えます。</p>
+<ul>
+<li>面子0組・塔子4つ・雀頭あり（10枚＋余り3枚）：8−0−4−1＝3向聴</li>
+<li>面子1組・塔子3つ・雀頭あり（11枚＋余り2枚）：8−2−3−1＝2向聴</li>
+<li>面子2組・塔子2つ・雀頭あり（12枚＋余り1枚）：8−4−2−1＝1向聴</li>
+</ul>
+<p>配牌の完成面子の平均は0.59組、向聴数の平均は3.59（表5）なので、面子が0組の配牌は、悪い配牌ではなく標準的な配牌です。数える順は、面子、塔子、雀頭です。対子と塔子の数え方は、<a href="/articles/mahjong-haipai-toitsu">配牌の対子の記事</a>と<a href="/articles/mahjong-haipai-shanten">配牌の向聴数の記事</a>にあります。</p>
+
 <h2 id="zentei">前提と限界</h2>
 <ul>
 <li>配牌は136枚から無作為に取りました。実際の牌山は洗牌とサイコロで決まりますが、牌の並びは無作為と見なせます。</li>
@@ -159,7 +173,7 @@
 </ul>
 
 <h2 id="faq">よくある質問</h2>
-<ul><li>Q. 麻雀の配牌に面子はいくつ入りますか？<br>A. 完成した順子・刻子は、0組が49.4%、1組が42.0%、2組が8.2%です（子の13枚・厳密計算）。</li><li>Q. 配牌で面子が2つ以上ある確率は？<br>A. 8.6%、12局に1回です。親の14枚なら12.9%です。</li><li>Q. 配牌で順子と刻子はどちらが多いですか？<br>A. 順子が入る配牌が44.7%、刻子が入る配牌が8.8%で、順子のほうが入りやすいです。</li><li>Q. 配牌で面子が1つもないのは普通ですか？<br>A. 普通です。0組の配牌は49.4%で、およそ2局に1回あります。</li></ul>
+<ul><li>Q. 麻雀の配牌に面子はいくつ入りますか？<br>A. 完成した順子・刻子は、0組が49.4%、1組が42.0%、2組が8.2%です（子の13枚・厳密計算）。</li><li>Q. 配牌で面子が2つ以上ある確率は？<br>A. 8.6%、12局に1回です。親の14枚なら12.9%です。</li><li>Q. 配牌で順子と刻子はどちらが多いですか？<br>A. 順子が入る配牌が44.7%、刻子が入る配牌が8.8%で、順子のほうが入りやすいです。</li><li>Q. 配牌で面子が1つもないのは普通ですか？<br>A. 普通です。0組の配牌は49.4%で、およそ2局に1回あります。</li><li>Q. 配牌で面子が4組そろっていたら、和了ですか？<br>A. 子の13枚なら和了ではなく、単騎待ちの聴牌です（4組で12枚、残る1枚が待ちの片方）。親の14枚は、残る2枚が同じ牌なら和了形（天和）、違う2枚なら1枚を切って聴牌です。</li><li>Q. 配牌に面子が0組でも、手は進みますか？<br>A. 進みます。面子0組でも、塔子4つと雀頭があれば3向聴で、配牌の平均（3.59向聴）と同じです。向聴数は面子だけでなく、塔子と雀頭も数えます。</li></ul>
 
 <div class="cta">
 <p style="margin:0 0 6px">次の1アクション：次の配牌で、順子と刻子が何組あるか数えてみる。</p>
@@ -176,6 +190,6 @@
 </ul>
 
 </div>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月14日（公開から内容の変更なし）</p><p style="margin:0 0 4px"><b>運営者：</b>フジケン（個人事業主）</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月26日（ニーズ監査で節を追加）</p><p style="margin:0 0 4px"><b>運営者：</b>フジケン（個人事業主）</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-12-14">2026年12月14日</time></p>
 <footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div><script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" defer></script><!-- /wp7:v1 --></body></html>

@@ -18,7 +18,7 @@
 <script src="/consent.js" data-ga="G-XRJ40EFR6C" data-host="(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$"></script>
 <!-- Google AdSense -->
 <script type="text/plain" async data-sl-ads="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の途中流局は何局に1回？九種九牌は93局に1回、四風連打は1,493局に1回｜天鳳鳳凰卓2023年","datePublished":"2026-12-12","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-tochu-ryukyoku-hindo","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-14"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の途中流局は何局に1回？九種九牌は93局に1回、四風連打は1,493局に1回｜天鳳鳳凰卓2023年","datePublished":"2026-12-12","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-tochu-ryukyoku-hindo","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-26"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"途中流局の頻度","item":"https://mahjong.mainichi-lab.com/articles/mahjong-tochu-ryukyoku-hindo"}]}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(224,189,116,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#0c1f16;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}table.cmp.s3 th,table.cmp.s3 td{border-left:0;border-right:0}table.cmp.s3 thead th{border-top:2px solid var(--bd);border-bottom:2px solid var(--bd)}table.cmp caption{caption-side:top;text-align:left;font-size:14px;line-height:1.6;color:var(--sub);padding:0 0 6px}table.cmp td.num,table.cmp td.txt{font-variant-numeric:tabular-nums}table.cmp td.txt{text-align:left;white-space:normal}table.fit.txtw th[scope=row]{width:6.2em}table.fit th,table.fit td,table.fit td.num{white-space:normal;min-width:0}table.fit th[scope=row]{min-width:0}.fitwrap::before{display:none!important}table.fit th,table.fit td{padding:7px 5px}table.fit.tight th,table.fit.tight td{padding:7px 4px}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
@@ -75,6 +75,8 @@
 <li><a href="#owari">1局の終わり方の内訳</a></li>
 <li><a href="#hanso">半荘で数えると、何回見かけるか</a></li>
 <li><a href="#kensan">数え方と検算</a></li>
+<li><a href="#tsumi">途中流局のとき、リーチ棒・本場・ノーテン罰符はどうなるか</a></li>
+<li><a href="#nagasu">九種九牌は、流すか、続けるか</a></li>
 <li><a href="#zentei">前提と限界</a></li>
 <li><a href="#shiryo">参考にした資料</a></li>
 <li><a href="#matome">まとめ</a></li>
@@ -169,6 +171,23 @@
 <div class="scroll-x fitwrap"><table class="cmp wrapth fit s3 txtw" style="min-width:0"><caption>表10：数字の突き合わせ</caption><thead><tr><th scope="col">確かめたもの</th><th scope="col" style="white-space:nowrap">結果</th></tr></thead><tbody><tr><th scope="row">流局の合計</th><td class="txt">2023年289,384回、2016年277,057回が、それぞれ流局数と一致</td></tr><tr><th scope="row">九種九牌1人分</th><td class="txt">厳密0.32343%・乱数4億回0.32350%。既存の配牌記事の0.32%と一致</td></tr><tr><th scope="row">4人のだれか（九種）</th><td class="txt">乱数4億回 1.2911%（標準誤差0.0006）。別実装（numpy）1,000万回は1.2912%</td></tr><tr><th scope="row">四風の上限</th><td class="txt">厳密1.1231%・乱数4億回1.1232%</td></tr><tr><th scope="row">ダブロン率</th><td class="txt">導いた値0.551%（2023年）・0.549%（2016年）。別集計の公開値0.566%</td></tr><tr><th scope="row">別集計と割合</th><td class="txt">九種九牌1.04%・四風連打0.068%が、koba::blogの1.07%・0.067%とほぼ同じ</td></tr></tbody></table></div><p class="muted" style="margin:2px 0 14px;font-size:14px">※計算値（2026年12月12日時点）。</p>
 <p>九種九牌の1人分は、牌136枚から14枚を取る全通りを、么九牌13種類の枚数の組み合わせで数えた厳密計算です。4人のだれかは、4人分の14枚を山からランダムに配る乱数4億回です。別の実装（Python numpy、別の乱数）で配った結果は、1,000万回で、4人のだれか1.2912%、1人分0.3235%、同じ風牌が4人に入る局1.1210%（標準誤差は最大0.0035ポイント）。koba::blogの原文は、2016年と2023年のページから、局数・流局数・放銃数・立直数・流局理由別の回数を読み直しました。流局理由の合計が流局数と一致するのは、同じ元データの内部の整合の確認で、独立した検証ではありません。</p>
 
+<h2 id="tsumi">途中流局のとき、リーチ棒・本場・ノーテン罰符はどうなるか</h2>
+<p><b>結論：ノーテン罰符は動きません。リーチ棒は次の局に持ち越されます。本場は、増える扱いが多いものの、ルールで異なります。</b></p>
+<ul>
+<li>ノーテン罰符：罰符が動くのは、山を使い切った荒牌平局のときです。途中流局は含みません（<a href="/articles/mahjong-noten-bappu">ノーテン罰符の記事</a>）。</li>
+<li>リーチ棒：流局のときの供託は、次の局に持ち越されます。四家立直で流局すると、4人が出した4,000点（1,000点×4本）が、次に和了した人のものになります（<a href="/articles/mahjong-honba-tensuu">本場の記事</a>）。</li>
+<li>本場：本場の記事の表は、途中流局で親が続行し、本場が1つ増える、としています（English Wikipediaによる）。天鳳のルール説明は「すべて連荘」とだけ書き、本場の増減は書いていないので、打つ卓で確かめてください。</li>
+</ul>
+
+<h2 id="nagasu">九種九牌は、流すか、続けるか</h2>
+<p><b>結論：数字で言えるのは、流せば点の動きがなく、続ければ国士無双が3.5〜45.5%（么九牌の種類数による）で完成する、というところまでです。続けた手の損得は数えていません。</b></p>
+<ul>
+<li>流す：局が終わり、親は連荘します（天鳳）。自分が子のときは、親番が次の人に移らず、局が進みません。点の動きはありません。</li>
+<li>続ける：14枚の么九牌が9種類なら、国士無双の17ツモまでの完成は3.5%、10種類は8.5%、11種類は20.1%、12種類は45.5%です（<a href="/articles/mahjong-kokushi-kansei">国士無双の記事</a>。他家の打牌・鳴き・ロンを入れていない値で、ツモでの完成は下がります）。九種九牌の14枚の91%は9種類です（表4）。</li>
+<li>国士無双の記事は、国士が32,000点（子のツモ）で、通常の手を上回るのは、通常の手の完成1回の平均点が9種類で約14,200点、10種類で約43,800点を下回るときだと数えています。</li>
+<li>数えていないこと：続けたあと国士が崩れたときの通常の手の和了率、点差、親か子か。実戦では、資格のある人の少なくとも83%が宣言しています。</li>
+</ul>
+
 <h2 id="zentei">前提と限界</h2>
 <ol>
 <li>頻度は、天鳳鳳凰卓・四人打ち・東南戦・赤ありの2016年と2023年です。一般卓、東風戦、三人打ち、Mリーグ、雀魂は別の値です。</li>
@@ -196,7 +215,7 @@
 </ul>
 
 <h2 id="faq">よくある質問</h2>
-<ul><li>Q. 途中流局は何局に1回ありますか？<br>A. 天鳳鳳凰卓（東南戦・赤あり）の2023年は、5種類を合わせて20,699回で、86.5局に1回（1,791,086局に対して1.16%）です。1半荘では約8.6半荘に1回です。</li><li>Q. 九種九牌は何局に1回ですか？<br>A. 2023年は19,196回で、93局に1回（1.07%）、1半荘あたり0.114回です。2016年は97局に1回でした。</li><li>Q. 四風連打は何局に1回ですか？<br>A. 2023年は1,200回で、1,493局に1回（0.067%）です。1,000半荘で約7回です。</li><li>Q. 四家立直・三家和了・四槓散了は、どれくらい珍しいですか？<br>A. 2023年は、四家立直が215回（8,331局に1回）、三家和了が67回（26,733局に1回）、四槓散了が21回（85,290局に1回）です。</li><li>Q. 途中流局が起きると、親はどうなりますか？<br>A. 天鳳のルールのページは「すべて連荘」と書いています。Mリーグの競技規約には、途中流局自体がありません。</li><li>Q. 九種九牌は、必ず流さなければなりませんか？<br>A. 宣言するかは本人の意思です。実測は、資格のある人の少なくとも83%が宣言している計算です。続行して国士無双を狙った場合の完成確率は、国士無双の記事に、9種類なら17ツモまでで3.5%と数えてあります。</li></ul>
+<ul><li>Q. 途中流局は何局に1回ありますか？<br>A. 天鳳鳳凰卓（東南戦・赤あり）の2023年は、5種類を合わせて20,699回で、86.5局に1回（1,791,086局に対して1.16%）です。1半荘では約8.6半荘に1回です。</li><li>Q. 九種九牌は何局に1回ですか？<br>A. 2023年は19,196回で、93局に1回（1.07%）、1半荘あたり0.114回です。2016年は97局に1回でした。</li><li>Q. 四風連打は何局に1回ですか？<br>A. 2023年は1,200回で、1,493局に1回（0.067%）です。1,000半荘で約7回です。</li><li>Q. 四家立直・三家和了・四槓散了は、どれくらい珍しいですか？<br>A. 2023年は、四家立直が215回（8,331局に1回）、三家和了が67回（26,733局に1回）、四槓散了が21回（85,290局に1回）です。</li><li>Q. 途中流局が起きると、親はどうなりますか？<br>A. 天鳳のルールのページは「すべて連荘」と書いています。Mリーグの競技規約には、途中流局自体がありません。</li><li>Q. 九種九牌は、必ず流さなければなりませんか？<br>A. 宣言するかは本人の意思です。実測は、資格のある人の少なくとも83%が宣言している計算です。続行して国士無双を狙った場合の完成確率は、国士無双の記事に、9種類なら17ツモまでで3.5%と数えてあります。</li><li>Q. 途中流局のとき、リーチ棒やノーテン罰符はどうなりますか？<br>A. ノーテン罰符は動きません（罰符は荒牌平局のときだけ）。リーチ棒は次の局に持ち越されます。本場は、増える扱いが多いものの、ルールで異なり、天鳳のルール説明には書かれていません。</li><li>Q. 九種九牌は、流すべきですか、続けるべきですか？<br>A. 数字で言えるのは、続けた場合の国士無双の完成確率までです。14枚で9種類なら17ツモまで3.5%、10種類は8.5%、11種類は20.1%です。続けて崩れたときの和了率や点差は数えていないので、断定しません。</li></ul>
 
 <div class="cta">
 <p style="margin:0 0 6px">次の1アクション：九種九牌の14枚を、どう扱うか確かめる。</p>
@@ -215,6 +234,6 @@
 </ul>
 
 </div>
-<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月12日（公開から内容の変更なし）</p><p style="margin:0 0 4px"><b>運営者：</b>フジケン（個人事業主）</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
+<!-- trust:v1 --><aside class="trust-box" aria-label="このページの確かめ方と運営者" style="max-width:720px;width:calc(100% - 32px);margin:28px auto 8px;padding:14px 16px;border:1px solid rgba(127,127,127,.4);border-radius:12px;font-size:15px;line-height:1.8;text-align:left;box-sizing:border-box;color:inherit"><p style="margin:0 0 6px;font-weight:700">このページの確かめ方と運営者</p><p style="margin:0 0 6px"><b>確かめ方：</b>制度・法令・料金・ルールなどの事実は、公的機関や公式の資料で確かめ、確かめた日付と出典を本文または記事末尾に載せています。確認できなかった点は断定しません。</p><p style="margin:0 0 6px"><b>最終更新：</b>2026年12月26日（ニーズ監査で節を追加）</p><p style="margin:0 0 4px"><b>運営者：</b>フジケン（個人事業主）</p><p style="margin:0"><a href="/about#policy" style="display:inline-block;min-height:48px;line-height:48px;color:inherit;text-decoration:underline">制作・検証ポリシーを見る</a></p></aside><!-- /trust:v1 -->
 <p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-12-12">2026年12月12日</time></p>
 <footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div><script src="/cta.js?v=20261204" defer></script><!-- /cta:v1 --><!-- wp7:v1 --><script src="/table-num.js?v=20261204" defer></script><!-- /wp7:v1 --></body></html>
