@@ -43,7 +43,7 @@ li>a{padding:14px 0}
   table.cmp th,table.cmp td{padding:7px 6px}
   table.cmp td,table.cmp th[scope=row]{min-width:0!important}
   table.cmp:not(.stk) thead th{white-space:normal;line-height:1.4}/*J1562：長い列見出しが nowrap のまま幅を決め、肝心の最後の列が右に隠れていた*/
-  td .hand{white-space:normal!important;word-break:break-all!important;font-size:13px;letter-spacing:0;padding:2px 5px}
+  td .hand{white-space:normal!important;word-break:break-all!important;font-size:14px;letter-spacing:0;padding:2px 4px}
   td .hand.sh{white-space:nowrap!important;word-break:normal!important}/*J1565：短い手牌（45s など6字以下）は途中で折らない。『45／s』と2行に割れていた*/
 }
 /* J1461 説明文の長い表は、375px でカードに積む（JS が table.stk と data-label を付ける）。列見出しは各行のラベルとして出す */
