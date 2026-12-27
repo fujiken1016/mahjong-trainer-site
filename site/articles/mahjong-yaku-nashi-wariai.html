@@ -18,7 +18,7 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の門前あがり形の51.4%は役なし（理論）","datePublished":"2026-12-01","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-14"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の門前あがり形の51.4%は役なし（理論）","datePublished":"2026-12-01","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-28"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"役なしの割合","item":"https://mahjong.mainichi-lab.com/articles/mahjong-yaku-nashi-wariai"}]}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(224,189,116,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#0c1f16;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}table.fit th,table.fit td,table.fit td.num{white-space:normal;min-width:0}table.fit th[scope=row]{min-width:0}.fitwrap::before{display:none!important}table.fit th,table.fit td{padding:7px 6px}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
@@ -75,6 +75,7 @@
 <li><a href="#yao">么九牌の枚数で、役なしの割合が変わる</a></li>
 <li><a href="#iro">手牌の色の使い方と役なしの割合</a></li>
 <li><a href="#riichi">ダマとリーチで、翻数はどう変わるか</a></li>
+<li><a href="#ml-yaku-dora">ドラだけでは役にならない？ 役なしでロンしたらどうなる？</a></li>
 <li><a href="#kensan">数え方と検算</a></li>
 <li><a href="#zentei">数え方の前提と限界</a></li>
 <li><a href="#shiryo">参考にした資料</a></li>
@@ -192,6 +193,16 @@
 <div class="scroll-x fitwrap"><table class="cmp wrapth fit" style="min-width:0"><thead><tr><th scope="col">役だけの翻数</th><th scope="col">ダマのロン（%）</th><th scope="col">リーチのロン（%）</th></tr></thead><tbody><tr><th scope="row">0翻（あがれない）</th><td class="num">51.4</td><td class="num hi">0</td></tr><tr><th scope="row">1翻</th><td class="num">29.9</td><td class="num hi">51.4</td></tr><tr><th scope="row">2翻</th><td class="num">16.6</td><td class="num hi">29.9</td></tr><tr><th scope="row">3翻</th><td class="num">1.57</td><td class="num hi">16.6</td></tr><tr><th scope="row">4翻以上（役満を除く）</th><td class="num">0.49</td><td class="num hi">2.06</td></tr></tbody></table></div>
 <p class="muted" style="margin:0 0 10px">出典＝この記事の厳密計算。リーチのロンは、ダマのロンの翻数に1を足した値。ツモの割合は、最初の表にあります。</p>
 <p>天鳳の鳳凰卓2023年で、和了のうち立直が付いたのは41.5%、門前清自摸和が付いたのは25.0%です（koba::blog）。リーチの判断や鳴きの判断は、<a href="/articles/mahjong-riichi-naki">リーチと鳴くデメリットの記事</a>で整理しています。点数は<a href="/score/">点数のいろは</a>で引けます。</p>
+
+<h2 id="ml-yaku-dora">ドラだけでは役にならない？ 役なしでロンしたらどうなる？</h2>
+<p><b>結論：Mリーグの規約は、ドラ（赤ドラ・裏ドラ・槓ドラを含む）を「役とはならない」と書いています。ドラが何枚あっても、役のない形はロンできません。</b>（2026年12月28日に規約の原文を確認）</p>
+<ul>
+<li>第2章第6条は、ドラは1枚につき1翻で、役とはならない、と定めています。この記事が役だけの翻数を数えるときに、リーチ・ドラを入れないのは、この理由です。ドラが3枚あっても、役なしの形は役なしのままです。</li>
+<li>役のない形でロンを宣言して手牌を開くとどうなるか。第7章第4条は「正当でないアガリを宣言し、手牌を公開した場合はチョンボ」と書いています。「役なし」と名指しした条文は確認できませんでしたが、役のない形は和了形として正当ではないので、この条に当たると読めます。</li>
+<li>チョンボの罰は、トータルポイントから20ポイントの減算で、その局はやり直しです（積み棒は増えません）。</li>
+<li>ツモなら、門前では門前清自摸和（1翻）が付くので、役なしの形でもあがれます。リーチをかければ役が付くので、役なしの形はリーチかツモであがる形です。</li>
+</ul>
+<p>表の「役なし51.4%」は、ロンの話です。ドラが多い手ほど、役がないまま見逃しやすいので、ロンの宣言の前に役を1つ数える癖が役立ちます。</p>
 
 <h2 id="kensan">数え方と検算</h2>
 <p>役の数え方は、厳密計算・別書きの実装・乱数・手計算で確かめました。（厳密計算、2026年12月1日時点）</p>

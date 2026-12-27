@@ -18,7 +18,7 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の海底は誰が引く？鳴き・カンで席がずれる全パターンと確率","datePublished":"2026-12-02","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haitei-dare","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-13"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の海底は誰が引く？鳴き・カンで席がずれる全パターンと確率","datePublished":"2026-12-02","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haitei-dare","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-28"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"雀トレ","item":"https://mahjong.mainichi-lab.com/"},{"@type":"ListItem","position":2,"name":"記事一覧","item":"https://mahjong.mainichi-lab.com/articles/"},{"@type":"ListItem","position":3,"name":"海底は誰が引く","item":"https://mahjong.mainichi-lab.com/articles/mahjong-haitei-dare"}]}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(224,189,116,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#0c1f16;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}table.fit th,table.fit td,table.fit td.num{white-space:normal;min-width:0}table.fit th[scope=row]{min-width:0}.fitwrap::before{display:none!important}table.fit th,table.fit td{padding:7px 6px}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
@@ -77,6 +77,7 @@
 <li><a href="#atari">海底牌が当たり牌になる確率</a></li>
 <li><a href="#tensu">海底・河底の点数</a></li>
 <li><a href="#kensan">検算</a></li>
+<li><a href="#ml-haitei">Mリーグの規約では、海底・河底はどう決まっている？</a></li>
 <li><a href="#zentei">前提と限界</a></li>
 <li><a href="#shiryo">参考にした資料</a></li>
 <li><a href="#matome">まとめ</a></li>
@@ -239,6 +240,16 @@
 <p>先行ページとの違いを並べます。</p>
 <ul><li><b>席のずれ</b>：先行ページはチー・ポンの対応を例で示すものが中心です。この記事は、カンまで含めて「ずれ＝飛ばされた人数−カン」の1つの式にまとめ、全パターンを計算機で確かめました。</li><li><b>対局中の数え方</b>：先行ページには、山の残り枚数から海底を引く人を割り出す方法がありませんでした。この記事の「残り枚数÷4の余り」で、鳴き・カンのあとも数え直せます。</li><li><b>確率</b>：Janten・てりやき麻雀は確率の数字なし。麻雀グッズ研究所は出典なし。この記事は、天鳳の公開集計（2016年と2023年）から、山を使い切った局あたりに割り直しました。</li><li><b>見えていない牌の数</b>：先行ページにはありません。この記事は、鳴き・カンなしで53枚、他家の鳴き1回ごとに3枚減る、を数え、計算機で確かめました。</li></ul>
 
+<h2 id="ml-haitei">Mリーグの規約では、海底・河底はどう決まっている？ リーチや槓はできる？</h2>
+<p><b>結論：Mリーグの規約は、海底牌を引いた人は槓もリーチもできず、河底牌はチー・ポン・カンができない、と書いています。</b>（2026年12月28日に規約の原文を確認）</p>
+<ul>
+<li>第2章第3条：王牌の直前の牌を海底牌と呼び、海底牌を摸した者は槓ができません。この記事の「海底牌のあとはカン不可」と同じ扱いです。</li>
+<li>第4章第8条：リーチの項に、海底牌を摸した者はリーチをかけられない、という但し書きがあります。海底牌を引いてテンパイしても、そこからのリーチはありません。</li>
+<li>第2章第4条：海底牌を摸した者と、海底の直前の牌を摸して槓をした者は、和了がなければ任意の1枚を捨てます。この牌が河底牌で、河底牌のチー・ポン・カンはできません。ロンは、この条文では禁じられていません。</li>
+<li>「海底の直前の牌でカンした人の捨て牌」も河底牌に数えている点は、この記事の前提と限界で「未確認」とした、ツモ山の最後の1つ前のカンの話にあたります。規約はこの場合を河底牌の条文に入れて扱っています。槓のあとのツモ山の数え方は、規約の文面からは読み取れませんでした。</li>
+<li>第9章第1条の1翻役に、海底摸月と河底撈魚があります。嶺上開花と海底摸月が複合しないことは、第5章第4条の例に書かれています。</li>
+</ul>
+
 <h2 id="zentei">前提と限界</h2>
 <ol>
 <li>席のずれは、ツモ山の枚数だけで決まるので、他家の打牌・読みは関係ありません。確率の部分は、天鳳の集計の割り算で、別のルール・別のプレイヤー層では数字が変わります。</li>
@@ -287,5 +298,5 @@
 </ul>
 
 </div>
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-12-02">2026年12月2日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></p>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-12-02">2026年12月2日</time>　最終更新：<time datetime="2026-12-28">2026年12月28日</time></p>
 <footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
