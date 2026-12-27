@@ -18,7 +18,7 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の待ちは何枚？両面・嵌張・単騎など形ごとの枚数を数えた","datePublished":"2026-11-11","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-machi-maisuu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about", "sameAs": ["https://note.com/fujiken818", "https://qiita.com/fujiken818", "https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-13"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の待ちは何枚？両面・嵌張・単騎など形ごとの枚数を数えた","datePublished":"2026-11-11","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-machi-maisuu","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about", "sameAs": ["https://note.com/fujiken818", "https://qiita.com/fujiken818", "https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-28"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"麻雀の待ちで、一番枚数が多いのはどの形ですか？","acceptedAnswer":{"@type":"Answer","text":"純正九蓮宝燈の形（1112345678999m）で23枚です。1〜9のすべてが待ちになります。形として覚えやすい多面張は、三面張の11枚です。"}},{"@type":"Question","name":"待ちの種類が多いと、必ず有利ですか？","acceptedAnswer":{"@type":"Answer","text":"枚数が多いほど、和了牌を引きやすくなります。ただし、打点・役・フリテン・河での出やすさは別に考えます。この記事で数えたのは枚数だけです。"}},{"@type":"Question","name":"空聴（カラテン）とは何ですか？","acceptedAnswer":{"@type":"Answer","text":"待ち牌を自分で4枚すべて持っていて、残りが0枚のテンパイです。形はテンパイでも、他の誰も引けないので、和了は実質できません。"}}]}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:96px}.scroll-x::before{content:"表は横にスクロールできます →";display:block;font-size:14px;line-height:1.8;color:var(--sub);padding:0 0 4px}@media(min-width:640px){.scroll-x::before{display:none}}.next b{word-break:auto-phrase;text-wrap:balance}table.cmp td.num{white-space:normal;text-align:right;min-width:92px}table.cmp td:nth-child(3){white-space:nowrap}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
@@ -64,6 +64,7 @@
 <li><a href="#genjitsu">実戦では、何枚に減るか</a></li>
 <li><a href="#zensu">1色13枚の全93,600通りを数えた</a></li>
 <li><a href="#keisan">このページの数え方と、実戦との違い</a></li>
+<li><a href="#calc-machi-hikizan">見えている牌を引くと、待ちは何枚？（引き算の例）</a></li>
 <li><a href="#matome">まとめ</a></li>
 <li><a href="#faq">よくある質問</a></li>
 </ol>
@@ -182,6 +183,13 @@
 <p>実戦との違いが3つあります。1つめは、全数の分布は1色だけの手牌の話で、複数のスートが混ざる普通の手とは分布が違う点です。分布を実戦の確率として読まないでください。2つめは、枚数が多い待ちが必ず有利とは限らない点です。打点・役・フリテン・河での出やすさは、この数え方に入っていません。3つめは、他家の手牌に持たれている牌は見えない点です。山にある枚数と、実際に引ける枚数は一致しません。</p>
 <p>この表は「何も情報がない序盤」の基準点です。出典＝雀トレ自身の計算（2026年11月11日）。ルールが違う麻雀（三人麻雀など）には、そのままは当てはまりません。</p>
 
+<h2 id="calc-machi-hikizan">見えている牌を引くと、待ちは何枚？（引き算の例）</h2>
+<p><b>結論：待ちの残り枚数は「4枚 − 自分の手牌・河・副露・ドラ表示牌で見えている枚数」を、待ちの種類ごとに数えて足します。</b>理論の8枚（両面）も、見える牌があれば減ります。（2026年12月28日に計算）</p><ul>
+<li>両面の3索・6索待ち：理論は4＋4＝8枚。河に3索が1枚、6索が2枚、ドラ表示牌が6索なら、8−1−2−1＝4枚です。</li>
+<li>単騎待ち：待ち牌は自分の手に1枚あるので、残りは最大3枚です。河に1枚あれば、3−1＝2枚。</li>
+<li>シャボ待ち（南と西）：自分の手に2枚ずつあるので、残りは2＋2＝4枚。河に南が1枚あれば3枚です。</li>
+</ul>
+<p>記事の表の枚数は「何も見えていない状態」の理論値です。リーチを受けたら、相手の河とドラ表示牌を引いてから、残りが実際に何枚あるかを数え直してください。</p><p>聴牌の扱いは、第3章第11条3が「聴牌の宣言は手牌の開示で行い、手役の有無は問わない」と定めています。待ちが残っているかどうかへの言及は、確認できませんでした。</p><p>出典＝Mリーグ公式「ルール」（https://m-league.jp/about/）。2026年12月28日に原文を確認しました。</p>
 <h2 id="matome">まとめ</h2>
 <ul>
 <li>待ち枚数の基本は<b>両面8・嵌張4・辺張4・双碰4・単騎3</b>。三面張は11、ノベタンは6。</li>
@@ -214,5 +222,5 @@
 <a class="next" href="/articles/mahjong-ippatsu-kakuritsu"><b>麻雀のリーチ一発は何%？リーチ1回9.1%、4枚待ちのツモ4.1%</b>見えていない待ち牌の枚数から、リーチの一発ツモと一発の確率を出す式。</a>
 
 </div>
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-11-11">2026年11月11日</time>　最終更新：<time datetime="2026-12-13">2026年12月13日</time></p>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-11-11">2026年11月11日</time>　最終更新：<time datetime="2026-12-28">2026年12月28日</time></p>
 <footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>

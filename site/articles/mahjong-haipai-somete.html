@@ -18,7 +18,7 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌で1色に偏る確率｜数牌7枚以上は7.8%、字牌込み10枚以上は6.8%","datePublished":"2026-11-29","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-somete","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-29"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"麻雀の配牌で1色に偏る確率｜数牌7枚以上は7.8%、字牌込み10枚以上は6.8%","datePublished":"2026-11-29","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-haipai-somete","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-28"}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>nav.toc ol{padding-left:22px}nav.toc a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}nav.toc .t{margin:0 0 4px;font-weight:700}table.cmp td{min-width:56px}table.cmp td.num{white-space:nowrap;text-align:right}table.wrapth th[scope=row]{white-space:normal;min-width:128px}table.cmp td.hi{font-weight:700;background:rgba(224,189,116,.14)}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}table.full th[scope=row]{position:sticky;left:0;background:#0c1f16;z-index:1}table.full th,table.full td{padding:7px 8px}table.full th.lt{font-weight:400;color:var(--sub)}h1,h2,h3,table td,nav.toc a{word-break:auto-phrase;text-wrap:balance}.page-updated time{white-space:nowrap}.card li{overflow-wrap:anywhere}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
 .book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:12px 12px 14px;margin:12px 0 0}
@@ -65,6 +65,7 @@
 <li><a href="#oya">親の14枚だと、どれだけ変わるか</a></li>
 <li><a href="#kensan">数え方と検算</a></li>
 <li><a href="#hikaku">参考にした資料</a></li>
+<li><a href="#ml-somete-han">染め手は何翻？ 鳴くと下がる翻数と点数</a></li>
 <li><a href="#matome">まとめ</a></li>
 <li><a href="#faq">よくある質問</a></li>
 </ol>
@@ -175,6 +176,13 @@
 </ul>
 <p>この記事は、目安の枚数ごとの確率と、何回に1回かを数えたものです。</p>
 
+<h2 id="ml-somete-han">染め手は何翻？ 鳴くと下がる翻数と点数</h2>
+<p><b>結論：混一色は門前3翻・鳴いて2翻、清一色は門前6翻・鳴いて5翻です。</b>（2026年12月28日にMリーグ規約の原文を確認）</p><ul>
+<li>第9章：混一色は3翻（第3条）、清一色は6翻（第4条）。どちらも※付きで、鳴くと1翻下がります。字一色は役満です（第5条）。</li>
+<li>子のロンで比べると（Pythonで計算）、門前の混一色（40符）が5,200点、鳴いた混一色（30符）が2,000点です。門前の清一色は12,000点（跳満）、鳴いた清一色は8,000点（満貫）です。</li>
+<li>符は例です。実際の手では、待ちや面子で符が変わります。</li>
+</ul>
+<p>配牌で同じ色が7枚以上入る確率は、上の表のとおりです。染め手は、鳴くと点が大きく下がる点に注意してください。</p><p>出典＝Mリーグ公式「ルール」（https://m-league.jp/about/）。2026年12月28日に原文を確認しました。</p>
 <h2 id="matome">まとめ</h2>
 <ul>
 <li>配牌13枚で、いちばん多い色の数牌は平均4.96枚。4〜5枚が68%です。</li>
