@@ -48,6 +48,12 @@ time{white-space:nowrap}
   .logo{font-size:34px;font-weight:700;font-style:italic;letter-spacing:.06em;
     color:var(--cyan);
     margin-bottom:4px}
+  .tile-strip{display:flex;justify-content:center;gap:5px;margin:0 auto 14px}
+  .tile-strip img{width:38px;height:auto;aspect-ratio:3/4;border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.45);background:#fff}
+  @media(max-width:380px){.tile-strip img{width:34px}}
+  @media(prefers-reduced-motion:no-preference){.tile-strip img{animation:tsIn .5s cubic-bezier(.2,.8,.2,1) backwards}
+  .tile-strip img:nth-child(2){animation-delay:.05s}.tile-strip img:nth-child(3){animation-delay:.1s}.tile-strip img:nth-child(4){animation-delay:.15s}.tile-strip img:nth-child(5){animation-delay:.2s}.tile-strip img:nth-child(6){animation-delay:.25s}.tile-strip img:nth-child(7){animation-delay:.3s}}
+  @keyframes tsIn{from{opacity:0;transform:translateY(8px)}}
   .logo-sub{font-size:12px;color:var(--sub);letter-spacing:.3em;margin-bottom:14px}
   #start p{font-size:12.5px;color:var(--sub);line-height:1.8;margin-bottom:18px}
   .mode-row{display:flex;gap:10px;justify-content:center;margin-bottom:18px}
@@ -573,6 +579,7 @@ a{color:var(--mj-gold)}
   <div id="start">
     <h1 class="logo">雀トレ 実戦</h1>
     <div class="logo-sub">MAHJONG TRAINER</div>
+    <div class="tile-strip" aria-hidden="true"><img src="img/tiles/z1.svg" width="38" height="51" alt="" decoding="async"><img src="img/tiles/z2.svg" width="38" height="51" alt="" decoding="async"><img src="img/tiles/z3.svg" width="38" height="51" alt="" decoding="async"><img src="img/tiles/z4.svg" width="38" height="51" alt="" decoding="async"><img src="img/tiles/z5.svg" width="38" height="51" alt="" decoding="async"><img src="img/tiles/z6.svg" width="38" height="51" alt="" decoding="async"><img src="img/tiles/z7.svg" width="38" height="51" alt="" decoding="async"></div>
     <p>AI3人と対局しながら、一打ごとに「その牌を切ってよかったか」を数字で教えてくれる、麻雀の無料練習ツールです。<br>
     <b>麻雀が初めての方は、下の大きなボタンから。</b></p>
     <!-- J516 2026-11-15: 初見の人が「ルール設定17項目の壁」から始まっていた。手本（ゲームエイト雀魂攻略の上部クイックナビ／
