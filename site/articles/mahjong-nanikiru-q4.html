@@ -18,7 +18,7 @@
 <script>(function(){var w=window;w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments);};if(!/(^|\.)(mainichi-lab|shoubu-lab)\.com$|^fujiken1016\.github\.io$/.test(location.hostname))return;gtag('js',new Date());gtag('config','G-XRJ40EFR6C');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-XRJ40EFR6C';document.head.appendChild(s);})();</script>
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8289616283786904" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"何切る 第4問｜対子が3つ、浮き牌が2枚。どちらを切る？","datePublished":"2026-11-09","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-nanikiru-q4","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-11-23"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"何切る 第4問｜対子が3つ、浮き牌が2枚。どちらを切る？","datePublished":"2026-11-09","inLanguage":"ja","mainEntityOfPage":"https://mahjong.mainichi-lab.com/articles/mahjong-nanikiru-q4","author":{"@type":"Person","name":"フジケン","url":"https://mahjong.mainichi-lab.com/about","sameAs":["https://note.com/fujiken818","https://qiita.com/fujiken818","https://github.com/fujiken1016"]},"publisher":{"@type":"Organization","name":"雀トレ（毎日ラボ）"},"dateModified":"2026-12-30"}</script>
 <script src="/oc.js" defer></script><script src="/table-stack.js" defer></script><script src="/ja-phrase.js" defer charset="utf-8"></script>
 <style>.tiles{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:0;margin:10px -12px 6px}.tiles .t{aspect-ratio:3/4;background:linear-gradient(#faf7f2,#ebe5da);border:1px solid #d7cfc2;border-radius:4px;box-shadow:0 3px 0 #2b7a52;display:flex;align-items:center;justify-content:center}.tiles .t svg{width:92%;height:auto;display:block}@media(min-width:700px){.tiles{grid-template-columns:repeat(14,42px);margin:10px 0 6px;gap:1px}.tiles .t{border-radius:5px}}table.cmp td:nth-child(2),table.cmp td:nth-child(3){white-space:nowrap}figure.hf{margin:14px 0}figure.hf figcaption{font-size:14px;line-height:1.8;color:var(--sub)}details.ans{border:1px solid var(--bd);border-radius:12px;padding:0 14px;margin:10px 0 14px;background:rgba(255,255,255,.04)}details.ans summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--cyan);font-size:15px}details.ans[open] summary{margin-bottom:6px}/*J1133 CTA型A：書影つき商品カード（このページ内だけ・共有CSS不変。J1118 の mahjong-beginner-books と同じ値）*/
 .book.j18{border:1px solid var(--bd);border-radius:12px;background:rgba(255,255,255,.04);padding:12px 12px 14px;margin:12px 0 0}
@@ -67,6 +67,7 @@
 <li><a href="#miss">よくある間違い</a></li>
 <li><a href="#henkei">変形1・2：浮き牌の<span style="white-space:nowrap">位置を動かす</span></a></li>
 <li><a href="#henkei3">変形3：枚数が同点になるとき</a></li>
+<li><a href="#kawa">河で何枚見えたら、答えが変わるか</a></li>
 <li><a href="#keisan">このページの数え方と、実戦との違い</a></li>
 <li><a href="#matome">まとめ</a></li>
 </ol>
@@ -174,6 +175,12 @@
 </details>
 
 
+<h2 id="kawa">河で何枚見えたら、答えが変わるか</h2>
+<p class="muted" style="margin:0 0 6px">← 表は横にスクロールできます</p>
+<div class="scroll-x"><table class="cmp"><thead><tr><th scope="col">項目</th><th scope="col">数字</th></tr></thead><tbody><tr><th scope="row">答え（2sを切る）</th><td>14枚</td></tr><tr><th scope="row">次点（9sを切る）</th><td>10枚</td></tr><tr><th scope="row">枚数の差</th><td>4枚</td></tr><tr><th scope="row">答えだけが持つ受け牌</th><td>「8s」の4枚</td></tr><tr><th scope="row">同点になる見えている牌</th><td>4枚</td></tr><tr><th scope="row">次点が上回る見えている牌</th><td>起きない（同点が最悪）</td></tr></tbody></table></div>
+<p>河で答えだけの受け牌が見えると、差は1枚ずつ縮みます。次点だけが持つ受け牌はありません。答えだけの受け牌4枚がすべて見えても、同点までです。枚数だけなら、次点が答えを上回ることはありません。</p>
+<p class="muted">※計算値（2026年12月30日）。受け入れ枚数だけの比較で、打点・安全度は入れていません。</p>
+
 <h2 id="keisan">このページの数え方と、実戦との違い</h2>
 <p>受け入れ枚数は、雀トレのエンジン（<span class="hand">engine.js</span>）が1枚ずつ切って計算した値です。さらに、エンジンとは別に書いた全数え上げのプログラムで、このページの4つの手牌・計45通りの打牌を計算し直して、すべて一致しました。出典＝雀トレ自身の計算、2026年11月の実測です。</p>
 <ul>
@@ -204,5 +211,5 @@
 <a class="next" href="/articles/mahjong-nanikiru-q1"><b>何切る 第1問｜浮き牌3枚は<span style="white-space:nowrap">どれから切る？</span></b>字牌と端牌が浮いたとき、受け入れ枚数でどう決まるか。</a>
 
 </div>
-<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-11-09">2026年11月9日</time>　最終更新：<time datetime="2026-11-23">2026年11月23日</time></p>
+<p class="page-updated" data-page-updated style="margin:16px 0 6px;font-size:15px;line-height:1.9;color:var(--sub,#a9c2b3);text-align:center">公開：<time datetime="2026-11-09">2026年11月9日</time>　最終更新：<time datetime="2026-12-30">2026年12月30日</time></p>
 <footer><a href="/">🀄 雀トレ</a><a href="/rules/">麻雀のいろは</a><a href="/articles/">記事一覧</a><a href="/privacy">プライバシーポリシー</a><a href="/disclaimer">免責事項</a><a href="/about">運営者情報</a><a href="/contact">お問い合わせ</a></footer></div></body></html>
